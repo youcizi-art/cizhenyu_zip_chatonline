@@ -1,7 +1,5 @@
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 var __esm = (fn, res) => function __init() {
   return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
 };
@@ -9,1003 +7,6 @@ var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
 };
-var __publicField = (obj, key, value) => {
-  __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-  return value;
-};
-
-// node_modules/unenv/dist/runtime/_internal/utils.mjs
-function createNotImplementedError(name) {
-  return new Error(`[unenv] ${name} is not implemented yet!`);
-}
-function notImplemented(name) {
-  const fn = /* @__PURE__ */ __name(() => {
-    throw createNotImplementedError(name);
-  }, "fn");
-  return Object.assign(fn, { __unenv__: true });
-}
-function notImplementedClass(name) {
-  return class {
-    __unenv__ = true;
-    constructor() {
-      throw new Error(`[unenv] ${name} is not implemented yet!`);
-    }
-  };
-}
-var init_utils = __esm({
-  "node_modules/unenv/dist/runtime/_internal/utils.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    __name(createNotImplementedError, "createNotImplementedError");
-    __name(notImplemented, "notImplemented");
-    __name(notImplementedClass, "notImplementedClass");
-  }
-});
-
-// node_modules/unenv/dist/runtime/node/internal/perf_hooks/performance.mjs
-var _timeOrigin, _performanceNow, nodeTiming, PerformanceEntry, PerformanceMark, PerformanceMeasure, PerformanceResourceTiming, PerformanceObserverEntryList, Performance, PerformanceObserver, performance;
-var init_performance = __esm({
-  "node_modules/unenv/dist/runtime/node/internal/perf_hooks/performance.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_utils();
-    _timeOrigin = globalThis.performance?.timeOrigin ?? Date.now();
-    _performanceNow = globalThis.performance?.now ? globalThis.performance.now.bind(globalThis.performance) : () => Date.now() - _timeOrigin;
-    nodeTiming = {
-      name: "node",
-      entryType: "node",
-      startTime: 0,
-      duration: 0,
-      nodeStart: 0,
-      v8Start: 0,
-      bootstrapComplete: 0,
-      environment: 0,
-      loopStart: 0,
-      loopExit: 0,
-      idleTime: 0,
-      uvMetricsInfo: {
-        loopCount: 0,
-        events: 0,
-        eventsWaiting: 0
-      },
-      detail: void 0,
-      toJSON() {
-        return this;
-      }
-    };
-    PerformanceEntry = class {
-      __unenv__ = true;
-      detail;
-      entryType = "event";
-      name;
-      startTime;
-      constructor(name, options) {
-        this.name = name;
-        this.startTime = options?.startTime || _performanceNow();
-        this.detail = options?.detail;
-      }
-      get duration() {
-        return _performanceNow() - this.startTime;
-      }
-      toJSON() {
-        return {
-          name: this.name,
-          entryType: this.entryType,
-          startTime: this.startTime,
-          duration: this.duration,
-          detail: this.detail
-        };
-      }
-    };
-    __name(PerformanceEntry, "PerformanceEntry");
-    PerformanceMark = /* @__PURE__ */ __name(class PerformanceMark2 extends PerformanceEntry {
-      entryType = "mark";
-      constructor() {
-        super(...arguments);
-      }
-      get duration() {
-        return 0;
-      }
-    }, "PerformanceMark");
-    PerformanceMeasure = class extends PerformanceEntry {
-      entryType = "measure";
-    };
-    __name(PerformanceMeasure, "PerformanceMeasure");
-    PerformanceResourceTiming = class extends PerformanceEntry {
-      entryType = "resource";
-      serverTiming = [];
-      connectEnd = 0;
-      connectStart = 0;
-      decodedBodySize = 0;
-      domainLookupEnd = 0;
-      domainLookupStart = 0;
-      encodedBodySize = 0;
-      fetchStart = 0;
-      initiatorType = "";
-      name = "";
-      nextHopProtocol = "";
-      redirectEnd = 0;
-      redirectStart = 0;
-      requestStart = 0;
-      responseEnd = 0;
-      responseStart = 0;
-      secureConnectionStart = 0;
-      startTime = 0;
-      transferSize = 0;
-      workerStart = 0;
-      responseStatus = 0;
-    };
-    __name(PerformanceResourceTiming, "PerformanceResourceTiming");
-    PerformanceObserverEntryList = class {
-      __unenv__ = true;
-      getEntries() {
-        return [];
-      }
-      getEntriesByName(_name, _type) {
-        return [];
-      }
-      getEntriesByType(type) {
-        return [];
-      }
-    };
-    __name(PerformanceObserverEntryList, "PerformanceObserverEntryList");
-    Performance = class {
-      __unenv__ = true;
-      timeOrigin = _timeOrigin;
-      eventCounts = /* @__PURE__ */ new Map();
-      _entries = [];
-      _resourceTimingBufferSize = 0;
-      navigation = void 0;
-      timing = void 0;
-      timerify(_fn, _options) {
-        throw createNotImplementedError("Performance.timerify");
-      }
-      get nodeTiming() {
-        return nodeTiming;
-      }
-      eventLoopUtilization() {
-        return {};
-      }
-      markResourceTiming() {
-        return new PerformanceResourceTiming("");
-      }
-      onresourcetimingbufferfull = null;
-      now() {
-        if (this.timeOrigin === _timeOrigin) {
-          return _performanceNow();
-        }
-        return Date.now() - this.timeOrigin;
-      }
-      clearMarks(markName) {
-        this._entries = markName ? this._entries.filter((e) => e.name !== markName) : this._entries.filter((e) => e.entryType !== "mark");
-      }
-      clearMeasures(measureName) {
-        this._entries = measureName ? this._entries.filter((e) => e.name !== measureName) : this._entries.filter((e) => e.entryType !== "measure");
-      }
-      clearResourceTimings() {
-        this._entries = this._entries.filter((e) => e.entryType !== "resource" || e.entryType !== "navigation");
-      }
-      getEntries() {
-        return this._entries;
-      }
-      getEntriesByName(name, type) {
-        return this._entries.filter((e) => e.name === name && (!type || e.entryType === type));
-      }
-      getEntriesByType(type) {
-        return this._entries.filter((e) => e.entryType === type);
-      }
-      mark(name, options) {
-        const entry = new PerformanceMark(name, options);
-        this._entries.push(entry);
-        return entry;
-      }
-      measure(measureName, startOrMeasureOptions, endMark) {
-        let start;
-        let end;
-        if (typeof startOrMeasureOptions === "string") {
-          start = this.getEntriesByName(startOrMeasureOptions, "mark")[0]?.startTime;
-          end = this.getEntriesByName(endMark, "mark")[0]?.startTime;
-        } else {
-          start = Number.parseFloat(startOrMeasureOptions?.start) || this.now();
-          end = Number.parseFloat(startOrMeasureOptions?.end) || this.now();
-        }
-        const entry = new PerformanceMeasure(measureName, {
-          startTime: start,
-          detail: {
-            start,
-            end
-          }
-        });
-        this._entries.push(entry);
-        return entry;
-      }
-      setResourceTimingBufferSize(maxSize) {
-        this._resourceTimingBufferSize = maxSize;
-      }
-      addEventListener(type, listener, options) {
-        throw createNotImplementedError("Performance.addEventListener");
-      }
-      removeEventListener(type, listener, options) {
-        throw createNotImplementedError("Performance.removeEventListener");
-      }
-      dispatchEvent(event) {
-        throw createNotImplementedError("Performance.dispatchEvent");
-      }
-      toJSON() {
-        return this;
-      }
-    };
-    __name(Performance, "Performance");
-    PerformanceObserver = class {
-      __unenv__ = true;
-      _callback = null;
-      constructor(callback) {
-        this._callback = callback;
-      }
-      takeRecords() {
-        return [];
-      }
-      disconnect() {
-        throw createNotImplementedError("PerformanceObserver.disconnect");
-      }
-      observe(options) {
-        throw createNotImplementedError("PerformanceObserver.observe");
-      }
-      bind(fn) {
-        return fn;
-      }
-      runInAsyncScope(fn, thisArg, ...args) {
-        return fn.call(thisArg, ...args);
-      }
-      asyncId() {
-        return 0;
-      }
-      triggerAsyncId() {
-        return 0;
-      }
-      emitDestroy() {
-        return this;
-      }
-    };
-    __name(PerformanceObserver, "PerformanceObserver");
-    __publicField(PerformanceObserver, "supportedEntryTypes", []);
-    performance = globalThis.performance && "addEventListener" in globalThis.performance ? globalThis.performance : new Performance();
-  }
-});
-
-// node_modules/unenv/dist/runtime/node/perf_hooks.mjs
-var init_perf_hooks = __esm({
-  "node_modules/unenv/dist/runtime/node/perf_hooks.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_performance();
-  }
-});
-
-// node_modules/@cloudflare/unenv-preset/dist/runtime/polyfill/performance.mjs
-var init_performance2 = __esm({
-  "node_modules/@cloudflare/unenv-preset/dist/runtime/polyfill/performance.mjs"() {
-    init_perf_hooks();
-    globalThis.performance = performance;
-    globalThis.Performance = Performance;
-    globalThis.PerformanceEntry = PerformanceEntry;
-    globalThis.PerformanceMark = PerformanceMark;
-    globalThis.PerformanceMeasure = PerformanceMeasure;
-    globalThis.PerformanceObserver = PerformanceObserver;
-    globalThis.PerformanceObserverEntryList = PerformanceObserverEntryList;
-    globalThis.PerformanceResourceTiming = PerformanceResourceTiming;
-  }
-});
-
-// node_modules/unenv/dist/runtime/mock/noop.mjs
-var noop_default;
-var init_noop = __esm({
-  "node_modules/unenv/dist/runtime/mock/noop.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    noop_default = Object.assign(() => {
-    }, { __unenv__: true });
-  }
-});
-
-// node_modules/unenv/dist/runtime/node/console.mjs
-import { Writable } from "node:stream";
-var _console, _ignoreErrors, _stderr, _stdout, log, info, trace, debug, table, error, warn, createTask, clear, count, countReset, dir, dirxml, group, groupEnd, groupCollapsed, profile, profileEnd, time, timeEnd, timeLog, timeStamp, Console, _times, _stdoutErrorHandler, _stderrErrorHandler;
-var init_console = __esm({
-  "node_modules/unenv/dist/runtime/node/console.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_noop();
-    init_utils();
-    _console = globalThis.console;
-    _ignoreErrors = true;
-    _stderr = new Writable();
-    _stdout = new Writable();
-    log = _console?.log ?? noop_default;
-    info = _console?.info ?? log;
-    trace = _console?.trace ?? info;
-    debug = _console?.debug ?? log;
-    table = _console?.table ?? log;
-    error = _console?.error ?? log;
-    warn = _console?.warn ?? error;
-    createTask = _console?.createTask ?? /* @__PURE__ */ notImplemented("console.createTask");
-    clear = _console?.clear ?? noop_default;
-    count = _console?.count ?? noop_default;
-    countReset = _console?.countReset ?? noop_default;
-    dir = _console?.dir ?? noop_default;
-    dirxml = _console?.dirxml ?? noop_default;
-    group = _console?.group ?? noop_default;
-    groupEnd = _console?.groupEnd ?? noop_default;
-    groupCollapsed = _console?.groupCollapsed ?? noop_default;
-    profile = _console?.profile ?? noop_default;
-    profileEnd = _console?.profileEnd ?? noop_default;
-    time = _console?.time ?? noop_default;
-    timeEnd = _console?.timeEnd ?? noop_default;
-    timeLog = _console?.timeLog ?? noop_default;
-    timeStamp = _console?.timeStamp ?? noop_default;
-    Console = _console?.Console ?? /* @__PURE__ */ notImplementedClass("console.Console");
-    _times = /* @__PURE__ */ new Map();
-    _stdoutErrorHandler = noop_default;
-    _stderrErrorHandler = noop_default;
-  }
-});
-
-// node_modules/@cloudflare/unenv-preset/dist/runtime/node/console.mjs
-var workerdConsole, assert, clear2, context, count2, countReset2, createTask2, debug2, dir2, dirxml2, error2, group2, groupCollapsed2, groupEnd2, info2, log2, profile2, profileEnd2, table2, time2, timeEnd2, timeLog2, timeStamp2, trace2, warn2, console_default;
-var init_console2 = __esm({
-  "node_modules/@cloudflare/unenv-preset/dist/runtime/node/console.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_console();
-    workerdConsole = globalThis["console"];
-    ({
-      assert,
-      clear: clear2,
-      context: (
-        // @ts-expect-error undocumented public API
-        context
-      ),
-      count: count2,
-      countReset: countReset2,
-      createTask: (
-        // @ts-expect-error undocumented public API
-        createTask2
-      ),
-      debug: debug2,
-      dir: dir2,
-      dirxml: dirxml2,
-      error: error2,
-      group: group2,
-      groupCollapsed: groupCollapsed2,
-      groupEnd: groupEnd2,
-      info: info2,
-      log: log2,
-      profile: profile2,
-      profileEnd: profileEnd2,
-      table: table2,
-      time: time2,
-      timeEnd: timeEnd2,
-      timeLog: timeLog2,
-      timeStamp: timeStamp2,
-      trace: trace2,
-      warn: warn2
-    } = workerdConsole);
-    Object.assign(workerdConsole, {
-      Console,
-      _ignoreErrors,
-      _stderr,
-      _stderrErrorHandler,
-      _stdout,
-      _stdoutErrorHandler,
-      _times
-    });
-    console_default = workerdConsole;
-  }
-});
-
-// node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-console
-var init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console = __esm({
-  "node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-console"() {
-    init_console2();
-    globalThis.console = console_default;
-  }
-});
-
-// node_modules/unenv/dist/runtime/node/internal/process/hrtime.mjs
-var hrtime;
-var init_hrtime = __esm({
-  "node_modules/unenv/dist/runtime/node/internal/process/hrtime.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    hrtime = /* @__PURE__ */ Object.assign(/* @__PURE__ */ __name(function hrtime2(startTime) {
-      const now = Date.now();
-      const seconds = Math.trunc(now / 1e3);
-      const nanos = now % 1e3 * 1e6;
-      if (startTime) {
-        let diffSeconds = seconds - startTime[0];
-        let diffNanos = nanos - startTime[0];
-        if (diffNanos < 0) {
-          diffSeconds = diffSeconds - 1;
-          diffNanos = 1e9 + diffNanos;
-        }
-        return [diffSeconds, diffNanos];
-      }
-      return [seconds, nanos];
-    }, "hrtime"), { bigint: /* @__PURE__ */ __name(function bigint() {
-      return BigInt(Date.now() * 1e6);
-    }, "bigint") });
-  }
-});
-
-// node_modules/unenv/dist/runtime/node/internal/tty/read-stream.mjs
-import { Socket } from "node:net";
-var ReadStream;
-var init_read_stream = __esm({
-  "node_modules/unenv/dist/runtime/node/internal/tty/read-stream.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    ReadStream = class extends Socket {
-      fd;
-      constructor(fd) {
-        super();
-        this.fd = fd;
-      }
-      isRaw = false;
-      setRawMode(mode) {
-        this.isRaw = mode;
-        return this;
-      }
-      isTTY = false;
-    };
-    __name(ReadStream, "ReadStream");
-  }
-});
-
-// node_modules/unenv/dist/runtime/node/internal/tty/write-stream.mjs
-import { Socket as Socket2 } from "node:net";
-var WriteStream;
-var init_write_stream = __esm({
-  "node_modules/unenv/dist/runtime/node/internal/tty/write-stream.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    WriteStream = class extends Socket2 {
-      fd;
-      constructor(fd) {
-        super();
-        this.fd = fd;
-      }
-      clearLine(dir3, callback) {
-        callback && callback();
-        return false;
-      }
-      clearScreenDown(callback) {
-        callback && callback();
-        return false;
-      }
-      cursorTo(x, y, callback) {
-        callback && typeof callback === "function" && callback();
-        return false;
-      }
-      moveCursor(dx, dy, callback) {
-        callback && callback();
-        return false;
-      }
-      getColorDepth(env2) {
-        return 1;
-      }
-      hasColors(count3, env2) {
-        return false;
-      }
-      getWindowSize() {
-        return [this.columns, this.rows];
-      }
-      columns = 80;
-      rows = 24;
-      isTTY = false;
-    };
-    __name(WriteStream, "WriteStream");
-  }
-});
-
-// node_modules/unenv/dist/runtime/node/tty.mjs
-var init_tty = __esm({
-  "node_modules/unenv/dist/runtime/node/tty.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_read_stream();
-    init_write_stream();
-  }
-});
-
-// node_modules/unenv/dist/runtime/node/internal/process/process.mjs
-import { EventEmitter } from "node:events";
-var Process;
-var init_process = __esm({
-  "node_modules/unenv/dist/runtime/node/internal/process/process.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_tty();
-    init_utils();
-    Process = class extends EventEmitter {
-      env;
-      hrtime;
-      nextTick;
-      constructor(impl) {
-        super();
-        this.env = impl.env;
-        this.hrtime = impl.hrtime;
-        this.nextTick = impl.nextTick;
-        for (const prop of [...Object.getOwnPropertyNames(Process.prototype), ...Object.getOwnPropertyNames(EventEmitter.prototype)]) {
-          const value = this[prop];
-          if (typeof value === "function") {
-            this[prop] = value.bind(this);
-          }
-        }
-      }
-      emitWarning(warning, type, code) {
-        console.warn(`${code ? `[${code}] ` : ""}${type ? `${type}: ` : ""}${warning}`);
-      }
-      emit(...args) {
-        return super.emit(...args);
-      }
-      listeners(eventName) {
-        return super.listeners(eventName);
-      }
-      #stdin;
-      #stdout;
-      #stderr;
-      get stdin() {
-        return this.#stdin ??= new ReadStream(0);
-      }
-      get stdout() {
-        return this.#stdout ??= new WriteStream(1);
-      }
-      get stderr() {
-        return this.#stderr ??= new WriteStream(2);
-      }
-      #cwd = "/";
-      chdir(cwd2) {
-        this.#cwd = cwd2;
-      }
-      cwd() {
-        return this.#cwd;
-      }
-      arch = "";
-      platform = "";
-      argv = [];
-      argv0 = "";
-      execArgv = [];
-      execPath = "";
-      title = "";
-      pid = 200;
-      ppid = 100;
-      get version() {
-        return "";
-      }
-      get versions() {
-        return {};
-      }
-      get allowedNodeEnvironmentFlags() {
-        return /* @__PURE__ */ new Set();
-      }
-      get sourceMapsEnabled() {
-        return false;
-      }
-      get debugPort() {
-        return 0;
-      }
-      get throwDeprecation() {
-        return false;
-      }
-      get traceDeprecation() {
-        return false;
-      }
-      get features() {
-        return {};
-      }
-      get release() {
-        return {};
-      }
-      get connected() {
-        return false;
-      }
-      get config() {
-        return {};
-      }
-      get moduleLoadList() {
-        return [];
-      }
-      constrainedMemory() {
-        return 0;
-      }
-      availableMemory() {
-        return 0;
-      }
-      uptime() {
-        return 0;
-      }
-      resourceUsage() {
-        return {};
-      }
-      ref() {
-      }
-      unref() {
-      }
-      umask() {
-        throw createNotImplementedError("process.umask");
-      }
-      getBuiltinModule() {
-        return void 0;
-      }
-      getActiveResourcesInfo() {
-        throw createNotImplementedError("process.getActiveResourcesInfo");
-      }
-      exit() {
-        throw createNotImplementedError("process.exit");
-      }
-      reallyExit() {
-        throw createNotImplementedError("process.reallyExit");
-      }
-      kill() {
-        throw createNotImplementedError("process.kill");
-      }
-      abort() {
-        throw createNotImplementedError("process.abort");
-      }
-      dlopen() {
-        throw createNotImplementedError("process.dlopen");
-      }
-      setSourceMapsEnabled() {
-        throw createNotImplementedError("process.setSourceMapsEnabled");
-      }
-      loadEnvFile() {
-        throw createNotImplementedError("process.loadEnvFile");
-      }
-      disconnect() {
-        throw createNotImplementedError("process.disconnect");
-      }
-      cpuUsage() {
-        throw createNotImplementedError("process.cpuUsage");
-      }
-      setUncaughtExceptionCaptureCallback() {
-        throw createNotImplementedError("process.setUncaughtExceptionCaptureCallback");
-      }
-      hasUncaughtExceptionCaptureCallback() {
-        throw createNotImplementedError("process.hasUncaughtExceptionCaptureCallback");
-      }
-      initgroups() {
-        throw createNotImplementedError("process.initgroups");
-      }
-      openStdin() {
-        throw createNotImplementedError("process.openStdin");
-      }
-      assert() {
-        throw createNotImplementedError("process.assert");
-      }
-      binding() {
-        throw createNotImplementedError("process.binding");
-      }
-      permission = { has: /* @__PURE__ */ notImplemented("process.permission.has") };
-      report = {
-        directory: "",
-        filename: "",
-        signal: "SIGUSR2",
-        compact: false,
-        reportOnFatalError: false,
-        reportOnSignal: false,
-        reportOnUncaughtException: false,
-        getReport: /* @__PURE__ */ notImplemented("process.report.getReport"),
-        writeReport: /* @__PURE__ */ notImplemented("process.report.writeReport")
-      };
-      finalization = {
-        register: /* @__PURE__ */ notImplemented("process.finalization.register"),
-        unregister: /* @__PURE__ */ notImplemented("process.finalization.unregister"),
-        registerBeforeExit: /* @__PURE__ */ notImplemented("process.finalization.registerBeforeExit")
-      };
-      memoryUsage = Object.assign(() => ({
-        arrayBuffers: 0,
-        rss: 0,
-        external: 0,
-        heapTotal: 0,
-        heapUsed: 0
-      }), { rss: () => 0 });
-      mainModule = void 0;
-      domain = void 0;
-      send = void 0;
-      exitCode = void 0;
-      channel = void 0;
-      getegid = void 0;
-      geteuid = void 0;
-      getgid = void 0;
-      getgroups = void 0;
-      getuid = void 0;
-      setegid = void 0;
-      seteuid = void 0;
-      setgid = void 0;
-      setgroups = void 0;
-      setuid = void 0;
-      _events = void 0;
-      _eventsCount = void 0;
-      _exiting = void 0;
-      _maxListeners = void 0;
-      _debugEnd = void 0;
-      _debugProcess = void 0;
-      _fatalException = void 0;
-      _getActiveHandles = void 0;
-      _getActiveRequests = void 0;
-      _kill = void 0;
-      _preload_modules = void 0;
-      _rawDebug = void 0;
-      _startProfilerIdleNotifier = void 0;
-      _stopProfilerIdleNotifier = void 0;
-      _tickCallback = void 0;
-      _disconnect = void 0;
-      _handleQueue = void 0;
-      _pendingMessage = void 0;
-      _channel = void 0;
-      _send = void 0;
-      _linkedBinding = void 0;
-    };
-    __name(Process, "Process");
-  }
-});
-
-// node_modules/@cloudflare/unenv-preset/dist/runtime/node/process.mjs
-var globalProcess, getBuiltinModule, exit, platform, nextTick, unenvProcess, abort, addListener, allowedNodeEnvironmentFlags, hasUncaughtExceptionCaptureCallback, setUncaughtExceptionCaptureCallback, loadEnvFile, sourceMapsEnabled, arch, argv, argv0, chdir, config, connected, constrainedMemory, availableMemory, cpuUsage, cwd, debugPort, dlopen, disconnect, emit, emitWarning, env, eventNames, execArgv, execPath, finalization, features, getActiveResourcesInfo, getMaxListeners, hrtime3, kill, listeners, listenerCount, memoryUsage, on, off, once, pid, ppid, prependListener, prependOnceListener, rawListeners, release, removeAllListeners, removeListener, report, resourceUsage, setMaxListeners, setSourceMapsEnabled, stderr, stdin, stdout, title, throwDeprecation, traceDeprecation, umask, uptime, version, versions, domain, initgroups, moduleLoadList, reallyExit, openStdin, assert2, binding, send, exitCode, channel, getegid, geteuid, getgid, getgroups, getuid, setegid, seteuid, setgid, setgroups, setuid, permission, mainModule, _events, _eventsCount, _exiting, _maxListeners, _debugEnd, _debugProcess, _fatalException, _getActiveHandles, _getActiveRequests, _kill, _preload_modules, _rawDebug, _startProfilerIdleNotifier, _stopProfilerIdleNotifier, _tickCallback, _disconnect, _handleQueue, _pendingMessage, _channel, _send, _linkedBinding, _process, process_default;
-var init_process2 = __esm({
-  "node_modules/@cloudflare/unenv-preset/dist/runtime/node/process.mjs"() {
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_hrtime();
-    init_process();
-    globalProcess = globalThis["process"];
-    getBuiltinModule = globalProcess.getBuiltinModule;
-    ({ exit, platform, nextTick } = getBuiltinModule(
-      "node:process"
-    ));
-    unenvProcess = new Process({
-      env: globalProcess.env,
-      hrtime,
-      nextTick
-    });
-    ({
-      abort,
-      addListener,
-      allowedNodeEnvironmentFlags,
-      hasUncaughtExceptionCaptureCallback,
-      setUncaughtExceptionCaptureCallback,
-      loadEnvFile,
-      sourceMapsEnabled,
-      arch,
-      argv,
-      argv0,
-      chdir,
-      config,
-      connected,
-      constrainedMemory,
-      availableMemory,
-      cpuUsage,
-      cwd,
-      debugPort,
-      dlopen,
-      disconnect,
-      emit,
-      emitWarning,
-      env,
-      eventNames,
-      execArgv,
-      execPath,
-      finalization,
-      features,
-      getActiveResourcesInfo,
-      getMaxListeners,
-      hrtime: hrtime3,
-      kill,
-      listeners,
-      listenerCount,
-      memoryUsage,
-      on,
-      off,
-      once,
-      pid,
-      ppid,
-      prependListener,
-      prependOnceListener,
-      rawListeners,
-      release,
-      removeAllListeners,
-      removeListener,
-      report,
-      resourceUsage,
-      setMaxListeners,
-      setSourceMapsEnabled,
-      stderr,
-      stdin,
-      stdout,
-      title,
-      throwDeprecation,
-      traceDeprecation,
-      umask,
-      uptime,
-      version,
-      versions,
-      domain,
-      initgroups,
-      moduleLoadList,
-      reallyExit,
-      openStdin,
-      assert: assert2,
-      binding,
-      send,
-      exitCode,
-      channel,
-      getegid,
-      geteuid,
-      getgid,
-      getgroups,
-      getuid,
-      setegid,
-      seteuid,
-      setgid,
-      setgroups,
-      setuid,
-      permission,
-      mainModule,
-      _events,
-      _eventsCount,
-      _exiting,
-      _maxListeners,
-      _debugEnd,
-      _debugProcess,
-      _fatalException,
-      _getActiveHandles,
-      _getActiveRequests,
-      _kill,
-      _preload_modules,
-      _rawDebug,
-      _startProfilerIdleNotifier,
-      _stopProfilerIdleNotifier,
-      _tickCallback,
-      _disconnect,
-      _handleQueue,
-      _pendingMessage,
-      _channel,
-      _send,
-      _linkedBinding
-    } = unenvProcess);
-    _process = {
-      abort,
-      addListener,
-      allowedNodeEnvironmentFlags,
-      hasUncaughtExceptionCaptureCallback,
-      setUncaughtExceptionCaptureCallback,
-      loadEnvFile,
-      sourceMapsEnabled,
-      arch,
-      argv,
-      argv0,
-      chdir,
-      config,
-      connected,
-      constrainedMemory,
-      availableMemory,
-      cpuUsage,
-      cwd,
-      debugPort,
-      dlopen,
-      disconnect,
-      emit,
-      emitWarning,
-      env,
-      eventNames,
-      execArgv,
-      execPath,
-      exit,
-      finalization,
-      features,
-      getBuiltinModule,
-      getActiveResourcesInfo,
-      getMaxListeners,
-      hrtime: hrtime3,
-      kill,
-      listeners,
-      listenerCount,
-      memoryUsage,
-      nextTick,
-      on,
-      off,
-      once,
-      pid,
-      platform,
-      ppid,
-      prependListener,
-      prependOnceListener,
-      rawListeners,
-      release,
-      removeAllListeners,
-      removeListener,
-      report,
-      resourceUsage,
-      setMaxListeners,
-      setSourceMapsEnabled,
-      stderr,
-      stdin,
-      stdout,
-      title,
-      throwDeprecation,
-      traceDeprecation,
-      umask,
-      uptime,
-      version,
-      versions,
-      // @ts-expect-error old API
-      domain,
-      initgroups,
-      moduleLoadList,
-      reallyExit,
-      openStdin,
-      assert: assert2,
-      binding,
-      send,
-      exitCode,
-      channel,
-      getegid,
-      geteuid,
-      getgid,
-      getgroups,
-      getuid,
-      setegid,
-      seteuid,
-      setgid,
-      setgroups,
-      setuid,
-      permission,
-      mainModule,
-      _events,
-      _eventsCount,
-      _exiting,
-      _maxListeners,
-      _debugEnd,
-      _debugProcess,
-      _fatalException,
-      _getActiveHandles,
-      _getActiveRequests,
-      _kill,
-      _preload_modules,
-      _rawDebug,
-      _startProfilerIdleNotifier,
-      _stopProfilerIdleNotifier,
-      _tickCallback,
-      _disconnect,
-      _handleQueue,
-      _pendingMessage,
-      _channel,
-      _send,
-      _linkedBinding
-    };
-    process_default = _process;
-  }
-});
-
-// node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-process
-var init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process = __esm({
-  "node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-process"() {
-    init_process2();
-    globalThis.process = process_default;
-  }
-});
 
 // src/worker/utils/crypto.ts
 async function hashPassword(password) {
@@ -1019,18 +20,13 @@ var PASSWORD_SALT;
 var init_crypto = __esm({
   "src/worker/utils/crypto.ts"() {
     "use strict";
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
     PASSWORD_SALT = "cf_im_chat_salt_2026";
-    __name(hashPassword, "hashPassword");
   }
 });
 
 // src/worker/db/auth.ts
 async function ensureDefaultAdmin(db) {
-  if (defaultAdminEnsured)
-    return;
+  if (defaultAdminEnsured) return;
   const countRes = await db.prepare("SELECT COUNT(*) as count FROM agents").first();
   if (countRes && countRes.count === 0) {
     const adminId = "agent_" + crypto.randomUUID().slice(0, 8);
@@ -1053,8 +49,7 @@ async function ensureDefaultAdmin(db) {
 async function verifyAgent(db, username, password) {
   await ensureDefaultAdmin(db);
   const agent = await db.prepare("SELECT * FROM agents WHERE username = ?").bind(username).first();
-  if (!agent)
-    return null;
+  if (!agent) return null;
   const inputHash = await hashPassword(password);
   if (agent.password_hash === inputHash) {
     return agent;
@@ -1105,8 +100,7 @@ async function updateAgent(db, id, data) {
 }
 async function deleteAgent(db, id) {
   const agent = await getAgentById(db, id);
-  if (!agent)
-    throw new Error("Agent not found");
+  if (!agent) throw new Error("Agent not found");
   if (agent.username === "admin") {
     throw new Error("Cannot delete the default super admin");
   }
@@ -1114,8 +108,7 @@ async function deleteAgent(db, id) {
 }
 async function updateCurrentProfile(db, id, data) {
   const current = await getAgentById(db, id);
-  if (!current)
-    throw new Error("Account not found");
+  if (!current) throw new Error("Account not found");
   if (data.new_password) {
     if (!data.old_password) {
       throw new Error("Current password is required to change password");
@@ -1151,10 +144,8 @@ async function findLeastLoadedOnlineAgent(db) {
     ).all();
     list = adminRes.results || [];
   }
-  if (list.length === 0)
-    return null;
-  if (list.length === 1)
-    return { id: list[0].id, name: list[0].display_name, username: list[0].username };
+  if (list.length === 0) return null;
+  if (list.length === 1) return { id: list[0].id, name: list[0].display_name, username: list[0].username };
   const loadRes = await db.prepare(
     "SELECT assigned_agent_id, COUNT(*) as active_count FROM conversations WHERE status = 'active' AND assigned_agent_id IS NOT NULL GROUP BY assigned_agent_id"
   ).all();
@@ -1169,21 +160,8 @@ var defaultAdminEnsured;
 var init_auth = __esm({
   "src/worker/db/auth.ts"() {
     "use strict";
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
     init_crypto();
     defaultAdminEnsured = false;
-    __name(ensureDefaultAdmin, "ensureDefaultAdmin");
-    __name(verifyAgent, "verifyAgent");
-    __name(getAgentById, "getAgentById");
-    __name(getAllAgents, "getAllAgents");
-    __name(createAgent, "createAgent");
-    __name(updateAgent, "updateAgent");
-    __name(deleteAgent, "deleteAgent");
-    __name(updateCurrentProfile, "updateCurrentProfile");
-    __name(updateAgentStatus, "updateAgentStatus");
-    __name(findLeastLoadedOnlineAgent, "findLeastLoadedOnlineAgent");
   }
 });
 
@@ -1197,14 +175,13 @@ __export(sessionToken_exports, {
   verifyAgentToken: () => verifyAgentToken,
   verifyVisitorToken: () => verifyVisitorToken
 });
-function sessionSecret(env2) {
-  return env2.SESSION_SECRET || env2.ADMIN_SECURITY_CODE || env2.ADMIN_PATH_SECRET || "cf-im-dev-session-secret";
+function sessionSecret(env) {
+  return env.SESSION_SECRET || env.ADMIN_SECURITY_CODE || env.ADMIN_PATH_SECRET || "cf-im-dev-session-secret";
 }
 function b64url(bytes) {
   const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
   let s = "";
-  for (let i = 0; i < u8.length; i++)
-    s += String.fromCharCode(u8[i]);
+  for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 function b64urlJson(obj) {
@@ -1215,29 +192,28 @@ function fromB64url(s) {
   const b64 = s.replace(/-/g, "+").replace(/_/g, "/") + pad;
   const bin = atob(b64);
   const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++)
-    out[i] = bin.charCodeAt(i);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 }
-async function hmacKey(env2) {
+async function hmacKey(env) {
   return crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(sessionSecret(env2)),
+    new TextEncoder().encode(sessionSecret(env)),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign", "verify"]
   );
 }
-async function sign(env2, payloadB64) {
-  const key = await hmacKey(env2);
+async function sign(env, payloadB64) {
+  const key = await hmacKey(env);
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payloadB64));
   return b64url(sig);
 }
-async function verifySig(env2, payloadB64, sigB64) {
-  const key = await hmacKey(env2);
+async function verifySig(env, payloadB64, sigB64) {
+  const key = await hmacKey(env);
   return crypto.subtle.verify("HMAC", key, fromB64url(sigB64), new TextEncoder().encode(payloadB64));
 }
-async function issueAgentToken(env2, agent) {
+async function issueAgentToken(env, agent) {
   const payload = {
     t: "a",
     id: agent.id,
@@ -1245,10 +221,10 @@ async function issueAgentToken(env2, agent) {
     exp: Date.now() + AGENT_TTL_MS
   };
   const body = b64urlJson(payload);
-  const sig = await sign(env2, body);
+  const sig = await sign(env, body);
   return `${body}.${sig}`;
 }
-async function issueVisitorToken(env2, visitorId, conversationId) {
+async function issueVisitorToken(env, visitorId, conversationId) {
   const payload = {
     t: "v",
     vid: visitorId,
@@ -1256,32 +232,27 @@ async function issueVisitorToken(env2, visitorId, conversationId) {
     exp: Date.now() + VISITOR_TTL_MS
   };
   const body = b64urlJson(payload);
-  const sig = await sign(env2, body);
+  const sig = await sign(env, body);
   return `${body}.${sig}`;
 }
-async function verifyAgentToken(env2, token) {
+async function verifyAgentToken(env, token) {
   const parts = token.split(".");
-  if (parts.length !== 2)
-    return null;
+  if (parts.length !== 2) return null;
   const [body, sig] = parts;
-  if (!await verifySig(env2, body, sig))
-    return null;
+  if (!await verifySig(env, body, sig)) return null;
   try {
     const payload = JSON.parse(new TextDecoder().decode(fromB64url(body)));
-    if (payload.t !== "a" || !payload.id || !payload.exp || payload.exp < Date.now())
-      return null;
+    if (payload.t !== "a" || !payload.id || !payload.exp || payload.exp < Date.now()) return null;
     return payload;
   } catch {
     return null;
   }
 }
-async function verifyVisitorToken(env2, token, visitorId, conversationId) {
+async function verifyVisitorToken(env, token, visitorId, conversationId) {
   const parts = token.split(".");
-  if (parts.length !== 2)
-    return false;
+  if (parts.length !== 2) return false;
   const [body, sig] = parts;
-  if (!await verifySig(env2, body, sig))
-    return false;
+  if (!await verifySig(env, body, sig)) return false;
   try {
     const payload = JSON.parse(new TextDecoder().decode(fromB64url(body)));
     return payload.t === "v" && payload.vid === visitorId && payload.cid === conversationId && !!payload.exp && payload.exp >= Date.now();
@@ -1289,46 +260,29 @@ async function verifyVisitorToken(env2, token, visitorId, conversationId) {
     return false;
   }
 }
-function internalRequestHeaders(env2) {
+function internalRequestHeaders(env) {
   return {
     "Content-Type": "application/json",
-    "X-Internal-Secret": sessionSecret(env2)
+    "X-Internal-Secret": sessionSecret(env)
   };
 }
-function assertInternalRequest(env2, req) {
+function assertInternalRequest(env, req) {
   const got = req.headers.get("X-Internal-Secret") || "";
-  return !!got && got === sessionSecret(env2);
+  return !!got && got === sessionSecret(env);
 }
 var AGENT_TTL_MS, VISITOR_TTL_MS;
 var init_sessionToken = __esm({
   "src/worker/utils/sessionToken.ts"() {
     "use strict";
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
     AGENT_TTL_MS = 7 * 24 * 60 * 60 * 1e3;
     VISITOR_TTL_MS = 30 * 24 * 60 * 60 * 1e3;
-    __name(sessionSecret, "sessionSecret");
-    __name(b64url, "b64url");
-    __name(b64urlJson, "b64urlJson");
-    __name(fromB64url, "fromB64url");
-    __name(hmacKey, "hmacKey");
-    __name(sign, "sign");
-    __name(verifySig, "verifySig");
-    __name(issueAgentToken, "issueAgentToken");
-    __name(issueVisitorToken, "issueVisitorToken");
-    __name(verifyAgentToken, "verifyAgentToken");
-    __name(verifyVisitorToken, "verifyVisitorToken");
-    __name(internalRequestHeaders, "internalRequestHeaders");
-    __name(assertInternalRequest, "assertInternalRequest");
   }
 });
 
 // src/shared/langSettings.ts
 function settingKeyCandidates(baseKey, langCode) {
   const code = (langCode || "").trim();
-  if (!code)
-    return [baseKey];
+  if (!code) return [baseKey];
   const lower = code.toLowerCase();
   const underscored = lower.replace(/-/g, "_");
   const dashed = underscored.replace(/_/g, "-");
@@ -1345,23 +299,16 @@ function settingKeyCandidates(baseKey, langCode) {
 function getSettingForLang(settings, baseKey, langCode, fallback = "") {
   for (const key of settingKeyCandidates(baseKey, langCode)) {
     const val = settings[key];
-    if (val != null && String(val).trim() !== "")
-      return String(val);
+    if (val != null && String(val).trim() !== "") return String(val);
   }
   const bare = settings[baseKey];
-  if (bare != null && String(bare).trim() !== "")
-    return String(bare);
+  if (bare != null && String(bare).trim() !== "") return String(bare);
   return fallback;
 }
 var DEFAULT_WELCOME_MESSAGE;
 var init_langSettings = __esm({
   "src/shared/langSettings.ts"() {
     "use strict";
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    __name(settingKeyCandidates, "settingKeyCandidates");
-    __name(getSettingForLang, "getSettingForLang");
     DEFAULT_WELCOME_MESSAGE = "Hello! Welcome to live chat. How can we help you?";
   }
 });
@@ -1398,12 +345,6 @@ async function updateSystemSettings(db, settings) {
 var init_settings = __esm({
   "src/worker/db/settings.ts"() {
     "use strict";
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    __name(getSystemSettings, "getSystemSettings");
-    __name(getSystemSetting, "getSystemSetting");
-    __name(updateSystemSettings, "updateSystemSettings");
   }
 });
 
@@ -1412,9 +353,6 @@ var DEFAULT_WIDGET_ITEMS, DEFAULT_WIDGET_ITEMS_JSON;
 var init_defaultWidgetItems = __esm({
   "src/shared/defaultWidgetItems.ts"() {
     "use strict";
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
     DEFAULT_WIDGET_ITEMS = [
       {
         id: "wgt_default_chat",
@@ -1488,44 +426,36 @@ __export(sites_exports, {
   updateSiteSettings: () => updateSiteSettings
 });
 function isSiteSettingKey(key) {
-  if (SITE_SETTING_KEY_SET.has(key))
-    return true;
+  if (SITE_SETTING_KEY_SET.has(key)) return true;
   return key.startsWith("welcome_message_") || key.startsWith("offline_message_");
 }
 function normalizeHost(raw2) {
   let h = (raw2 || "").trim().toLowerCase();
-  if (!h)
-    return "";
+  if (!h) return "";
   try {
-    if (h.includes("://"))
-      h = new URL(h).hostname;
-    else if (h.includes("/"))
-      h = h.split("/")[0];
+    if (h.includes("://")) h = new URL(h).hostname;
+    else if (h.includes("/")) h = h.split("/")[0];
   } catch {
   }
   h = h.replace(/:\d+$/, "");
-  if (h.startsWith("www."))
-    h = h.slice(4);
+  if (h.startsWith("www.")) h = h.slice(4);
   return h;
 }
 function hostFromRequest(req, pageUrl) {
   if (pageUrl) {
     try {
       const h = normalizeHost(new URL(pageUrl).hostname);
-      if (h)
-        return h;
+      if (h) return h;
     } catch {
       const h = normalizeHost(pageUrl);
-      if (h)
-        return h;
+      if (h) return h;
     }
   }
   const origin = req.headers.get("Origin") || "";
   if (origin) {
     try {
       const h = normalizeHost(new URL(origin).hostname);
-      if (h)
-        return h;
+      if (h) return h;
     } catch {
     }
   }
@@ -1580,12 +510,12 @@ async function runEnsureSitesSchema(db) {
       )`
   ).run();
   await db.prepare(VISITOR_JOURNEY_DDL).run();
-  const tryAlter = /* @__PURE__ */ __name(async (sql) => {
+  const tryAlter = async (sql) => {
     try {
       await db.prepare(sql).run();
     } catch {
     }
-  }, "tryAlter");
+  };
   await tryAlter("ALTER TABLE conversations ADD COLUMN site_id TEXT");
   await tryAlter("CREATE INDEX IF NOT EXISTS idx_conversations_site ON conversations(site_id)");
   await tryAlter("ALTER TABLE conversations ADD COLUMN ip TEXT DEFAULT NULL");
@@ -1614,8 +544,7 @@ async function ensureSitesSchema(db) {
   return sitesSchemaReady;
 }
 async function attachHosts(db, sites) {
-  if (!sites.length)
-    return sites;
+  if (!sites.length) return sites;
   const res = await db.prepare("SELECT host, site_id, is_primary, created_at FROM site_hosts ORDER BY is_primary DESC, host ASC").all();
   const bySite = /* @__PURE__ */ new Map();
   for (const h of res.results || []) {
@@ -1636,44 +565,37 @@ async function listSites(db) {
 }
 async function listSitesForAgent(db, agent) {
   const all = await listSites(db);
-  if (agent.role === "admin")
-    return all;
+  if (agent.role === "admin") return all;
   const allowed = await getAgentSiteIds(db, agent.id);
   return all.filter((s) => allowed.has(s.id));
 }
 async function getSiteById(db, id) {
   await ensureSitesSchema(db);
   const row = await db.prepare("SELECT * FROM sites WHERE id = ?").bind(id).first();
-  if (!row)
-    return null;
+  if (!row) return null;
   const [withHosts] = await attachHosts(db, [row]);
   return withHosts;
 }
 async function resolveSiteByHost(db, hostRaw) {
   await ensureSitesSchema(db);
   const host = normalizeHost(hostRaw);
-  if (!host)
-    return null;
+  if (!host) return null;
   const row = await db.prepare("SELECT site_id FROM site_hosts WHERE host = ?").bind(host).first();
   if (row?.site_id) {
     const site = await getSiteById(db, row.site_id);
-    if (site && site.status === "active")
-      return site;
+    if (site && site.status === "active") return site;
   }
   return null;
 }
 async function createSite(db, data) {
   await ensureSitesSchema(db);
   const name = data.name.trim();
-  if (!name)
-    throw new Error("Site name cannot be empty");
+  if (!name) throw new Error("Site name cannot be empty");
   const hosts = [...new Set(data.hosts.map(normalizeHost).filter(Boolean))];
-  if (!hosts.length)
-    throw new Error("Register at least one domain");
+  if (!hosts.length) throw new Error("Register at least one domain");
   for (const h of hosts) {
     const taken = await db.prepare("SELECT site_id FROM site_hosts WHERE host = ?").bind(h).first();
-    if (taken)
-      throw new Error(`Domain ${h} is already assigned to another site`);
+    if (taken) throw new Error(`Domain ${h} is already assigned to another site`);
   }
   const id = `site_${crypto.randomUUID().slice(0, 8)}`;
   const now = Date.now();
@@ -1707,13 +629,11 @@ async function createSite(db, data) {
 async function updateSite(db, id, data) {
   await ensureSitesSchema(db);
   const existing = await getSiteById(db, id);
-  if (!existing)
-    throw new Error("Site not found");
+  if (!existing) throw new Error("Site not found");
   const now = Date.now();
   if (data.name !== void 0) {
     const name = data.name.trim();
-    if (!name)
-      throw new Error("Site name cannot be empty");
+    if (!name) throw new Error("Site name cannot be empty");
     await db.prepare("UPDATE sites SET name = ?, updated_at = ? WHERE id = ?").bind(name, now, id).run();
   }
   if (data.status !== void 0) {
@@ -1721,8 +641,7 @@ async function updateSite(db, id, data) {
   }
   if (data.hosts !== void 0) {
     const hosts = [...new Set(data.hosts.map(normalizeHost).filter(Boolean))];
-    if (!hosts.length)
-      throw new Error("Register at least one domain");
+    if (!hosts.length) throw new Error("Register at least one domain");
     for (const h of hosts) {
       const taken = await db.prepare("SELECT site_id FROM site_hosts WHERE host = ?").bind(h).first();
       if (taken && taken.site_id !== id) {
@@ -1751,8 +670,7 @@ async function getSiteSettingsMap(db, siteId) {
   await ensureSitesSchema(db);
   const res = await db.prepare("SELECT key, value FROM site_settings WHERE site_id = ?").bind(siteId).all();
   const map = {};
-  for (const row of res.results || [])
-    map[row.key] = row.value;
+  for (const row of res.results || []) map[row.key] = row.value;
   return map;
 }
 async function getMergedSiteSettings(db, siteId) {
@@ -1760,27 +678,22 @@ async function getMergedSiteSettings(db, siteId) {
   const site = await getSiteSettingsMap(db, siteId);
   const merged = { ...global };
   for (const [k, v] of Object.entries(site)) {
-    if (GA_SHARED_KEY_SET.has(k))
-      continue;
+    if (GA_SHARED_KEY_SET.has(k)) continue;
     merged[k] = v;
   }
   for (const k of GA_SHARED_SETTING_KEYS) {
     const g = (global[k] || "").trim();
     const s = (site[k] || "").trim();
-    if (g)
-      merged[k] = g;
-    else if (s)
-      merged[k] = s;
-    else if (merged[k] !== void 0 && !(merged[k] || "").trim())
-      delete merged[k];
+    if (g) merged[k] = g;
+    else if (s) merged[k] = s;
+    else if (merged[k] !== void 0 && !(merged[k] || "").trim()) delete merged[k];
   }
   return merged;
 }
 async function updateSiteSettings(db, siteId, settings) {
   await ensureSitesSchema(db);
   for (const [key, value] of Object.entries(settings)) {
-    if (!isSiteSettingKey(key))
-      continue;
+    if (!isSiteSettingKey(key)) continue;
     await db.prepare(
       `INSERT INTO site_settings (site_id, key, value) VALUES (?, ?, ?)
          ON CONFLICT(site_id, key) DO UPDATE SET value = excluded.value`
@@ -1801,17 +714,14 @@ async function setAgentSites(db, agentId, siteIds) {
   }
 }
 async function agentCanAccessSite(db, agent, siteId) {
-  if (!siteId)
-    return false;
-  if (agent.role === "admin")
-    return true;
+  if (!siteId) return false;
+  if (agent.role === "admin") return true;
   const ids = await getAgentSiteIds(db, agent.id);
   return ids.has(siteId);
 }
 async function resolveSiteFromRequest(db, req, pageUrl) {
   const host = hostFromRequest(req, pageUrl);
-  if (!host)
-    return null;
+  if (!host) return null;
   return resolveSiteByHost(db, host);
 }
 async function resolveSiteForVisitor(db, req, opts) {
@@ -1819,8 +729,7 @@ async function resolveSiteForVisitor(db, req, opts) {
   const pageHost = hint ? normalizeHost(hint) : hostFromRequest(req, opts?.pageUrl);
   if (pageHost) {
     const matched = await resolveSiteByHost(db, pageHost);
-    if (matched)
-      return matched;
+    if (matched) return matched;
   }
   let apiHost = "";
   try {
@@ -1831,8 +740,7 @@ async function resolveSiteForVisitor(db, req, opts) {
   if (apiHost && pageHost && apiHost === pageHost) {
     const sites = await listSites(db);
     const active = sites.find((s) => s.status === "active");
-    if (active)
-      return active;
+    if (active) return active;
   }
   return null;
 }
@@ -1840,9 +748,6 @@ var SITE_SETTING_KEYS, GA_SHARED_SETTING_KEYS, SITE_SETTING_KEY_SET, GA_SHARED_K
 var init_sites = __esm({
   "src/worker/db/sites.ts"() {
     "use strict";
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
     init_settings();
     init_defaultWidgetItems();
     SITE_SETTING_KEYS = [
@@ -1873,9 +778,6 @@ var init_sites = __esm({
     ];
     SITE_SETTING_KEY_SET = new Set(SITE_SETTING_KEYS);
     GA_SHARED_KEY_SET = new Set(GA_SHARED_SETTING_KEYS);
-    __name(isSiteSettingKey, "isSiteSettingKey");
-    __name(normalizeHost, "normalizeHost");
-    __name(hostFromRequest, "hostFromRequest");
     sitesSchemaReady = null;
     VISITOR_JOURNEY_DDL = `CREATE TABLE IF NOT EXISTS visitor_journey_logs (
   id TEXT PRIMARY KEY,
@@ -1886,24 +788,6 @@ var init_sites = __esm({
   stay_seconds INTEGER DEFAULT 0,
   created_at INTEGER NOT NULL
 )`;
-    __name(runEnsureSitesSchema, "runEnsureSitesSchema");
-    __name(ensureSitesSchema, "ensureSitesSchema");
-    __name(attachHosts, "attachHosts");
-    __name(listSites, "listSites");
-    __name(listSitesForAgent, "listSitesForAgent");
-    __name(getSiteById, "getSiteById");
-    __name(resolveSiteByHost, "resolveSiteByHost");
-    __name(createSite, "createSite");
-    __name(updateSite, "updateSite");
-    __name(deleteSite, "deleteSite");
-    __name(getSiteSettingsMap, "getSiteSettingsMap");
-    __name(getMergedSiteSettings, "getMergedSiteSettings");
-    __name(updateSiteSettings, "updateSiteSettings");
-    __name(getAgentSiteIds, "getAgentSiteIds");
-    __name(setAgentSites, "setAgentSites");
-    __name(agentCanAccessSite, "agentCanAccessSite");
-    __name(resolveSiteFromRequest, "resolveSiteFromRequest");
-    __name(resolveSiteForVisitor, "resolveSiteForVisitor");
   }
 });
 
@@ -1925,8 +809,7 @@ __export(conversations_exports, {
 });
 async function getOrCreateConversation(db, visitorId, siteId, visitorName, visitorLang, geo, contextData) {
   await ensureSitesSchema(db);
-  if (!siteId)
-    throw new Error("Missing site");
+  if (!siteId) throw new Error("Missing site");
   const pageContextJson = contextData?.page_context ? JSON.stringify(contextData.page_context) : null;
   const productSnapshotJson = contextData?.product_snapshot ? JSON.stringify(contextData.product_snapshot) : null;
   const deviceInfoJson = contextData?.device_info ? JSON.stringify(contextData.device_info) : null;
@@ -2003,22 +886,14 @@ async function getOrCreateConversation(db, visitorId, siteId, visitorName, visit
       } catch (e) {
       }
     }
-    if (geo?.ip?.trim())
-      conv.ip = geo.ip.trim();
-    if (geo?.country?.trim())
-      conv.country = geo.country.trim();
-    if (geo?.city?.trim())
-      conv.city = geo.city.trim();
-    if (geo?.isp?.trim())
-      conv.isp = geo.isp.trim();
-    if (geo?.timezone?.trim())
-      conv.timezone = geo.timezone.trim();
-    if (pageContextJson)
-      conv.page_context = pageContextJson;
-    if (productSnapshotJson)
-      conv.product_snapshot = productSnapshotJson;
-    if (deviceInfoJson)
-      conv.device_info = deviceInfoJson;
+    if (geo?.ip?.trim()) conv.ip = geo.ip.trim();
+    if (geo?.country?.trim()) conv.country = geo.country.trim();
+    if (geo?.city?.trim()) conv.city = geo.city.trim();
+    if (geo?.isp?.trim()) conv.isp = geo.isp.trim();
+    if (geo?.timezone?.trim()) conv.timezone = geo.timezone.trim();
+    if (pageContextJson) conv.page_context = pageContextJson;
+    if (productSnapshotJson) conv.product_snapshot = productSnapshotJson;
+    if (deviceInfoJson) conv.device_info = deviceInfoJson;
     return { conversation: conv, isNew: false };
   }
   const id = `conv_${crypto.randomUUID().slice(0, 8)}`;
@@ -2146,8 +1021,7 @@ async function getConversations(db, opts) {
   }
   sql += " ORDER BY last_message_time DESC LIMIT 150";
   let stmt = db.prepare(sql);
-  if (params.length > 0)
-    stmt = stmt.bind(...params);
+  if (params.length > 0) stmt = stmt.bind(...params);
   const res = await stmt.all();
   return res.results || [];
 }
@@ -2217,14 +1091,11 @@ async function listConversationMediaKeys(db, conversationId) {
     ).bind(conversationId).all();
     const keys = [];
     for (const row of res.results || []) {
-      if (!row.content)
-        continue;
+      if (!row.content) continue;
       const idx = row.content.indexOf("/media/");
-      if (idx === -1)
-        continue;
+      if (idx === -1) continue;
       const fileKey = row.content.substring(idx + "/media/".length).trim();
-      if (fileKey)
-        keys.push(fileKey);
+      if (fileKey) keys.push(fileKey);
     }
     return keys;
   } catch {
@@ -2232,12 +1103,10 @@ async function listConversationMediaKeys(db, conversationId) {
   }
 }
 async function deleteConversationMediaFromR2(db, bucket, conversationId, prefetchedKeys) {
-  if (!bucket)
-    return 0;
+  if (!bucket) return 0;
   try {
     const keysToDelete = prefetchedKeys ?? await listConversationMediaKeys(db, conversationId);
-    if (keysToDelete.length === 0)
-      return 0;
+    if (keysToDelete.length === 0) return 0;
     await Promise.allSettled(keysToDelete.map((k) => bucket.delete(k)));
     return keysToDelete.length;
   } catch (err) {
@@ -2315,24 +1184,9 @@ async function batchCleanupConversations(db, bucket, options) {
 var init_conversations = __esm({
   "src/worker/db/conversations.ts"() {
     "use strict";
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
     init_auth();
     init_langSettings();
     init_sites();
-    __name(getOrCreateConversation, "getOrCreateConversation");
-    __name(updateConversationContext, "updateConversationContext");
-    __name(getVisitorJourneyLogs, "getVisitorJourneyLogs");
-    __name(getConversations, "getConversations");
-    __name(getOrCreateWhatsAppConversation, "getOrCreateWhatsAppConversation");
-    __name(insertWhatsAppMessage, "insertWhatsAppMessage");
-    __name(countConversationMedia, "countConversationMedia");
-    __name(listConversationMediaKeys, "listConversationMediaKeys");
-    __name(deleteConversationMediaFromR2, "deleteConversationMediaFromR2");
-    __name(deleteConversation, "deleteConversation");
-    __name(updateConversationTag, "updateConversationTag");
-    __name(batchCleanupConversations, "batchCleanupConversations");
   }
 });
 
@@ -2464,18 +1318,16 @@ async function sendViaWeCom(webhookUrl, markdownText) {
     return { success: false, error: err.message };
   }
 }
-async function isEmailNotifyConfigured(env2) {
-  const settings = await getSystemSettings(env2.DB);
+async function isEmailNotifyConfigured(env) {
+  const settings = await getSystemSettings(env.DB);
   const channels = (settings["notify_channels"] || "").split(",").map((s) => s.trim());
-  if (!channels.includes("email"))
-    return false;
+  if (!channels.includes("email")) return false;
   const toEmail = (settings["notify_email_to"] || "").trim();
-  if (!toEmail)
-    return false;
+  if (!toEmail) return false;
   return Boolean((settings["resend_api_key"] || "").trim() || (settings["plunk_secret_key"] || "").trim());
 }
-async function dispatchLeaveMessageNotification(env2, data) {
-  const settings = await getSystemSettings(env2.DB);
+async function dispatchLeaveMessageNotification(env, data) {
+  const settings = await getSystemSettings(env.DB);
   const channels = (settings["notify_channels"] || "").split(",").map((s) => s.trim());
   const result = {};
   const timeStr = (/* @__PURE__ */ new Date()).toLocaleString("en-US", { timeZone: "UTC" });
@@ -2539,46 +1391,13 @@ ${data.content}`;
 var init_notifier = __esm({
   "src/worker/services/notifier.ts"() {
     "use strict";
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
     init_settings();
-    __name(sendViaResend, "sendViaResend");
-    __name(sendViaUsePlunk, "sendViaUsePlunk");
-    __name(sendEmailWithFailover, "sendEmailWithFailover");
-    __name(sendViaTelegram, "sendViaTelegram");
-    __name(sendViaWeCom, "sendViaWeCom");
-    __name(isEmailNotifyConfigured, "isEmailNotifyConfigured");
-    __name(dispatchLeaveMessageNotification, "dispatchLeaveMessageNotification");
   }
 });
 
-// src/worker/index.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/index.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/hono.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/hono-base.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // node_modules/hono/dist/compose.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-var compose = /* @__PURE__ */ __name((middleware, onError, onNotFound) => {
-  return (context2, next) => {
+var compose = (middleware, onError, onNotFound) => {
+  return (context, next) => {
     let index = -1;
     return dispatch(0);
     async function dispatch(i) {
@@ -2591,74 +1410,40 @@ var compose = /* @__PURE__ */ __name((middleware, onError, onNotFound) => {
       let handler;
       if (middleware[i]) {
         handler = middleware[i][0][0];
-        context2.req.routeIndex = i;
+        context.req.routeIndex = i;
       } else {
         handler = i === middleware.length && next || void 0;
       }
       if (handler) {
         try {
-          res = await handler(context2, () => dispatch(i + 1));
+          res = await handler(context, () => dispatch(i + 1));
         } catch (err) {
           if (err instanceof Error && onError) {
-            context2.error = err;
-            res = await onError(err, context2);
+            context.error = err;
+            res = await onError(err, context);
             isError = true;
           } else {
             throw err;
           }
         }
       } else {
-        if (context2.finalized === false && onNotFound) {
-          res = await onNotFound(context2);
+        if (context.finalized === false && onNotFound) {
+          res = await onNotFound(context);
         }
       }
-      if (res && (context2.finalized === false || isError)) {
-        context2.res = res;
+      if (res && (context.finalized === false || isError)) {
+        context.res = res;
       }
-      return context2;
+      return context;
     }
-    __name(dispatch, "dispatch");
   };
-}, "compose");
-
-// node_modules/hono/dist/context.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/request.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/http-exception.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
+};
 
 // node_modules/hono/dist/request/constants.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var GET_MATCH_RESULT = /* @__PURE__ */ Symbol();
 
-// node_modules/hono/dist/utils/body.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // node_modules/hono/dist/utils/buffer.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/utils/crypto.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/utils/buffer.js
-var bufferToFormData = /* @__PURE__ */ __name((arrayBuffer, contentType) => {
+var bufferToFormData = (arrayBuffer, contentType) => {
   const response = new Response(arrayBuffer, {
     headers: {
       // Normalize the media type (case-insensitive) while keeping parameters like the boundary
@@ -2666,13 +1451,13 @@ var bufferToFormData = /* @__PURE__ */ __name((arrayBuffer, contentType) => {
     }
   });
   return response.formData();
-}, "bufferToFormData");
+};
 
 // node_modules/hono/dist/utils/body.js
 var MAX_NESTING_DEPTH = 32;
 var MAX_NESTED_OBJECTS = 1e4;
-var isRawRequest = /* @__PURE__ */ __name((request) => "headers" in request, "isRawRequest");
-var parseBody = /* @__PURE__ */ __name(async (request, options = /* @__PURE__ */ Object.create(null)) => {
+var isRawRequest = (request) => "headers" in request;
+var parseBody = async (request, options = /* @__PURE__ */ Object.create(null)) => {
   const { all = false, dot = false } = options;
   const headers = isRawRequest(request) ? request.headers : request.raw.headers;
   const contentType = headers.get("Content-Type");
@@ -2681,7 +1466,7 @@ var parseBody = /* @__PURE__ */ __name(async (request, options = /* @__PURE__ */
     return parseFormData(request, { all, dot });
   }
   return {};
-}, "parseBody");
+};
 async function parseFormData(request, options) {
   if (!isRawRequest(request) && request.bodyCache.formData) {
     return convertFormDataToBodyData(
@@ -2701,7 +1486,6 @@ async function parseFormData(request, options) {
   }
   return {};
 }
-__name(parseFormData, "parseFormData");
 function convertFormDataToBodyData(formData, options) {
   const form = /* @__PURE__ */ Object.create(null);
   const nestingState = { count: 0 };
@@ -2724,8 +1508,7 @@ function convertFormDataToBodyData(formData, options) {
   }
   return form;
 }
-__name(convertFormDataToBodyData, "convertFormDataToBodyData");
-var handleParsingAllValues = /* @__PURE__ */ __name((form, key, value) => {
+var handleParsingAllValues = (form, key, value) => {
   if (form[key] !== void 0) {
     if (Array.isArray(form[key])) {
       ;
@@ -2740,8 +1523,8 @@ var handleParsingAllValues = /* @__PURE__ */ __name((form, key, value) => {
       form[key] = [value];
     }
   }
-}, "handleParsingAllValues");
-var handleParsingNestedValues = /* @__PURE__ */ __name((form, key, value, state) => {
+};
+var handleParsingNestedValues = (form, key, value, state) => {
   if (/(?:^|\.)__proto__\./.test(key)) {
     return;
   }
@@ -2763,28 +1546,25 @@ var handleParsingNestedValues = /* @__PURE__ */ __name((form, key, value, state)
       nestedForm = nestedForm[key2];
     }
   });
-}, "handleParsingNestedValues");
-var throwNestingLimitExceeded = /* @__PURE__ */ __name(() => {
+};
+var throwNestingLimitExceeded = () => {
   throw new Error("Nesting limit exceeded");
-}, "throwNestingLimitExceeded");
+};
 
 // node_modules/hono/dist/utils/url.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-var splitPath = /* @__PURE__ */ __name((path) => {
+var splitPath = (path) => {
   const paths = path.split("/");
   if (paths[0] === "") {
     paths.shift();
   }
   return paths;
-}, "splitPath");
-var splitRoutingPath = /* @__PURE__ */ __name((routePath) => {
+};
+var splitRoutingPath = (routePath) => {
   const { groups, path } = extractGroupsFromPath(routePath);
   const paths = splitPath(path);
   return replaceGroupMarks(paths, groups);
-}, "splitRoutingPath");
-var extractGroupsFromPath = /* @__PURE__ */ __name((path) => {
+};
+var extractGroupsFromPath = (path) => {
   const groups = [];
   path = path.replace(/\{[^}]+\}/g, (match2, index) => {
     const mark = `@${index}`;
@@ -2792,8 +1572,8 @@ var extractGroupsFromPath = /* @__PURE__ */ __name((path) => {
     return mark;
   });
   return { groups, path };
-}, "extractGroupsFromPath");
-var replaceGroupMarks = /* @__PURE__ */ __name((paths, groups) => {
+};
+var replaceGroupMarks = (paths, groups) => {
   for (let i = groups.length - 1; i >= 0; i--) {
     const [mark] = groups[i];
     for (let j = paths.length - 1; j >= 0; j--) {
@@ -2804,9 +1584,9 @@ var replaceGroupMarks = /* @__PURE__ */ __name((paths, groups) => {
     }
   }
   return paths;
-}, "replaceGroupMarks");
+};
 var patternCache = {};
-var getPattern = /* @__PURE__ */ __name((label, next) => {
+var getPattern = (label, next) => {
   if (label === "*") {
     return "*";
   }
@@ -2823,8 +1603,8 @@ var getPattern = /* @__PURE__ */ __name((label, next) => {
     return patternCache[cacheKey];
   }
   return null;
-}, "getPattern");
-var tryDecode = /* @__PURE__ */ __name((str, decoder) => {
+};
+var tryDecode = (str, decoder) => {
   try {
     return decoder(str);
   } catch {
@@ -2836,9 +1616,9 @@ var tryDecode = /* @__PURE__ */ __name((str, decoder) => {
       }
     });
   }
-}, "tryDecode");
-var tryDecodeURI = /* @__PURE__ */ __name((str) => tryDecode(str, decodeURI), "tryDecodeURI");
-var getPath = /* @__PURE__ */ __name((request) => {
+};
+var tryDecodeURI = (str) => tryDecode(str, decodeURI);
+var getPath = (request) => {
   const url = request.url;
   const start = url.indexOf("/", url.indexOf(":") + 4);
   let i = start;
@@ -2855,18 +1635,18 @@ var getPath = /* @__PURE__ */ __name((request) => {
     }
   }
   return url.slice(start, i);
-}, "getPath");
-var getPathNoStrict = /* @__PURE__ */ __name((request) => {
+};
+var getPathNoStrict = (request) => {
   const result = getPath(request);
   return result.length > 1 && result.at(-1) === "/" ? result.slice(0, -1) : result;
-}, "getPathNoStrict");
-var mergePath = /* @__PURE__ */ __name((base, sub, ...rest) => {
+};
+var mergePath = (base, sub, ...rest) => {
   if (rest.length) {
     sub = mergePath(sub, ...rest);
   }
   return `${base?.[0] === "/" ? "" : "/"}${base}${sub === "/" ? "" : `${base?.at(-1) === "/" ? "" : "/"}${sub?.[0] === "/" ? sub.slice(1) : sub}`}`;
-}, "mergePath");
-var checkOptionalParameter = /* @__PURE__ */ __name((path) => {
+};
+var checkOptionalParameter = (path) => {
   if (path.charCodeAt(path.length - 1) !== 63 || !path.includes(":")) {
     return null;
   }
@@ -2892,15 +1672,15 @@ var checkOptionalParameter = /* @__PURE__ */ __name((path) => {
     }
   });
   return results.filter((v, i, a) => a.indexOf(v) === i);
-}, "checkOptionalParameter");
-var tryDecodeURIComponent = /* @__PURE__ */ __name((str) => str.indexOf("%") !== -1 ? tryDecode(str, decodeURIComponent_) : str, "tryDecodeURIComponent");
-var _decodeURI = /* @__PURE__ */ __name((value) => {
+};
+var tryDecodeURIComponent = (str) => str.indexOf("%") !== -1 ? tryDecode(str, decodeURIComponent_) : str;
+var _decodeURI = (value) => {
   if (value.indexOf("+") !== -1) {
     value = value.replace(/\+/g, " ");
   }
   return tryDecodeURIComponent(value);
-}, "_decodeURI");
-var _getQueryParam = /* @__PURE__ */ __name((url, key, multiple) => {
+};
+var _getQueryParam = (url, key, multiple) => {
   const hashIndex = url.indexOf("#", 8);
   if (hashIndex !== -1) {
     url = url.slice(0, hashIndex);
@@ -2970,15 +1750,15 @@ var _getQueryParam = /* @__PURE__ */ __name((url, key, multiple) => {
     }
   }
   return key ? results[key] : results;
-}, "_getQueryParam");
+};
 var getQueryParam = _getQueryParam;
-var getQueryParams = /* @__PURE__ */ __name((url, key) => {
+var getQueryParams = (url, key) => {
   return _getQueryParam(url, key, true);
-}, "getQueryParams");
+};
 var decodeURIComponent_ = decodeURIComponent;
 
 // node_modules/hono/dist/request.js
-var HonoRequest = /* @__PURE__ */ __name(class {
+var HonoRequest = class {
   /**
    * `.raw` can get the raw Request object.
    *
@@ -3256,24 +2036,21 @@ var HonoRequest = /* @__PURE__ */ __name(class {
   get routePath() {
     return this.#matchResult[0].map(([[, route]]) => route)[this.routeIndex].path;
   }
-}, "HonoRequest");
+};
 
 // node_modules/hono/dist/utils/html.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var HtmlEscapedCallbackPhase = {
   Stringify: 1,
   BeforeStream: 2,
   Stream: 3
 };
-var raw = /* @__PURE__ */ __name((value, callbacks) => {
+var raw = (value, callbacks) => {
   const escapedString = new String(value);
   escapedString.isEscaped = true;
   escapedString.callbacks = callbacks;
   return escapedString;
-}, "raw");
-var resolveCallback = /* @__PURE__ */ __name(async (str, phase, preserveCallbacks, context2, buffer) => {
+};
+var resolveCallback = async (str, phase, preserveCallbacks, context, buffer) => {
   if (typeof str === "object" && !(str instanceof String)) {
     if (!(str instanceof Promise)) {
       str = str.toString();
@@ -3291,9 +2068,9 @@ var resolveCallback = /* @__PURE__ */ __name(async (str, phase, preserveCallback
   } else {
     buffer = [str];
   }
-  const resStr = Promise.all(callbacks.map((c) => c({ phase, buffer, context: context2 }))).then(
+  const resStr = Promise.all(callbacks.map((c) => c({ phase, buffer, context }))).then(
     (res) => Promise.all(
-      res.filter(Boolean).map((str2) => resolveCallback(str2, phase, false, context2, buffer))
+      res.filter(Boolean).map((str2) => resolveCallback(str2, phase, false, context, buffer))
     ).then(() => buffer[0])
   );
   if (preserveCallbacks) {
@@ -3301,18 +2078,18 @@ var resolveCallback = /* @__PURE__ */ __name(async (str, phase, preserveCallback
   } else {
     return resStr;
   }
-}, "resolveCallback");
+};
 
 // node_modules/hono/dist/context.js
 var TEXT_PLAIN = "text/plain; charset=UTF-8";
-var setDefaultContentType = /* @__PURE__ */ __name((contentType, headers) => {
+var setDefaultContentType = (contentType, headers) => {
   return {
     "Content-Type": contentType,
     ...headers
   };
-}, "setDefaultContentType");
-var createResponseInstance = /* @__PURE__ */ __name((body, init) => new Response(body, init), "createResponseInstance");
-var Context = /* @__PURE__ */ __name(class {
+};
+var createResponseInstance = (body, init) => new Response(body, init);
+var Context = class {
   #rawRequest;
   #req;
   /**
@@ -3593,9 +2370,9 @@ var Context = /* @__PURE__ */ __name(class {
     }
     if (headers) {
       if (!responseHeaders) {
-        let count3 = 0;
+        let count = 0;
         for (const k in headers) {
-          if (++count3 > 1 || typeof headers[k] !== "string") {
+          if (++count > 1 || typeof headers[k] !== "string") {
             responseHeaders = new Headers();
             break;
           }
@@ -3683,7 +2460,7 @@ var Context = /* @__PURE__ */ __name(class {
     );
   };
   html = (html, arg, headers) => {
-    const res = /* @__PURE__ */ __name((html2) => this.#newResponse(html2, arg, setDefaultContentType("text/html; charset=UTF-8", headers)), "res");
+    const res = (html2) => this.#newResponse(html2, arg, setDefaultContentType("text/html; charset=UTF-8", headers));
     return typeof html === "object" ? resolveCallback(html, HtmlEscapedCallbackPhase.Stringify, false, {}).then(res) : res(html);
   };
   /**
@@ -3727,38 +2504,32 @@ var Context = /* @__PURE__ */ __name(class {
     this.#notFoundHandler ??= () => createResponseInstance();
     return this.#notFoundHandler(this);
   };
-}, "Context");
+};
 
 // node_modules/hono/dist/router.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var METHOD_NAME_ALL = "ALL";
 var METHOD_NAME_ALL_LOWERCASE = "all";
 var METHODS = ["get", "post", "put", "delete", "options", "patch", "query"];
 var MESSAGE_MATCHER_IS_ALREADY_BUILT = "Can not add a route since the matcher is already built.";
-var UnsupportedPathError = /* @__PURE__ */ __name(class extends Error {
-}, "UnsupportedPathError");
+var UnsupportedPathError = class extends Error {
+};
 
 // node_modules/hono/dist/utils/constants.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var COMPOSED_HANDLER = "__COMPOSED_HANDLER";
 
 // node_modules/hono/dist/hono-base.js
-var notFoundHandler = /* @__PURE__ */ __name((c) => {
+var notFoundHandler = (c) => {
   return c.text("404 Not Found", 404);
-}, "notFoundHandler");
-var errorHandler = /* @__PURE__ */ __name((err, c) => {
+};
+var errorHandler = (err, c) => {
   if ("getResponse" in err) {
     const res = err.getResponse();
     return c.newResponse(res.body, res);
   }
   console.error(err);
   return c.text("Internal Server Error", 500);
-}, "errorHandler");
-var Hono = /* @__PURE__ */ __name(class _Hono {
+};
+var Hono = class _Hono {
   get;
   post;
   put;
@@ -3859,7 +2630,7 @@ var Hono = /* @__PURE__ */ __name(class _Hono {
       if (app2.errorHandler === errorHandler) {
         handler = r.handler;
       } else {
-        handler = /* @__PURE__ */ __name(async (c, next) => (await compose([], app2.errorHandler)(c, () => r.handler(c, next))).res, "handler");
+        handler = async (c, next) => (await compose([], app2.errorHandler)(c, () => r.handler(c, next))).res;
         handler[COMPOSED_HANDLER] = r.handler;
       }
       subApp.#addRoute(r.method, r.path, handler, r.basePath);
@@ -3964,7 +2735,7 @@ var Hono = /* @__PURE__ */ __name(class _Hono {
       } else {
         optionHandler = options.optionHandler;
         if (options.replaceRequest === false) {
-          replaceRequest = /* @__PURE__ */ __name((request) => request, "replaceRequest");
+          replaceRequest = (request) => request;
         } else {
           replaceRequest = options.replaceRequest;
         }
@@ -3990,13 +2761,13 @@ var Hono = /* @__PURE__ */ __name(class _Hono {
         return new Request(url, request);
       };
     })();
-    const handler = /* @__PURE__ */ __name(async (c, next) => {
+    const handler = async (c, next) => {
       const res = await applicationHandler(replaceRequest(c.req.raw), ...getOptions(c));
       if (res) {
         return res;
       }
       await next();
-    }, "handler");
+    };
     this.#addRoute(METHOD_NAME_ALL, mergePath(path, "*"), handler);
     return this;
   }
@@ -4018,16 +2789,16 @@ var Hono = /* @__PURE__ */ __name(class _Hono {
     }
     throw err;
   }
-  #dispatch(request, executionCtx, env2, method) {
+  #dispatch(request, executionCtx, env, method) {
     if (method === "HEAD") {
-      return (async () => new Response(null, await this.#dispatch(request, executionCtx, env2, "GET")))();
+      return (async () => new Response(null, await this.#dispatch(request, executionCtx, env, "GET")))();
     }
-    const path = this.getPath(request, { env: env2 });
+    const path = this.getPath(request, { env });
     const matchResult = this.router.match(method, path);
     const c = new Context(request, {
       path,
       matchResult,
-      env: env2,
+      env,
       executionCtx,
       notFoundHandler: this.#notFoundHandler
     });
@@ -4047,13 +2818,13 @@ var Hono = /* @__PURE__ */ __name(class _Hono {
     const composed = compose(matchResult[0], this.errorHandler, this.#notFoundHandler);
     return (async () => {
       try {
-        const context2 = await composed(c);
-        if (!context2.finalized) {
+        const context = await composed(c);
+        if (!context.finalized) {
           throw new Error(
             "Context is not finalized. Did you forget to return a Response object or `await next()`?"
           );
         }
-        return context2.res;
+        return context.res;
       } catch (err) {
         return this.#handleError(err, c);
       }
@@ -4121,32 +2892,16 @@ var Hono = /* @__PURE__ */ __name(class _Hono {
       event.respondWith(this.#dispatch(event.request, event, void 0, event.request.method));
     });
   };
-}, "_Hono");
-
-// node_modules/hono/dist/router/reg-exp-router/index.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/router/reg-exp-router/router.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
+};
 
 // node_modules/hono/dist/router/utils.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-var createNullObject = /* @__PURE__ */ __name(() => /* @__PURE__ */ Object.create(null), "createNullObject");
+var createNullObject = () => /* @__PURE__ */ Object.create(null);
 
 // node_modules/hono/dist/router/reg-exp-router/matcher.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var emptyParam = [];
 function match(method, path) {
   const matchers = this.buildAllMatchers();
-  const match2 = /* @__PURE__ */ __name((method2, path2) => {
+  const match2 = (method2, path2) => {
     const matcher = matchers[method2] || matchers[METHOD_NAME_ALL];
     const staticMatch = matcher[2][path2];
     if (staticMatch) {
@@ -4158,16 +2913,12 @@ function match(method, path) {
     }
     const index = match3.indexOf("", 1);
     return [matcher[1][index], match3];
-  }, "match2");
+  };
   this.match = match2;
   return match2(method, path);
 }
-__name(match, "match");
 
 // node_modules/hono/dist/router/reg-exp-router/node.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var LABEL_REG_EXP_STR = "[^/]+";
 var ONLY_WILDCARD_REG_EXP_STR = ".*";
 var TAIL_WILDCARD_REG_EXP_STR = "(?:|/.*)";
@@ -4192,13 +2943,12 @@ function compareKey(a, b) {
   }
   return a.length === b.length ? a < b ? -1 : 1 : b.length - a.length;
 }
-__name(compareKey, "compareKey");
-var Node = /* @__PURE__ */ __name(class _Node {
+var Node = class _Node {
   // handler index of a dynamic path, or -1 for a static path terminal
   #index;
   #varIndex;
   #children = createNullObject();
-  insert(tokens, index, paramMap, context2, isStatic) {
+  insert(tokens, index, paramMap, context, isStatic) {
     let node = this;
     for (let i = 0, len = tokens.length; i < len; i++) {
       const token = tokens[i];
@@ -4234,7 +2984,7 @@ var Node = /* @__PURE__ */ __name(class _Node {
           nextNode = node.#children[regexpStr] = new _Node();
         }
         if (name !== "") {
-          nextNode.#varIndex ??= context2.varIndex++;
+          nextNode.#varIndex ??= context.varIndex++;
           paramMap.push([name, nextNode.#varIndex]);
         }
       } else {
@@ -4273,13 +3023,10 @@ var Node = /* @__PURE__ */ __name(class _Node {
     }
     return "(?:" + strList.join("|") + ")";
   }
-}, "_Node");
+};
 
 // node_modules/hono/dist/router/reg-exp-router/trie.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-var Trie = /* @__PURE__ */ __name(class {
+var Trie = class {
   #context = { varIndex: 0 };
   #root = new Node();
   #index = 0;
@@ -4340,7 +3087,7 @@ var Trie = /* @__PURE__ */ __name(class {
     });
     return [new RegExp(`^${regexp}`), indexReplacementMap, paramReplacementMap];
   }
-}, "Trie");
+};
 
 // node_modules/hono/dist/router/reg-exp-router/router.js
 var wildcardRegExpCache = createNullObject();
@@ -4352,7 +3099,6 @@ function buildWildcardRegExp(path) {
     )}$`
   );
 }
-__name(buildWildcardRegExp, "buildWildcardRegExp");
 function findMiddleware(middleware, path) {
   for (const k of Object.keys(middleware).sort((a, b) => b.length - a.length)) {
     if (buildWildcardRegExp(k).test(path)) {
@@ -4361,8 +3107,7 @@ function findMiddleware(middleware, path) {
   }
   return void 0;
 }
-__name(findMiddleware, "findMiddleware");
-var RegExpRouter = /* @__PURE__ */ __name(class {
+var RegExpRouter = class {
   name = "RegExpRouter";
   #middleware;
   #routes;
@@ -4463,23 +3208,10 @@ var RegExpRouter = /* @__PURE__ */ __name(class {
     }
     return [regexp, indexReplacementMap.map((i) => handlerData[i]), staticMap];
   }
-}, "RegExpRouter");
-
-// node_modules/hono/dist/router/reg-exp-router/prepared-router.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/router/smart-router/index.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
+};
 
 // node_modules/hono/dist/router/smart-router/router.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-var SmartRouter = /* @__PURE__ */ __name(class {
+var SmartRouter = class {
   name = "SmartRouter";
   #routers = [];
   #routes = [];
@@ -4531,25 +3263,12 @@ var SmartRouter = /* @__PURE__ */ __name(class {
     }
     return this.#routers[0];
   }
-}, "SmartRouter");
-
-// node_modules/hono/dist/router/trie-router/index.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// node_modules/hono/dist/router/trie-router/router.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
+};
 
 // node_modules/hono/dist/router/trie-router/node.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var emptyParams = createNullObject();
 var order = 0;
-var Node2 = /* @__PURE__ */ __name(class _Node2 {
+var Node2 = class _Node2 {
   #methods = [];
   #children = createNullObject();
   #patterns = [];
@@ -4704,10 +3423,10 @@ var Node2 = /* @__PURE__ */ __name(class _Node2 {
     }
     return [handlerSets.map(({ handler, params }) => [handler, params])];
   }
-}, "_Node");
+};
 
 // node_modules/hono/dist/router/trie-router/router.js
-var TrieRouter = /* @__PURE__ */ __name(class {
+var TrieRouter = class {
   name = "TrieRouter";
   #node = new Node2();
   add(method, path, handler) {
@@ -4718,10 +3437,10 @@ var TrieRouter = /* @__PURE__ */ __name(class {
   match(method, path) {
     return this.#node.search(method, path);
   }
-}, "TrieRouter");
+};
 
 // node_modules/hono/dist/hono.js
-var Hono2 = /* @__PURE__ */ __name(class extends Hono {
+var Hono2 = class extends Hono {
   /**
    * Creates an instance of the Hono class.
    *
@@ -4733,13 +3452,10 @@ var Hono2 = /* @__PURE__ */ __name(class extends Hono {
       routers: [new RegExpRouter(), new TrieRouter()]
     });
   }
-}, "Hono");
+};
 
 // node_modules/hono/dist/middleware/cors/index.js
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-var cors = /* @__PURE__ */ __name((options) => {
+var cors = (options) => {
   const opts = {
     origin: "*",
     allowMethods: ["GET", "HEAD", "PUT", "POST", "DELETE", "PATCH", "QUERY"],
@@ -4772,11 +3488,10 @@ var cors = /* @__PURE__ */ __name((options) => {
       return () => "";
     }
   })(opts.allowMethods);
-  return /* @__PURE__ */ __name(async function cors2(c, next) {
+  return async function cors2(c, next) {
     function set(key, value) {
       c.res.headers.set(key, value);
     }
-    __name(set, "set");
     const allowOrigin = await findAllowOrigin(c.req.header("origin") || "", c);
     if (allowOrigin) {
       set("Access-Control-Allow-Origin", allowOrigin);
@@ -4821,27 +3536,20 @@ var cors = /* @__PURE__ */ __name((options) => {
     if (opts.origin !== "*") {
       c.header("Vary", "Origin", { append: true });
     }
-  }, "cors2");
-}, "cors");
+  };
+};
 
 // src/worker/routes/auth.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_auth();
 
 // src/worker/utils/turnstile.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 async function verifyTurnstileToken(token, secretKey, remoteIp) {
   const isProduction = !!secretKey && !secretKey.startsWith("1x");
   if (!isProduction && token === "CF_EDGE_PASS") {
     return true;
   }
   const key = secretKey || "1x0000000000000000000000000000000AA";
-  if (!token)
-    return false;
+  if (!token) return false;
   try {
     const formData = new FormData();
     formData.append("secret", key);
@@ -4860,89 +3568,58 @@ async function verifyTurnstileToken(token, secretKey, remoteIp) {
     return false;
   }
 }
-__name(verifyTurnstileToken, "verifyTurnstileToken");
 
 // src/worker/routes/auth.ts
 init_sessionToken();
 
-// src/worker/utils/rateLimit.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/worker/utils/clientGeo.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var CF_INFRA_IPS = /* @__PURE__ */ new Set([
   "2a06:98c0:3600::103",
   "2a06:98c0:3600::103".toLowerCase()
 ]);
 function normalizeIp(raw2) {
-  if (!raw2)
-    return "";
+  if (!raw2) return "";
   let s = String(raw2).trim();
-  if (!s)
-    return "";
+  if (!s) return "";
   const mapped = s.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i);
-  if (mapped)
-    s = mapped[1];
-  if (/^\d{1,3}(?:\.\d{1,3}){3}:\d+$/.test(s))
-    s = s.split(":")[0];
+  if (mapped) s = mapped[1];
+  if (/^\d{1,3}(?:\.\d{1,3}){3}:\d+$/.test(s)) s = s.split(":")[0];
   return s;
 }
-__name(normalizeIp, "normalizeIp");
 function isPrivateOrLocalIp(ip) {
   const v = ip.toLowerCase();
-  if (!v)
-    return true;
-  if (v === "::1" || v === "0.0.0.0" || v === "127.0.0.1")
-    return true;
-  if (v.startsWith("fc") || v.startsWith("fd") || v.startsWith("fe80:"))
-    return true;
-  if (/^10\./.test(v))
-    return true;
-  if (/^127\./.test(v))
-    return true;
-  if (/^192\.168\./.test(v))
-    return true;
-  if (/^169\.254\./.test(v))
-    return true;
+  if (!v) return true;
+  if (v === "::1" || v === "0.0.0.0" || v === "127.0.0.1") return true;
+  if (v.startsWith("fc") || v.startsWith("fd") || v.startsWith("fe80:")) return true;
+  if (/^10\./.test(v)) return true;
+  if (/^127\./.test(v)) return true;
+  if (/^192\.168\./.test(v)) return true;
+  if (/^169\.254\./.test(v)) return true;
   const m = v.match(/^172\.(\d+)\./);
   if (m) {
     const n = Number(m[1]);
-    if (n >= 16 && n <= 31)
-      return true;
+    if (n >= 16 && n <= 31) return true;
   }
   return false;
 }
-__name(isPrivateOrLocalIp, "isPrivateOrLocalIp");
 function isUnusableClientIp(ip) {
   const v = normalizeIp(ip);
-  if (!v)
-    return true;
-  if (CF_INFRA_IPS.has(v.toLowerCase()))
-    return true;
-  if (isPrivateOrLocalIp(v))
-    return true;
+  if (!v) return true;
+  if (CF_INFRA_IPS.has(v.toLowerCase())) return true;
+  if (isPrivateOrLocalIp(v)) return true;
   return false;
 }
-__name(isUnusableClientIp, "isUnusableClientIp");
 function pickFirstUsableIp(candidates) {
   for (const c of candidates) {
     const ip = normalizeIp(c);
-    if (ip && !isUnusableClientIp(ip))
-      return ip;
+    if (ip && !isUnusableClientIp(ip)) return ip;
   }
   return "";
 }
-__name(pickFirstUsableIp, "pickFirstUsableIp");
 function parseForwardedFor(header) {
-  if (!header)
-    return [];
+  if (!header) return [];
   return header.split(",").map((p) => normalizeIp(p)).filter(Boolean);
 }
-__name(parseForwardedFor, "parseForwardedFor");
 function extractClientGeo(request, clientTimezoneHint) {
   const h = request.headers;
   const cf = request.cf;
@@ -4965,7 +3642,6 @@ function extractClientGeo(request, clientTimezoneHint) {
   const timezone = (cf?.timezone || "").trim() || (clientTimezoneHint || "").trim() || "";
   return { ip, country, city, region, isp, timezone };
 }
-__name(extractClientGeo, "extractClientGeo");
 
 // src/worker/utils/rateLimit.ts
 async function enforceRateLimit(options) {
@@ -4974,17 +3650,17 @@ async function enforceRateLimit(options) {
   const cache = caches.default;
   try {
     const hit = await cache.match(cacheKey);
-    let count3 = 0;
+    let count = 0;
     if (hit) {
-      count3 = Number(hit.headers.get("X-Count") || "0") || 0;
+      count = Number(hit.headers.get("X-Count") || "0") || 0;
     }
-    count3 += 1;
-    if (count3 > limit) {
+    count += 1;
+    if (count > limit) {
       return { ok: false, retryAfterSec: windowSec };
     }
     const res = new Response("1", {
       headers: {
-        "X-Count": String(count3),
+        "X-Count": String(count),
         "Cache-Control": `max-age=${windowSec}`
       }
     });
@@ -4994,30 +3670,22 @@ async function enforceRateLimit(options) {
     return { ok: true };
   }
 }
-__name(enforceRateLimit, "enforceRateLimit");
 function clientIp(c) {
   if (c.req.raw) {
     const geo = extractClientGeo(c.req.raw);
-    if (geo.ip)
-      return geo.ip;
+    if (geo.ip) return geo.ip;
   }
   return c.req.header("cf-connecting-ip") || c.req.header("true-client-ip") || c.req.header("x-real-ip") || "unknown";
 }
-__name(clientIp, "clientIp");
 
 // src/worker/middleware/auth.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_auth();
 init_sessionToken();
 function extractBearer(c) {
   const auth = c.req.header("Authorization") || c.req.header("authorization") || "";
-  if (auth.startsWith("Bearer "))
-    return auth.slice(7).trim();
+  if (auth.startsWith("Bearer ")) return auth.slice(7).trim();
   return (c.req.header("x-session-token") || "").trim();
 }
-__name(extractBearer, "extractBearer");
 async function requireAgent(c) {
   const token = extractBearer(c);
   if (!token) {
@@ -5036,29 +3704,24 @@ async function requireAgent(c) {
   }
   return agent;
 }
-__name(requireAgent, "requireAgent");
 async function requireAdmin(c) {
   const agent = await requireAgent(c);
-  if (agent instanceof Response)
-    return agent;
+  if (agent instanceof Response) return agent;
   if (agent.role !== "admin") {
     return c.json({ success: false, message: "Forbidden: super admin only" }, 403);
   }
   return agent;
 }
-__name(requireAdmin, "requireAdmin");
 function isErrorResponse(v) {
   return v instanceof Response;
 }
-__name(isErrorResponse, "isErrorResponse");
 async function requireAgentOrVisitorAccess(c, conversationId, conversationVisitorId) {
   const token = extractBearer(c);
   if (token) {
     const agentPayload = await verifyAgentToken(c.env, token);
     if (agentPayload) {
       const agent = await getAgentById(c.env.DB, agentPayload.id);
-      if (agent)
-        return { kind: "agent", agent };
+      if (agent) return { kind: "agent", agent };
     }
   }
   const { verifyVisitorToken: verifyVisitorToken2 } = await Promise.resolve().then(() => (init_sessionToken(), sessionToken_exports));
@@ -5069,7 +3732,6 @@ async function requireAgentOrVisitorAccess(c, conversationId, conversationVisito
   }
   return c.json({ success: false, message: "Unauthorized: no access to this conversation" }, 401);
 }
-__name(requireAgentOrVisitorAccess, "requireAgentOrVisitorAccess");
 
 // src/worker/routes/auth.ts
 init_sessionToken();
@@ -5136,8 +3798,7 @@ authRouter.post("/login", async (c) => {
 });
 authRouter.post("/status", async (c) => {
   const agent = await requireAgent(c);
-  if (isErrorResponse(agent))
-    return agent;
+  if (isErrorResponse(agent)) return agent;
   const { status } = await c.req.json();
   if (!status) {
     return c.json({ success: false, message: "Missing parameters" }, 400);
@@ -5145,13 +3806,13 @@ authRouter.post("/status", async (c) => {
   await updateAgentStatus(c.env.DB, agent.id, status);
   try {
     const res = await c.env.DB.prepare("SELECT count(1) as count FROM agents WHERE status = 'online'").first();
-    const count3 = res?.count || 0;
+    const count = res?.count || 0;
     const stub = c.env.COORDINATOR.get(c.env.COORDINATOR.idFromName("global_chat_coordinator"));
     await stub.fetch(
       new Request("http://coordinator/broadcast-status", {
         method: "POST",
         headers: internalRequestHeaders(c.env),
-        body: JSON.stringify({ has_online: count3 > 0, online_count: count3 })
+        body: JSON.stringify({ has_online: count > 0, online_count: count })
       })
     );
   } catch (e) {
@@ -5161,13 +3822,13 @@ authRouter.post("/status", async (c) => {
 authRouter.get("/online-status", async (c) => {
   try {
     const res = await c.env.DB.prepare("SELECT count(1) as count FROM agents WHERE status = 'online'").first();
-    const count3 = res?.count || 0;
+    const count = res?.count || 0;
     c.header("Cache-Control", "public, max-age=60, s-maxage=60");
     return c.json({
       success: true,
       data: {
-        has_online: count3 > 0,
-        online_count: count3
+        has_online: count > 0,
+        online_count: count
       }
     });
   } catch (err) {
@@ -5176,8 +3837,7 @@ authRouter.get("/online-status", async (c) => {
 });
 authRouter.get("/me", async (c) => {
   const agent = await requireAgent(c);
-  if (isErrorResponse(agent))
-    return agent;
+  if (isErrorResponse(agent)) return agent;
   return c.json({
     success: true,
     data: {
@@ -5192,8 +3852,7 @@ authRouter.get("/me", async (c) => {
 authRouter.post("/profile", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const body = await c.req.json();
     const { username, display_name, old_password, new_password } = body;
     if (!username || !display_name) {
@@ -5226,15 +3885,9 @@ authRouter.post("/profile", async (c) => {
 });
 
 // src/worker/routes/chat.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_conversations();
 
 // src/worker/db/messages.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 async function getMessagesByConversation(db, conversationId, limit = 40, beforeTime, afterTime) {
   let query = "SELECT * FROM messages WHERE conversation_id = ?";
   const params = [conversationId];
@@ -5252,7 +3905,6 @@ async function getMessagesByConversation(db, conversationId, limit = 40, beforeT
   const list = res.results || [];
   return list.reverse();
 }
-__name(getMessagesByConversation, "getMessagesByConversation");
 async function insertMessage(db, msg) {
   const createdAt = msg.created_at || Date.now();
   const fullMsg = {
@@ -5277,14 +3929,10 @@ async function insertMessage(db, msg) {
     fullMsg.created_at
   ).run();
   let summary = fullMsg.content;
-  if (fullMsg.message_type === "image")
-    summary = "[Image]";
-  else if (fullMsg.message_type === "audio")
-    summary = "[Voice]";
-  else if (fullMsg.message_type === "file")
-    summary = "[File]";
-  else if (fullMsg.message_type === "video")
-    summary = "[Video]";
+  if (fullMsg.message_type === "image") summary = "[Image]";
+  else if (fullMsg.message_type === "audio") summary = "[Voice]";
+  else if (fullMsg.message_type === "file") summary = "[File]";
+  else if (fullMsg.message_type === "video") summary = "[Video]";
   if (fullMsg.sender_type === "visitor") {
     await db.prepare(
       `UPDATE conversations SET 
@@ -5304,7 +3952,6 @@ async function insertMessage(db, msg) {
   }
   return fullMsg;
 }
-__name(insertMessage, "insertMessage");
 async function markConversationAsRead(db, conversationId, byRole) {
   if (byRole === "agent") {
     await db.prepare("UPDATE conversations SET unread_agent_count = 0 WHERE id = ?").bind(conversationId).run();
@@ -5312,22 +3959,17 @@ async function markConversationAsRead(db, conversationId, byRole) {
     await db.prepare("UPDATE conversations SET unread_visitor_count = 0 WHERE id = ?").bind(conversationId).run();
   }
 }
-__name(markConversationAsRead, "markConversationAsRead");
 
 // src/worker/routes/chat.ts
 init_auth();
 
 // src/worker/db/i18n.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 async function getLanguages(db) {
   const res = await db.prepare(
     "SELECT code, name, is_default, created_at FROM i18n_languages ORDER BY is_default DESC, created_at ASC"
   ).all();
   return res.results || [];
 }
-__name(getLanguages, "getLanguages");
 async function addLanguage(db, code, name) {
   const existing = await db.prepare("SELECT code FROM i18n_languages WHERE code = ?").bind(code).first();
   if (existing) {
@@ -5348,30 +3990,25 @@ async function addLanguage(db, code, name) {
     }
   }
 }
-__name(addLanguage, "addLanguage");
 async function deleteLanguage(db, code) {
   const lang = await db.prepare("SELECT is_default FROM i18n_languages WHERE code = ?").bind(code).first();
-  if (!lang)
-    throw new Error("Language not found");
+  if (!lang) throw new Error("Language not found");
   if (lang.is_default === 1) {
     throw new Error("Cannot delete the default language");
   }
   await db.prepare("DELETE FROM i18n_translations WHERE lang_code = ?").bind(code).run();
   await db.prepare("DELETE FROM i18n_languages WHERE code = ?").bind(code).run();
 }
-__name(deleteLanguage, "deleteLanguage");
 async function setDefaultLanguage(db, code) {
   await db.prepare("UPDATE i18n_languages SET is_default = 0").run();
   await db.prepare("UPDATE i18n_languages SET is_default = 1 WHERE code = ?").bind(code).run();
 }
-__name(setDefaultLanguage, "setDefaultLanguage");
 async function ensureDescriptionColumn(db) {
   try {
     await db.prepare("ALTER TABLE i18n_translations ADD COLUMN description TEXT").run();
   } catch {
   }
 }
-__name(ensureDescriptionColumn, "ensureDescriptionColumn");
 async function getTranslations(db, langCode) {
   await ensureDescriptionColumn(db);
   let query = "SELECT lang_code, key, value, is_custom, description FROM i18n_translations";
@@ -5413,7 +4050,6 @@ async function getTranslations(db, langCode) {
     keyDescriptions
   };
 }
-__name(getTranslations, "getTranslations");
 async function saveTranslations(db, langCode, translations) {
   for (const [key, value] of Object.entries(translations)) {
     const id = `${langCode}:${key}`;
@@ -5424,11 +4060,9 @@ async function saveTranslations(db, langCode, translations) {
     ).bind(id, langCode, key, value).run();
   }
 }
-__name(saveTranslations, "saveTranslations");
 async function addCustomKey(db, key, defaultValue, description) {
   const cleanKey = key.trim();
-  if (!cleanKey)
-    throw new Error("Key name cannot be empty");
+  if (!cleanKey) throw new Error("Key name cannot be empty");
   await ensureDescriptionColumn(db);
   const memo = (description || "").trim();
   const languages = await getLanguages(db);
@@ -5441,14 +4075,12 @@ async function addCustomKey(db, key, defaultValue, description) {
     ).bind(id, lang.code, cleanKey, defaultValue, memo).run();
   }
 }
-__name(addCustomKey, "addCustomKey");
 async function deleteCustomKey(db, key) {
   const cleanKey = key.trim();
   await db.prepare(
     "DELETE FROM i18n_translations WHERE key = ? AND is_custom = 1"
   ).bind(cleanKey).run();
 }
-__name(deleteCustomKey, "deleteCustomKey");
 
 // src/worker/routes/chat.ts
 init_langSettings();
@@ -5562,8 +4194,7 @@ chatRouter.post("/visitor/context", async (c) => {
       return c.json({ success: false, message: "Incomplete parameters" }, 400);
     }
     const access = await requireAgentOrVisitorAccess(c, conversation_id, visitor_id);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     if (access.kind === "visitor" && access.visitorId !== visitor_id) {
       return c.json({ success: false, message: "Unauthorized: conversation mismatch" }, 403);
     }
@@ -5619,8 +4250,7 @@ chatRouter.post("/visitor/context", async (c) => {
 chatRouter.get("/conversations/:id/journey", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const convId = c.req.param("id");
     const list = await getVisitorJourneyLogs(c.env.DB, convId);
     return c.json({ success: true, data: list });
@@ -5631,9 +4261,8 @@ chatRouter.get("/conversations/:id/journey", async (c) => {
 chatRouter.get("/conversations", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
-    const platform2 = c.req.query("platform") || void 0;
+    if (isErrorResponse(agent)) return agent;
+    const platform = c.req.query("platform") || void 0;
     const siteId = (c.req.query("site_id") || "").trim();
     if (!siteId) {
       return c.json({ success: false, message: "Select a site (site_id)" }, 400);
@@ -5641,7 +4270,7 @@ chatRouter.get("/conversations", async (c) => {
     if (!await agentCanAccessSite(c.env.DB, agent, siteId)) {
       return c.json({ success: false, message: "No permission to access conversations on this site" }, 403);
     }
-    const list = await getConversations(c.env.DB, { siteId, platform: platform2 });
+    const list = await getConversations(c.env.DB, { siteId, platform });
     return c.json({ success: true, data: list });
   } catch (err) {
     return c.json({ success: false, message: err.message }, 500);
@@ -5651,11 +4280,9 @@ chatRouter.get("/conversations/:id/messages", async (c) => {
   try {
     const convId = c.req.param("id");
     const conv = await c.env.DB.prepare("SELECT id, visitor_id FROM conversations WHERE id = ?").bind(convId).first();
-    if (!conv)
-      return c.json({ success: false, message: "Conversation not found" }, 404);
+    if (!conv) return c.json({ success: false, message: "Conversation not found" }, 404);
     const access = await requireAgentOrVisitorAccess(c, conv.id, conv.visitor_id);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const limit = Number(c.req.query("limit")) || 40;
     const before = Number(c.req.query("before")) || void 0;
     const after = Number(c.req.query("after")) || void 0;
@@ -5669,11 +4296,9 @@ chatRouter.post("/conversations/:id/read", async (c) => {
   try {
     const convId = c.req.param("id");
     const conv = await c.env.DB.prepare("SELECT id, visitor_id FROM conversations WHERE id = ?").bind(convId).first();
-    if (!conv)
-      return c.json({ success: false, message: "Conversation not found" }, 404);
+    if (!conv) return c.json({ success: false, message: "Conversation not found" }, 404);
     const access = await requireAgentOrVisitorAccess(c, conv.id, conv.visitor_id);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const { by } = await c.req.json();
     if (by) {
       await markConversationAsRead(c.env.DB, convId, by);
@@ -5686,11 +4311,10 @@ chatRouter.post("/conversations/:id/read", async (c) => {
 chatRouter.get("/conversations/:id/media-count", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const convId = c.req.param("id");
-    const count3 = await countConversationMedia(c.env.DB, convId);
-    return c.json({ success: true, data: { count: count3 } });
+    const count = await countConversationMedia(c.env.DB, convId);
+    return c.json({ success: true, data: { count } });
   } catch (err) {
     return c.json({ success: false, message: err.message }, 500);
   }
@@ -5698,8 +4322,7 @@ chatRouter.get("/conversations/:id/media-count", async (c) => {
 chatRouter.delete("/conversations/:id", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const convId = c.req.param("id");
     if (c.env.COORDINATOR) {
       try {
@@ -5729,8 +4352,7 @@ chatRouter.delete("/conversations/:id", async (c) => {
 chatRouter.post("/conversations/:id/tag", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const convId = c.req.param("id");
     const { tag } = await c.req.json();
     const { updateConversationTag: updateConversationTag2 } = await Promise.resolve().then(() => (init_conversations(), conversations_exports));
@@ -5743,17 +4365,16 @@ chatRouter.post("/conversations/:id/tag", async (c) => {
 chatRouter.post("/admin/conversations/batch-cleanup", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const body = await c.req.json();
     const { clean_silent, group_ids, tag_mode } = body;
     const { batchCleanupConversations: batchCleanupConversations2 } = await Promise.resolve().then(() => (init_conversations(), conversations_exports));
-    const count3 = await batchCleanupConversations2(c.env.DB, c.env.MEDIA_BUCKET, {
+    const count = await batchCleanupConversations2(c.env.DB, c.env.MEDIA_BUCKET, {
       cleanSilent: clean_silent,
       groupIds: group_ids,
       tagMode: tag_mode
     });
-    return c.json({ success: true, deleted_count: count3 });
+    return c.json({ success: true, deleted_count: count });
   } catch (err) {
     return c.json({ success: false, message: err.message }, 500);
   }
@@ -5775,8 +4396,7 @@ chatRouter.get("/widget/config", async (c) => {
     const custom_icon = settingsMap.widget_custom_icon || "";
     const button_title = settingsMap.widget_button_title || "Live chat";
     let widget_items_json = (settingsMap.widget_items_json || "").trim();
-    if (!widget_items_json)
-      widget_items_json = DEFAULT_WIDGET_ITEMS_JSON;
+    if (!widget_items_json) widget_items_json = DEFAULT_WIDGET_ITEMS_JSON;
     const ga_enabled = settingsMap.ga_enabled === "1";
     const ga_measurement_id = (settingsMap.ga_measurement_id || "").trim() || (c.env.GA_MEASUREMENT_ID || "").trim();
     const langs = await getLanguages(c.env.DB);
@@ -5952,15 +4572,9 @@ Message: ${contentStr}${extraText}${srcLine}`;
 });
 
 // src/worker/routes/admin.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_auth();
 
 // src/worker/db/stats.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 async function getDashboardStats(db, siteId) {
   const site = (siteId || "").trim();
   const oneDayAgo = Date.now() - 24 * 60 * 60 * 1e3;
@@ -5995,7 +4609,6 @@ async function getDashboardStats(db, siteId) {
     site_id: site
   };
 }
-__name(getDashboardStats, "getDashboardStats");
 
 // src/worker/routes/admin.ts
 init_settings();
@@ -6003,8 +4616,7 @@ var adminRouter = new Hono2();
 adminRouter.get("/agents", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const list = await getAllAgents(c.env.DB);
     return c.json({ success: true, data: list });
   } catch (err) {
@@ -6014,8 +4626,7 @@ adminRouter.get("/agents", async (c) => {
 adminRouter.post("/agents", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const body = await c.req.json();
     const { username, password, display_name, role } = body;
     if (!username || !password || !display_name) {
@@ -6030,8 +4641,7 @@ adminRouter.post("/agents", async (c) => {
 adminRouter.put("/agents/:id", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const id = c.req.param("id");
     const body = await c.req.json();
     await updateAgent(c.env.DB, id, body);
@@ -6043,8 +4653,7 @@ adminRouter.put("/agents/:id", async (c) => {
 adminRouter.delete("/agents/:id", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const id = c.req.param("id");
     await deleteAgent(c.env.DB, id);
     return c.json({ success: true });
@@ -6055,8 +4664,7 @@ adminRouter.delete("/agents/:id", async (c) => {
 adminRouter.get("/stats", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const siteId = (c.req.query("site_id") || c.req.header("X-Site-Id") || "").trim();
     if (siteId) {
       const { agentCanAccessSite: agentCanAccessSite2 } = await Promise.resolve().then(() => (init_sites(), sites_exports));
@@ -6079,12 +4687,10 @@ var SETTINGS_SECRET_KEYS = /* @__PURE__ */ new Set([
 adminRouter.get("/settings", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const data = await getSystemSettings(c.env.DB);
     for (const k of SETTINGS_SECRET_KEYS) {
-      if (data[k])
-        data[k] = "__configured__";
+      if (data[k]) data[k] = "__configured__";
     }
     return c.json({ success: true, data });
   } catch (err) {
@@ -6094,8 +4700,7 @@ adminRouter.get("/settings", async (c) => {
 adminRouter.post("/settings", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const body = await c.req.json();
     delete body.ga_oauth_refresh_token;
     delete body.ga_oauth_access_cache;
@@ -6112,8 +4717,7 @@ adminRouter.post("/settings", async (c) => {
 adminRouter.post("/notify/test", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const { dispatchLeaveMessageNotification: dispatchLeaveMessageNotification2 } = await Promise.resolve().then(() => (init_notifier(), notifier_exports));
     const res = await dispatchLeaveMessageNotification2(c.env, {
       visitor_name: "Test visitor (channel connectivity)",
@@ -6127,9 +4731,6 @@ adminRouter.post("/notify/test", async (c) => {
 });
 
 // src/worker/routes/i18n.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var i18nRouter = new Hono2();
 i18nRouter.get("/languages", async (c) => {
   try {
@@ -6142,8 +4743,7 @@ i18nRouter.get("/languages", async (c) => {
 i18nRouter.post("/languages", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const { code, name } = await c.req.json();
     if (!code || !name) {
       return c.json({ success: false, message: "Language code and name are required" }, 400);
@@ -6157,8 +4757,7 @@ i18nRouter.post("/languages", async (c) => {
 i18nRouter.delete("/languages/:code", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const code = c.req.param("code");
     await deleteLanguage(c.env.DB, code);
     return c.json({ success: true });
@@ -6169,8 +4768,7 @@ i18nRouter.delete("/languages/:code", async (c) => {
 i18nRouter.post("/languages/:code/default", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const code = c.req.param("code");
     await setDefaultLanguage(c.env.DB, code);
     return c.json({ success: true });
@@ -6190,8 +4788,7 @@ i18nRouter.get("/translations", async (c) => {
 i18nRouter.post("/translations", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const { lang_code, translations } = await c.req.json();
     if (!lang_code || !translations) {
       return c.json({ success: false, message: "Missing parameters" }, 400);
@@ -6205,11 +4802,9 @@ i18nRouter.post("/translations", async (c) => {
 i18nRouter.post("/custom-keys", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const { key, default_value, description } = await c.req.json();
-    if (!key)
-      return c.json({ success: false, message: "Key name cannot be empty" }, 400);
+    if (!key) return c.json({ success: false, message: "Key name cannot be empty" }, 400);
     await addCustomKey(c.env.DB, key, default_value || "", description || "");
     return c.json({ success: true });
   } catch (err) {
@@ -6219,8 +4814,7 @@ i18nRouter.post("/custom-keys", async (c) => {
 i18nRouter.delete("/custom-keys/:key", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const key = c.req.param("key");
     await deleteCustomKey(c.env.DB, key);
     return c.json({ success: true });
@@ -6230,9 +4824,6 @@ i18nRouter.delete("/custom-keys/:key", async (c) => {
 });
 
 // src/worker/routes/upload.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var uploadRouter = new Hono2();
 uploadRouter.post("/upload", async (c) => {
   try {
@@ -6281,11 +4872,9 @@ uploadRouter.post("/upload", async (c) => {
 uploadRouter.get("/media/*", async (c) => {
   const rawPath = c.req.path;
   const fileKey = rawPath.replace(/^\/media\//, "");
-  if (!fileKey)
-    return c.text("Not found", 404);
+  if (!fileKey) return c.text("Not found", 404);
   const object = await c.env.MEDIA_BUCKET.get(fileKey);
-  if (!object)
-    return c.text("Media not found", 404);
+  if (!object) return c.text("Media not found", 404);
   const headers = new Headers();
   object.writeHttpMetadata(headers);
   headers.set("etag", object.httpEtag);
@@ -6293,22 +4882,13 @@ uploadRouter.get("/media/*", async (c) => {
   return new Response(object.body, { headers });
 });
 
-// src/worker/routes/groups.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/worker/db/groups.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 async function getGroups(db) {
   const res = await db.prepare(
     "SELECT id, name, color, created_at FROM customer_groups ORDER BY created_at ASC"
   ).all();
   return res.results || [];
 }
-__name(getGroups, "getGroups");
 async function createGroup(db, name, color) {
   const id = "grp_" + crypto.randomUUID().slice(0, 8);
   const now = Date.now();
@@ -6318,13 +4898,11 @@ async function createGroup(db, name, color) {
   ).bind(id, name, groupColor, now).run();
   return { id, name, color: groupColor, created_at: now };
 }
-__name(createGroup, "createGroup");
 async function updateGroup(db, id, name, color) {
   await db.prepare(
     "UPDATE customer_groups SET name = ?, color = ? WHERE id = ?"
   ).bind(name, color || "#07c160", id).run();
 }
-__name(updateGroup, "updateGroup");
 async function deleteGroup(db, id) {
   if (id === "grp_default") {
     throw new Error("Cannot delete the default group");
@@ -6332,19 +4910,16 @@ async function deleteGroup(db, id) {
   await db.prepare('UPDATE conversations SET group_id = "grp_default" WHERE group_id = ?').bind(id).run();
   await db.prepare("DELETE FROM customer_groups WHERE id = ?").bind(id).run();
 }
-__name(deleteGroup, "deleteGroup");
 async function setConversationGroup(db, conversationId, groupId) {
   await db.prepare("UPDATE conversations SET group_id = ? WHERE id = ?").bind(groupId, conversationId).run();
 }
-__name(setConversationGroup, "setConversationGroup");
 
 // src/worker/routes/groups.ts
 var groupsRouter = new Hono2();
 groupsRouter.get("/groups", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const list = await getGroups(c.env.DB);
     return c.json({ success: true, data: list });
   } catch (err) {
@@ -6354,11 +4929,9 @@ groupsRouter.get("/groups", async (c) => {
 groupsRouter.post("/groups", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const { name, color } = await c.req.json();
-    if (!name)
-      return c.json({ success: false, message: "Group name cannot be empty" }, 400);
+    if (!name) return c.json({ success: false, message: "Group name cannot be empty" }, 400);
     const item = await createGroup(c.env.DB, name, color);
     return c.json({ success: true, data: item });
   } catch (err) {
@@ -6368,8 +4941,7 @@ groupsRouter.post("/groups", async (c) => {
 groupsRouter.put("/groups/:id", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const id = c.req.param("id");
     const { name, color } = await c.req.json();
     await updateGroup(c.env.DB, id, name, color);
@@ -6381,8 +4953,7 @@ groupsRouter.put("/groups/:id", async (c) => {
 groupsRouter.delete("/groups/:id", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const id = c.req.param("id");
     await deleteGroup(c.env.DB, id);
     return c.json({ success: true });
@@ -6393,12 +4964,10 @@ groupsRouter.delete("/groups/:id", async (c) => {
 groupsRouter.post("/conversations/:id/group", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const convId = c.req.param("id");
     const { group_id } = await c.req.json();
-    if (!group_id)
-      return c.json({ success: false, message: "Specify a group" }, 400);
+    if (!group_id) return c.json({ success: false, message: "Specify a group" }, 400);
     await setConversationGroup(c.env.DB, convId, group_id);
     return c.json({ success: true });
   } catch (err) {
@@ -6406,18 +4975,10 @@ groupsRouter.post("/conversations/:id/group", async (c) => {
   }
 });
 
-// src/worker/routes/privateChat.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/worker/db/privateChat.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_crypto();
 init_conversations();
-async function createPrivateChat(db, title2, password, agentId, expiresHours) {
+async function createPrivateChat(db, title, password, agentId, expiresHours) {
   const id = "sec_" + crypto.randomUUID().slice(0, 10);
   const now = Date.now();
   const pwdHash = await hashPassword(password);
@@ -6428,7 +4989,7 @@ async function createPrivateChat(db, title2, password, agentId, expiresHours) {
     ) VALUES (?, ?, ?, ?, ?, 'active', 'Private chat created', ?, ?, ?)`
   ).bind(
     id,
-    title2,
+    title,
     pwdHash,
     password,
     agentId,
@@ -6445,14 +5006,14 @@ async function createPrivateChat(db, title2, password, agentId, expiresHours) {
   ).bind(
     id,
     `sec_client_${id.slice(-4)}`,
-    `[Private] ${title2}`,
+    `[Private] ${title}`,
     agentId,
     now,
     now
   ).run();
   return {
     id,
-    title: title2,
+    title,
     password_hash: pwdHash,
     plain_password: password,
     agent_id: agentId,
@@ -6463,7 +5024,6 @@ async function createPrivateChat(db, title2, password, agentId, expiresHours) {
     expires_at: expiresAt
   };
 }
-__name(createPrivateChat, "createPrivateChat");
 async function verifyPrivateChatPassword(db, id, password) {
   const chat = await db.prepare("SELECT * FROM private_chats WHERE id = ?").bind(id).first();
   if (!chat) {
@@ -6478,36 +5038,31 @@ async function verifyPrivateChatPassword(db, id, password) {
   }
   return { success: true, chat };
 }
-__name(verifyPrivateChatPassword, "verifyPrivateChatPassword");
 async function getPrivateChats(db) {
   const res = await db.prepare(
     "SELECT id, title, plain_password, agent_id, status, last_message_text, last_message_time, created_at, expires_at FROM private_chats ORDER BY created_at DESC"
   ).all();
   return res.results || [];
 }
-__name(getPrivateChats, "getPrivateChats");
 async function deletePrivateChat(db, id, bucket) {
   await deleteConversationMediaFromR2(db, bucket, id);
   await db.prepare("DELETE FROM messages WHERE conversation_id = ?").bind(id).run();
   await db.prepare("DELETE FROM conversations WHERE id = ?").bind(id).run();
   await db.prepare("DELETE FROM private_chats WHERE id = ?").bind(id).run();
 }
-__name(deletePrivateChat, "deletePrivateChat");
 
 // src/worker/routes/privateChat.ts
 var privateChatRouter = new Hono2();
-function privateChatEnabled(env2) {
-  return Boolean((env2.PRIVATE_CHAT_DEVELOPER_KEY || "").trim());
+function privateChatEnabled(env) {
+  return Boolean((env.PRIVATE_CHAT_DEVELOPER_KEY || "").trim());
 }
-__name(privateChatEnabled, "privateChatEnabled");
 privateChatRouter.get("/private-chats/feature-status", async (c) => {
   return c.json({ success: true, enabled: privateChatEnabled(c.env) });
 });
 privateChatRouter.get("/private-chats", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     if (!privateChatEnabled(c.env)) {
       return c.json({ success: false, message: "Private chat feature is disabled" }, 404);
     }
@@ -6520,14 +5075,13 @@ privateChatRouter.get("/private-chats", async (c) => {
 privateChatRouter.post("/private-chats", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const body = await c.req.json();
-    const { title: title2, password, expires_hours } = body;
-    if (!title2 || !password) {
+    const { title, password, expires_hours } = body;
+    if (!title || !password) {
       return c.json({ success: false, message: "Private chat title and password are required" }, 400);
     }
-    const item = await createPrivateChat(c.env.DB, title2, password, agent.id, expires_hours);
+    const item = await createPrivateChat(c.env.DB, title, password, agent.id, expires_hours);
     return c.json({ success: true, data: item });
   } catch (err) {
     return c.json({ success: false, message: err.message }, 500);
@@ -6536,8 +5090,7 @@ privateChatRouter.post("/private-chats", async (c) => {
 privateChatRouter.delete("/private-chats/:id", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const id = c.req.param("id");
     await deletePrivateChat(c.env.DB, id, c.env.MEDIA_BUCKET);
     return c.json({ success: true });
@@ -6576,15 +5129,7 @@ privateChatRouter.post("/private-chat/verify", async (c) => {
   }
 });
 
-// src/worker/routes/crm.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/worker/db/crm.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 async function ensureCrmTables(db) {
   try {
     await db.prepare(`
@@ -6630,7 +5175,6 @@ async function ensureCrmTables(db) {
     console.error("Failed to ensure CRM tables", e);
   }
 }
-__name(ensureCrmTables, "ensureCrmTables");
 async function getCrmCustomers(db, filter) {
   await ensureCrmTables(db);
   let sql = "SELECT * FROM crm_customers WHERE 1=1";
@@ -6660,7 +5204,6 @@ async function getCrmCustomers(db, filter) {
   const res = await stmt.all();
   return res.results || [];
 }
-__name(getCrmCustomers, "getCrmCustomers");
 async function createCrmCustomer(db, data) {
   await ensureCrmTables(db);
   const id = data.id || `crm_${crypto.randomUUID().slice(0, 10)}`;
@@ -6694,7 +5237,6 @@ async function createCrmCustomer(db, data) {
   const created = await db.prepare("SELECT * FROM crm_customers WHERE id = ?").bind(id).first();
   return created;
 }
-__name(createCrmCustomer, "createCrmCustomer");
 async function updateCrmCustomer(db, id, data) {
   await ensureCrmTables(db);
   const now = Date.now();
@@ -6712,13 +5254,11 @@ async function updateCrmCustomer(db, id, data) {
   await db.prepare(`UPDATE crm_customers SET ${fields.join(", ")} WHERE id = ?`).bind(...values).run();
   return await db.prepare("SELECT * FROM crm_customers WHERE id = ?").bind(id).first();
 }
-__name(updateCrmCustomer, "updateCrmCustomer");
 async function deleteCrmCustomer(db, id) {
   await ensureCrmTables(db);
   await db.prepare("DELETE FROM crm_followups WHERE customer_id = ?").bind(id).run();
   await db.prepare("DELETE FROM crm_customers WHERE id = ?").bind(id).run();
 }
-__name(deleteCrmCustomer, "deleteCrmCustomer");
 async function getCrmFollowups(db, customerId, cycleNumber) {
   await ensureCrmTables(db);
   let sql = "SELECT * FROM crm_followups WHERE 1=1";
@@ -6733,12 +5273,10 @@ async function getCrmFollowups(db, customerId, cycleNumber) {
   }
   sql += " ORDER BY created_at DESC LIMIT 150";
   let stmt = db.prepare(sql);
-  if (params.length > 0)
-    stmt = stmt.bind(...params);
+  if (params.length > 0) stmt = stmt.bind(...params);
   const res = await stmt.all();
   return res.results || [];
 }
-__name(getCrmFollowups, "getCrmFollowups");
 async function createCrmFollowup(db, data) {
   await ensureCrmTables(db);
   const id = `flw_${crypto.randomUUID().slice(0, 10)}`;
@@ -6770,12 +5308,10 @@ async function createCrmFollowup(db, data) {
   const created = await db.prepare("SELECT * FROM crm_followups WHERE id = ?").bind(id).first();
   return created;
 }
-__name(createCrmFollowup, "createCrmFollowup");
 async function startNewCustomerCycle(db, customerId, agentId, agentName) {
   await ensureCrmTables(db);
   const cust = await db.prepare("SELECT * FROM crm_customers WHERE id = ?").bind(customerId).first();
-  if (!cust)
-    throw new Error("Customer profile not found");
+  if (!cust) throw new Error("Customer profile not found");
   const nextCycle = (cust.cycle_number || 1) + 1;
   const now = Date.now();
   await db.prepare("UPDATE crm_customers SET cycle_number = ?, stage = ?, updated_at = ? WHERE id = ?").bind(nextCycle, "following", now, customerId).run();
@@ -6795,7 +5331,6 @@ async function startNewCustomerCycle(db, customerId, agentId, agentName) {
   ).run();
   return await db.prepare("SELECT * FROM crm_customers WHERE id = ?").bind(customerId).first();
 }
-__name(startNewCustomerCycle, "startNewCustomerCycle");
 async function getCrmStats(db) {
   await ensureCrmTables(db);
   const res = await db.prepare(`
@@ -6816,15 +5351,13 @@ async function getCrmStats(db) {
     lost: map.lost || 0
   };
 }
-__name(getCrmStats, "getCrmStats");
 
 // src/worker/routes/crm.ts
 var crmRouter = new Hono2();
 crmRouter.get("/crm/customers", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const search = c.req.query("search");
     const stage = c.req.query("stage");
     const groupId = c.req.query("group_id");
@@ -6843,8 +5376,7 @@ crmRouter.get("/crm/customers", async (c) => {
 crmRouter.post("/crm/customers", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const body = await c.req.json();
     if (!body.name || !body.name.trim()) {
       return c.json({ success: false, message: "Customer name cannot be empty" }, 400);
@@ -6874,8 +5406,7 @@ crmRouter.post("/crm/customers", async (c) => {
 crmRouter.put("/crm/customers/:id", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const id = c.req.param("id");
     const body = await c.req.json();
     const updated = await updateCrmCustomer(c.env.DB, id, body);
@@ -6890,8 +5421,7 @@ crmRouter.put("/crm/customers/:id", async (c) => {
 crmRouter.delete("/crm/customers/:id", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const id = c.req.param("id");
     await deleteCrmCustomer(c.env.DB, id);
     return c.json({ success: true });
@@ -6902,8 +5432,7 @@ crmRouter.delete("/crm/customers/:id", async (c) => {
 crmRouter.post("/crm/customers/:id/new-cycle", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const id = c.req.param("id");
     const updated = await startNewCustomerCycle(c.env.DB, id, agent.id, agent.display_name);
     return c.json({ success: true, data: updated });
@@ -6914,8 +5443,7 @@ crmRouter.post("/crm/customers/:id/new-cycle", async (c) => {
 crmRouter.get("/crm/followups", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const customerId = c.req.query("customer_id");
     const cycleStr = c.req.query("cycle_number");
     const cycleNumber = cycleStr ? Number(cycleStr) : void 0;
@@ -6928,8 +5456,7 @@ crmRouter.get("/crm/followups", async (c) => {
 crmRouter.post("/crm/followups", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const body = await c.req.json();
     if (!body.customer_id || !body.content || !body.content.trim()) {
       return c.json({ success: false, message: "Customer and follow-up content are required" }, 400);
@@ -6950,8 +5477,7 @@ crmRouter.post("/crm/followups", async (c) => {
 crmRouter.get("/crm/stats", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const stats = await getCrmStats(c.env.DB);
     return c.json({ success: true, data: stats });
   } catch (err) {
@@ -6960,9 +5486,6 @@ crmRouter.get("/crm/stats", async (c) => {
 });
 
 // src/worker/routes/webhook.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_settings();
 init_conversations();
 init_sites();
@@ -6988,8 +5511,7 @@ webhookRouter.post("/webhook/whatsapp", async (c) => {
     for (const entry of entries) {
       const changes = entry.changes || [];
       for (const change of changes) {
-        if (change.field !== "messages")
-          continue;
+        if (change.field !== "messages") continue;
         const value = change.value || {};
         const messages = value.messages || [];
         const contacts = value.contacts || [];
@@ -7011,8 +5533,7 @@ webhookRouter.post("/webhook/whatsapp", async (c) => {
           } else {
             content = `[${msg.type || "unknown"} message]`;
           }
-          if (!content)
-            continue;
+          if (!content) continue;
           const sites = await listSites(c.env.DB);
           const waSite = sites.find((s) => s.status === "active");
           if (!waSite) {
@@ -7037,51 +5558,28 @@ webhookRouter.post("/webhook/whatsapp", async (c) => {
   }
 });
 
-// src/worker/routes/forms.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// src/worker/db/forms.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/shared/formI18n.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 function pickLocaleBundle(map, lang, defaultLang) {
-  if (!map || typeof map !== "object")
-    return null;
-  const norm = /* @__PURE__ */ __name((c) => c.toLowerCase().replace(/_/g, "-"), "norm");
+  if (!map || typeof map !== "object") return null;
+  const norm = (c) => c.toLowerCase().replace(/_/g, "-");
   const want = norm(lang);
-  if (map[lang])
-    return map[lang];
+  if (map[lang]) return map[lang];
   const hit = Object.entries(map).find(([k]) => norm(k) === want);
-  if (hit)
-    return hit[1];
-  if (defaultLang && map[defaultLang])
-    return map[defaultLang];
-  if (map.en)
-    return map.en;
-  if (map["en-US"])
-    return map["en-US"];
-  if (map["zh-CN"])
-    return map["zh-CN"];
+  if (hit) return hit[1];
+  if (defaultLang && map[defaultLang]) return map[defaultLang];
+  if (map.en) return map.en;
+  if (map["en-US"]) return map["en-US"];
+  if (map["zh-CN"]) return map["zh-CN"];
   const first = Object.values(map)[0];
   return first || null;
 }
-__name(pickLocaleBundle, "pickLocaleBundle");
 function emptyFormLocaleBundle() {
   return { title: "", description: "", button_text: "", success_message: "", fields: {} };
 }
-__name(emptyFormLocaleBundle, "emptyFormLocaleBundle");
 function displayFormTitle(form, defaultLang) {
   const bundle = pickLocaleBundle(form.translations_json, defaultLang || "zh-CN", defaultLang);
   return bundle?.title?.trim() || form.key || "";
 }
-__name(displayFormTitle, "displayFormTitle");
 
 // src/worker/db/forms.ts
 async function ensureFormTables(db) {
@@ -7141,7 +5639,6 @@ async function ensureFormTables(db) {
   } catch {
   }
 }
-__name(ensureFormTables, "ensureFormTables");
 var DEFAULT_STYLE = {
   primary_color: "#07c160",
   bg_color: "white",
@@ -7170,8 +5667,7 @@ function rowToForm(r, submissionsCount = 0) {
   } catch {
   }
   try {
-    if (r.translations_json)
-      translations = JSON.parse(r.translations_json);
+    if (r.translations_json) translations = JSON.parse(r.translations_json);
   } catch {
     translations = {};
   }
@@ -7199,16 +5695,13 @@ function rowToForm(r, submissionsCount = 0) {
     updated_at: r.updated_at
   };
 }
-__name(rowToForm, "rowToForm");
 function listTitle(translations, fallbackKey) {
   return displayFormTitle({ translations_json: translations, key: fallbackKey }, "zh-CN");
 }
-__name(listTitle, "listTitle");
 async function getAllCustomForms(db, siteId) {
   await ensureFormTables(db);
   const rows = await db.prepare("SELECT * FROM custom_forms WHERE site_id = ? ORDER BY created_at DESC").bind(siteId).all();
-  if (!rows.results)
-    return [];
+  if (!rows.results) return [];
   const forms = [];
   for (const r of rows.results) {
     const countRow = await db.prepare(
@@ -7218,30 +5711,36 @@ async function getAllCustomForms(db, siteId) {
   }
   return forms;
 }
-__name(getAllCustomForms, "getAllCustomForms");
 async function getCustomFormByKey(db, key, siteId) {
   await ensureFormTables(db);
   const r = await db.prepare("SELECT * FROM custom_forms WHERE key = ? AND site_id = ?").bind(key, siteId).first();
-  if (!r)
-    return null;
+  if (!r) return null;
   return rowToForm(r);
 }
-__name(getCustomFormByKey, "getCustomFormByKey");
+async function resolvePublicCustomFormByKey(db, key, preferredSiteId) {
+  await ensureFormTables(db);
+  const exact = await getCustomFormByKey(db, key, preferredSiteId);
+  if (exact && exact.status !== "disabled") return exact;
+  const fallback = await db.prepare(
+    `SELECT * FROM custom_forms
+       WHERE key = ? AND (status IS NULL OR status != 'disabled')
+       ORDER BY updated_at DESC LIMIT 1`
+  ).bind(key).first();
+  if (!fallback) return null;
+  return rowToForm(fallback);
+}
 async function getCustomFormById(db, id) {
   await ensureFormTables(db);
   const r = await db.prepare("SELECT * FROM custom_forms WHERE id = ?").bind(id).first();
-  if (!r)
-    return null;
+  if (!r) return null;
   return rowToForm(r);
 }
-__name(getCustomFormById, "getCustomFormById");
 async function createCustomForm(db, data) {
   await ensureFormTables(db);
-  if (!data.site_id)
-    throw new Error("site_id is required");
+  if (!data.site_id) throw new Error("site_id is required");
   const id = `form_${Date.now().toString(36)}_${crypto.randomUUID().slice(0, 4)}`;
   const now = Date.now();
-  const title2 = listTitle(data.translations_json, data.key);
+  const title = listTitle(data.translations_json, data.key);
   await db.prepare(`
     INSERT INTO custom_forms (
       id, key, site_id, title, description, allowed_domains, render_template,
@@ -7251,7 +5750,7 @@ async function createCustomForm(db, data) {
     id,
     data.key,
     data.site_id,
-    title2,
+    title,
     "",
     data.allowed_domains || "",
     data.render_template || "standard",
@@ -7263,11 +5762,10 @@ async function createCustomForm(db, data) {
   ).run();
   return await getCustomFormByKey(db, data.key, data.site_id);
 }
-__name(createCustomForm, "createCustomForm");
 async function updateCustomForm(db, id, data) {
   await ensureFormTables(db);
   const now = Date.now();
-  const title2 = listTitle(data.translations_json, id);
+  const title = listTitle(data.translations_json, id);
   await db.prepare(`
     UPDATE custom_forms SET
       title = ?,
@@ -7280,7 +5778,7 @@ async function updateCustomForm(db, id, data) {
       updated_at = ?
     WHERE id = ?
   `).bind(
-    title2,
+    title,
     "",
     data.allowed_domains || "",
     data.render_template || null,
@@ -7291,7 +5789,6 @@ async function updateCustomForm(db, id, data) {
     id
   ).run();
 }
-__name(updateCustomForm, "updateCustomForm");
 async function deleteCustomForm(db, id) {
   await ensureFormTables(db);
   const form = await db.prepare("SELECT key, site_id FROM custom_forms WHERE id = ?").bind(id).first();
@@ -7300,7 +5797,6 @@ async function deleteCustomForm(db, id) {
   }
   await db.prepare("DELETE FROM custom_forms WHERE id = ?").bind(id).run();
 }
-__name(deleteCustomForm, "deleteCustomForm");
 async function getFormSubmissions(db, formKey, siteId) {
   await ensureFormTables(db);
   const rows = await db.prepare(
@@ -7308,8 +5804,7 @@ async function getFormSubmissions(db, formKey, siteId) {
        WHERE form_key = ? AND (site_id = ? OR site_id IS NULL OR site_id = '')
        ORDER BY created_at DESC LIMIT 500`
   ).bind(formKey, siteId).all();
-  if (!rows.results)
-    return [];
+  if (!rows.results) return [];
   return rows.results.map((r) => {
     let data = {};
     try {
@@ -7332,18 +5827,18 @@ async function getFormSubmissions(db, formKey, siteId) {
     };
   });
 }
-__name(getFormSubmissions, "getFormSubmissions");
 async function insertFormSubmission(db, data) {
   await ensureFormTables(db);
   const id = `sub_${Date.now().toString(36)}_${crypto.randomUUID().slice(0, 4)}`;
   const now = Date.now();
   await db.prepare(`
     INSERT INTO form_submissions (
-      id, form_key, site_id, visitor_id, data_json, ip, country, city, source_url, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      id, form_key, form_id, site_id, visitor_id, data_json, ip, country, city, source_url, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).bind(
     id,
     data.form_key,
+    data.form_id || "",
     data.site_id,
     data.visitor_id || "anonymous",
     JSON.stringify(data.data),
@@ -7355,25 +5850,15 @@ async function insertFormSubmission(db, data) {
   ).run();
   return id;
 }
-__name(insertFormSubmission, "insertFormSubmission");
 async function deleteFormSubmission(db, id) {
   await ensureFormTables(db);
   await db.prepare("DELETE FROM form_submissions WHERE id = ?").bind(id).run();
 }
-__name(deleteFormSubmission, "deleteFormSubmission");
 
 // src/worker/routes/forms.ts
 init_sites();
 
-// src/shared/form-validation.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/shared/form-formula.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var MAX_EXPR_LENGTH = 512;
 var MAX_PARSE_DEPTH = 16;
 function toSafeNumber(raw2) {
@@ -7382,17 +5867,14 @@ function toSafeNumber(raw2) {
   }
   if (typeof raw2 === "string") {
     const trimmed = raw2.trim().replace(/,/g, "");
-    if (!trimmed)
-      return 0;
+    if (!trimmed) return 0;
     const parsed = Number(trimmed);
     return Number.isFinite(parsed) ? parsed : 0;
   }
   return 0;
 }
-__name(toSafeNumber, "toSafeNumber");
 function roundToPrecision(val, precision = 2) {
-  if (!Number.isFinite(val))
-    return 0;
+  if (!Number.isFinite(val)) return 0;
   const p = Math.max(0, Math.min(6, Math.floor(precision)));
   const expStr = `${val}e${p}`;
   const shifted = Number(expStr);
@@ -7402,74 +5884,62 @@ function roundToPrecision(val, precision = 2) {
   const factor = 10 ** p;
   return Math.round(val * factor) / factor;
 }
-__name(roundToPrecision, "roundToPrecision");
 function extractRepeaterColumnNumbers(pathIdent, ctx) {
   const dotIdx = pathIdent.indexOf(".");
-  if (dotIdx <= 0 || dotIdx === pathIdent.length - 1)
-    return null;
+  if (dotIdx <= 0 || dotIdx === pathIdent.length - 1) return null;
   const tableKey = pathIdent.slice(0, dotIdx);
   const colKey = pathIdent.slice(dotIdx + 1);
   const source = ctx.rootData || ctx.vars;
   const rows = source[tableKey];
-  if (!Array.isArray(rows))
-    return [];
+  if (!Array.isArray(rows)) return [];
   return rows.map((row) => row && typeof row === "object" ? toSafeNumber(row[colKey]) : 0);
 }
-__name(extractRepeaterColumnNumbers, "extractRepeaterColumnNumbers");
 var FORMULA_FUNCTIONS = {
   SUM: (args, ctx) => {
     if (args.length === 1 && args[0].rawIdent?.includes(".")) {
       const col = extractRepeaterColumnNumbers(args[0].rawIdent, ctx);
-      if (col)
-        return col.reduce((acc, n) => acc + n, 0);
+      if (col) return col.reduce((acc, n) => acc + n, 0);
     }
     return args.reduce((acc, a) => acc + a.numValue, 0);
   },
   AVG: (args, ctx) => {
     if (args.length === 1 && args[0].rawIdent?.includes(".")) {
       const col = extractRepeaterColumnNumbers(args[0].rawIdent, ctx);
-      if (col)
-        return col.length > 0 ? col.reduce((acc, n) => acc + n, 0) / col.length : 0;
+      if (col) return col.length > 0 ? col.reduce((acc, n) => acc + n, 0) / col.length : 0;
     }
     return args.length > 0 ? args.reduce((acc, a) => acc + a.numValue, 0) / args.length : 0;
   },
   MIN: (args, ctx) => {
     if (args.length === 1 && args[0].rawIdent?.includes(".")) {
       const col = extractRepeaterColumnNumbers(args[0].rawIdent, ctx);
-      if (col)
-        return col.length > 0 ? Math.min(...col) : 0;
+      if (col) return col.length > 0 ? Math.min(...col) : 0;
     }
     return args.length > 0 ? Math.min(...args.map((a) => a.numValue)) : 0;
   },
   MAX: (args, ctx) => {
     if (args.length === 1 && args[0].rawIdent?.includes(".")) {
       const col = extractRepeaterColumnNumbers(args[0].rawIdent, ctx);
-      if (col)
-        return col.length > 0 ? Math.max(...col) : 0;
+      if (col) return col.length > 0 ? Math.max(...col) : 0;
     }
     return args.length > 0 ? Math.max(...args.map((a) => a.numValue)) : 0;
   },
   COUNT: (args, ctx) => {
-    if (args.length === 0)
-      return 0;
+    if (args.length === 0) return 0;
     const ident = args[0].rawIdent;
     const source = ctx.rootData || ctx.vars;
     if (ident) {
       if (ident.includes(".")) {
         const [tableKey, colKey] = ident.split(".");
         const rows = source[tableKey];
-        if (!Array.isArray(rows))
-          return 0;
+        if (!Array.isArray(rows)) return 0;
         return rows.filter((r) => {
-          if (!r || typeof r !== "object")
-            return false;
+          if (!r || typeof r !== "object") return false;
           const v = r[colKey];
           return v !== void 0 && v !== null && String(v).trim() !== "";
         }).length;
       }
       const target = source[ident];
-      if (Array.isArray(target))
-        return target.length;
+      if (Array.isArray(target)) return target.length;
       return target !== void 0 && target !== null && String(target).trim() !== "" ? 1 : 0;
     }
     return args.length;
@@ -7477,8 +5947,7 @@ var FORMULA_FUNCTIONS = {
 };
 function tokenizeFormula(expr) {
   const src = expr.trim();
-  if (!src)
-    return [];
+  if (!src) return [];
   if (src.length > MAX_EXPR_LENGTH) {
     throw new Error("Formula exceeds maximum length");
   }
@@ -7514,10 +5983,8 @@ function tokenizeFormula(expr) {
       let numStr = "";
       let dotCount = 0;
       while (i < src.length && /[0-9.]/.test(src[i])) {
-        if (src[i] === ".")
-          dotCount++;
-        if (dotCount > 1)
-          throw new Error(`Invalid number literal near "${numStr}."`);
+        if (src[i] === ".") dotCount++;
+        if (dotCount > 1) throw new Error(`Invalid number literal near "${numStr}."`);
         numStr += src[i++];
       }
       tokens.push({ type: "number", value: numStr });
@@ -7538,7 +6005,6 @@ function tokenizeFormula(expr) {
   }
   return tokens;
 }
-__name(tokenizeFormula, "tokenizeFormula");
 var FormulaParser = class {
   constructor(tokens, ctx, syntaxCheckOnly = false) {
     this.tokens = tokens;
@@ -7548,8 +6014,7 @@ var FormulaParser = class {
   pos = 0;
   parseRoot() {
     if (this.tokens.length === 0) {
-      if (this.syntaxCheckOnly)
-        throw new Error("Formula cannot be empty");
+      if (this.syntaxCheckOnly) throw new Error("Formula cannot be empty");
       return 0;
     }
     const result = this.parseAddSub(0);
@@ -7565,8 +6030,7 @@ var FormulaParser = class {
     return this.tokens[this.pos++];
   }
   parseAddSub(depth) {
-    if (depth > MAX_PARSE_DEPTH)
-      throw new Error("Formula nesting is too deep");
+    if (depth > MAX_PARSE_DEPTH) throw new Error("Formula nesting is too deep");
     let left = this.parseMulDiv(depth);
     while (this.peek()?.type === "op" && (this.peek().value === "+" || this.peek().value === "-")) {
       const op = this.consume().value;
@@ -7599,8 +6063,7 @@ var FormulaParser = class {
   }
   parsePrimary(depth) {
     const tok = this.peek();
-    if (!tok)
-      throw new Error("Unexpected end of formula");
+    if (!tok) throw new Error("Unexpected end of formula");
     if (tok.type === "number") {
       this.consume();
       return Number(tok.value);
@@ -7643,14 +6106,12 @@ var FormulaParser = class {
         this.consume();
         return this.syntaxCheckOnly ? 0 : handler(args, this.ctx);
       }
-      if (this.syntaxCheckOnly)
-        return 0;
+      if (this.syntaxCheckOnly) return 0;
       return toSafeNumber(this.ctx.vars[tok.value]);
     }
     throw new Error(`Unexpected token "${tok.value}"`);
   }
 };
-__name(FormulaParser, "FormulaParser");
 function validateFormulaSyntax(expr) {
   try {
     const tokens = tokenizeFormula(expr);
@@ -7661,10 +6122,8 @@ function validateFormulaSyntax(expr) {
     return { valid: false, error: err?.message || "Invalid formula" };
   }
 }
-__name(validateFormulaSyntax, "validateFormulaSyntax");
 function evaluateFormulaExpression(expr, ctx) {
-  if (!expr || !expr.trim())
-    return 0;
+  if (!expr || !expr.trim()) return 0;
   try {
     const tokens = tokenizeFormula(expr);
     const parser = new FormulaParser(tokens, ctx, false);
@@ -7673,18 +6132,14 @@ function evaluateFormulaExpression(expr, ctx) {
     return 0;
   }
 }
-__name(evaluateFormulaExpression, "evaluateFormulaExpression");
 function computeFormValues(fields, rawData) {
   const nextData = { ...rawData || {} };
   for (const field of fields) {
-    if (field.type !== "repeater" || !Array.isArray(field.subFields))
-      continue;
+    if (field.type !== "repeater" || !Array.isArray(field.subFields)) continue;
     const rawRows = nextData[field.key];
-    if (!Array.isArray(rawRows))
-      continue;
+    if (!Array.isArray(rawRows)) continue;
     const rowFormulaFields = field.subFields.filter((sf) => sf.type === "formula" && sf.formula?.trim());
-    if (rowFormulaFields.length === 0)
-      continue;
+    if (rowFormulaFields.length === 0) continue;
     nextData[field.key] = rawRows.map((rawRow) => {
       const rowObj = rawRow && typeof rawRow === "object" ? { ...rawRow } : {};
       for (let pass = 0; pass < 2; pass++) {
@@ -7700,8 +6155,7 @@ function computeFormValues(fields, rawData) {
             changed = true;
           }
         }
-        if (!changed)
-          break;
+        if (!changed) break;
       }
       return rowObj;
     });
@@ -7721,26 +6175,21 @@ function computeFormValues(fields, rawData) {
           changed = true;
         }
       }
-      if (!changed)
-        break;
+      if (!changed) break;
     }
   }
   return nextData;
 }
-__name(computeFormValues, "computeFormValues");
 
 // src/shared/form-validation.ts
 function getLabel(f) {
   return "label" in f && f.label ? f.label : f.key;
 }
-__name(getLabel, "getLabel");
 function isEmptyValue(val) {
   return val === void 0 || val === null || val === "" || Array.isArray(val) && val.length === 0;
 }
-__name(isEmptyValue, "isEmptyValue");
 function checkNumberBounds(field, val) {
-  if (val === void 0 || val === null || val === "")
-    return { ok: true };
+  if (val === void 0 || val === null || val === "") return { ok: true };
   const num = typeof val === "number" ? val : Number(String(val).trim());
   if (!Number.isFinite(num)) {
     return { ok: false, reason: "invalid_number" };
@@ -7753,11 +6202,9 @@ function checkNumberBounds(field, val) {
   }
   return { ok: true };
 }
-__name(checkNumberBounds, "checkNumberBounds");
 function validateFormSubmissionData(fields, data) {
   for (const field of fields) {
-    if (field.type === "formula")
-      continue;
+    if (field.type === "formula") continue;
     const val = data[field.key];
     const label = getLabel(field);
     if (field.type === "repeater") {
@@ -7786,8 +6233,7 @@ function validateFormSubmissionData(fields, data) {
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i] && typeof rows[i] === "object" ? rows[i] : {};
         for (const sf of subFields) {
-          if (sf.type === "formula")
-            continue;
+          if (sf.type === "formula") continue;
           const cellVal = row[sf.key];
           const subLabel = getLabel(sf);
           if (sf.required && isEmptyValue(cellVal)) {
@@ -7843,7 +6289,6 @@ function validateFormSubmissionData(fields, data) {
   }
   return { valid: true };
 }
-__name(validateFormSubmissionData, "validateFormSubmissionData");
 function normalizeAndComputeFormData(fields, rawData) {
   const cleaned = { ...rawData || {} };
   for (const field of fields) {
@@ -7879,10 +6324,8 @@ function normalizeAndComputeFormData(fields, rawData) {
   }
   return computeFormValues(fields, cleaned);
 }
-__name(normalizeAndComputeFormData, "normalizeAndComputeFormData");
 function formatFormValidationError(res, isZh = true) {
-  if (res.valid)
-    return "";
+  if (res.valid) return "";
   const target = res.rowIndex ? isZh ? `\u3010${res.fieldLabel}\u3011\u7B2C ${res.rowIndex} \u884C\u7684\u3010${res.subFieldLabel}\u3011` : `"${res.subFieldLabel}" in "${res.fieldLabel}" (Row ${res.rowIndex})` : isZh ? `\u3010${res.fieldLabel}\u3011` : `"${res.fieldLabel}"`;
   switch (res.reason) {
     case "min_rows":
@@ -7899,30 +6342,16 @@ function formatFormValidationError(res, isZh = true) {
       return isZh ? `\u8BF7\u586B\u5199${target}` : `Please fill in ${target}`;
   }
 }
-__name(formatFormValidationError, "formatFormValidationError");
-
-// src/worker/routes/form-templates.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// src/worker/db/form-templates.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 
 // src/shared/builtin-form-templates.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-var optKeys = /* @__PURE__ */ __name((...keys) => keys.map((key) => ({ key })), "optKeys");
-var fld = /* @__PURE__ */ __name((key, type, required = false, extra) => ({
+var optKeys = (...keys) => keys.map((key) => ({ key }));
+var fld = (key, type, required = false, extra) => ({
   id: `sys_${key}`,
   key,
   type,
   required,
   ...extra
-}), "fld");
+});
 var BUILTIN_FORM_TEMPLATES = [
   // ==================== 1. 外贸通用报价单 ====================
   {
@@ -8485,7 +6914,6 @@ async function ensureFormTemplatesTable(db) {
   }
   return templatesSchemaReady;
 }
-__name(ensureFormTemplatesTable, "ensureFormTemplatesTable");
 function rowToTemplate(r) {
   let fields = [];
   let style = { ...DEFAULT_STYLE2 };
@@ -8508,8 +6936,7 @@ function rowToTemplate(r) {
   } catch {
   }
   try {
-    if (r.translations_json)
-      translations = JSON.parse(r.translations_json);
+    if (r.translations_json) translations = JSON.parse(r.translations_json);
   } catch {
     translations = {};
   }
@@ -8531,7 +6958,6 @@ function rowToTemplate(r) {
     updated_at: r.updated_at
   };
 }
-__name(rowToTemplate, "rowToTemplate");
 async function listAvailableFormTemplates(db, siteId) {
   await ensureFormTemplatesTable(db);
   const rows = siteId ? await db.prepare(
@@ -8542,15 +6968,12 @@ async function listAvailableFormTemplates(db, siteId) {
   const customList = (rows.results || []).map(rowToTemplate);
   return [...BUILTIN_FORM_TEMPLATES, ...customList];
 }
-__name(listAvailableFormTemplates, "listAvailableFormTemplates");
 async function getCustomFormTemplateById(db, id) {
   await ensureFormTemplatesTable(db);
   const r = await db.prepare("SELECT * FROM form_templates WHERE id = ?").bind(id).first();
-  if (!r)
-    return null;
+  if (!r) return null;
   return rowToTemplate(r);
 }
-__name(getCustomFormTemplateById, "getCustomFormTemplateById");
 async function createCustomFormTemplate(db, input) {
   await ensureFormTemplatesTable(db);
   const id = `tpl_usr_${Date.now().toString(36)}_${crypto.randomUUID().slice(0, 4)}`;
@@ -8580,12 +7003,10 @@ async function createCustomFormTemplate(db, input) {
   ).run();
   return await getCustomFormTemplateById(db, id);
 }
-__name(createCustomFormTemplate, "createCustomFormTemplate");
 async function updateCustomFormTemplateMeta(db, id, patch) {
   await ensureFormTemplatesTable(db);
   const existing = await getCustomFormTemplateById(db, id);
-  if (!existing)
-    return null;
+  if (!existing) return null;
   const now = Date.now();
   const nextName = patch.name !== void 0 ? patch.name.trim() || existing.name : existing.name;
   const nextCat = patch.category ?? existing.category;
@@ -8604,22 +7025,18 @@ async function updateCustomFormTemplateMeta(db, id, patch) {
     `).bind(nextName, nextCat, nextDesc, nextShared, nextSiteId, now, id).run();
   return getCustomFormTemplateById(db, id);
 }
-__name(updateCustomFormTemplateMeta, "updateCustomFormTemplateMeta");
 async function deleteCustomFormTemplate(db, id) {
   await ensureFormTemplatesTable(db);
   await db.prepare("DELETE FROM form_templates WHERE id = ?").bind(id).run();
 }
-__name(deleteCustomFormTemplate, "deleteCustomFormTemplate");
 
 // src/worker/routes/form-templates.ts
 init_sites();
 var formTemplatesRouter = new Hono2();
 function validateAdminFormFields(fields) {
-  if (!Array.isArray(fields))
-    return null;
+  if (!Array.isArray(fields)) return null;
   for (const rawField of fields) {
-    if (!rawField || typeof rawField !== "object")
-      continue;
+    if (!rawField || typeof rawField !== "object") continue;
     if (rawField.type === "formula") {
       const check = validateFormulaSyntax(rawField.formula || "");
       if (!check.valid) {
@@ -8645,16 +7062,13 @@ function validateAdminFormFields(fields) {
   }
   return null;
 }
-__name(validateAdminFormFields, "validateAdminFormFields");
 function extractSiteId(c, body) {
   return (c.req.query("site_id") || "").trim() || (c.req.header("X-Site-Id") || "").trim() || (typeof body?.site_id === "string" ? body.site_id.trim() : "");
 }
-__name(extractSiteId, "extractSiteId");
 formTemplatesRouter.get("/admin/form-templates", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const siteId = extractSiteId(c);
     if (siteId && !await agentCanAccessSite(c.env.DB, agent, siteId)) {
       return c.json({ success: false, message: "No permission to access templates on this site" }, 403);
@@ -8668,8 +7082,7 @@ formTemplatesRouter.get("/admin/form-templates", async (c) => {
 formTemplatesRouter.post("/admin/form-templates", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const body = await c.req.json();
     const siteId = extractSiteId(c, body);
     const isShared = body.is_shared !== void 0 ? Boolean(body.is_shared) : true;
@@ -8711,8 +7124,7 @@ formTemplatesRouter.post("/admin/form-templates", async (c) => {
 formTemplatesRouter.patch("/admin/form-templates/:id", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const id = c.req.param("id");
     if (id.startsWith("tpl_sys_")) {
       return c.json({ success: false, message: "Built-in system templates are read-only" }, 403);
@@ -8745,8 +7157,7 @@ formTemplatesRouter.patch("/admin/form-templates/:id", async (c) => {
 formTemplatesRouter.delete("/admin/form-templates/:id", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const id = c.req.param("id");
     if (id.startsWith("tpl_sys_")) {
       return c.json({ success: false, message: "Built-in system templates cannot be deleted" }, 403);
@@ -8771,12 +7182,10 @@ formsRouter.route("/", formTemplatesRouter);
 function readSiteId(c, body) {
   return (c.req.query("site_id") || "").trim() || (c.req.header("X-Site-Id") || "").trim() || (typeof body?.site_id === "string" ? body.site_id.trim() : "");
 }
-__name(readSiteId, "readSiteId");
 formsRouter.get("/admin/forms", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const siteId = readSiteId(c);
     if (!siteId) {
       return c.json({ success: false, message: "Select a site (site_id)" }, 400);
@@ -8793,8 +7202,7 @@ formsRouter.get("/admin/forms", async (c) => {
 formsRouter.post("/admin/forms", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const body = await c.req.json();
     const { key, fields, style, translations_json, render_template } = body;
     const siteId = readSiteId(c, body);
@@ -8842,8 +7250,7 @@ formsRouter.post("/admin/forms", async (c) => {
 formsRouter.put("/admin/forms/:id", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const id = c.req.param("id");
     const body = await c.req.json();
     const { fields, style, translations_json, render_template } = body;
@@ -8887,8 +7294,7 @@ formsRouter.put("/admin/forms/:id", async (c) => {
 formsRouter.delete("/admin/forms/:id", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const id = c.req.param("id");
     const siteId = readSiteId(c);
     const form = await getCustomFormById(c.env.DB, id);
@@ -8911,8 +7317,7 @@ formsRouter.delete("/admin/forms/:id", async (c) => {
 formsRouter.get("/admin/forms/:key/submissions", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const key = c.req.param("key");
     const siteId = readSiteId(c);
     if (!siteId) {
@@ -8934,8 +7339,7 @@ formsRouter.get("/admin/forms/:key/submissions", async (c) => {
 formsRouter.delete("/admin/forms/submissions/:id", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const id = c.req.param("id");
     await deleteFormSubmission(c.env.DB, id);
     return c.json({ success: true });
@@ -8946,19 +7350,22 @@ formsRouter.delete("/admin/forms/submissions/:id", async (c) => {
 formsRouter.get("/public/forms/:key", async (c) => {
   try {
     const key = c.req.param("key");
-    const site = await resolveSiteFromRequest(c.env.DB, c.req.raw);
+    const hostHint = (c.req.query("host") || "").trim();
+    const site = await resolveSiteForVisitor(c.env.DB, c.req.raw, { hostHint });
     if (!site || site.status !== "active") {
       return c.json({ success: false, message: "This domain is not registered; cannot load the form" }, 403);
     }
-    const form = await getCustomFormByKey(c.env.DB, key, site.id);
+    const form = await resolvePublicCustomFormByKey(c.env.DB, key, site.id);
     if (!form || form.status === "disabled") {
       return c.json({ success: false, message: "Form not found or disabled" }, 404);
     }
     return c.json({
       success: true,
       data: {
+        id: form.id,
         key: form.key,
         site_id: form.site_id,
+        render_template: form.render_template || "standard",
         fields: form.fields,
         style: form.style,
         translations_json: form.translations_json
@@ -8979,16 +7386,18 @@ formsRouter.post("/public/forms/:key/submit", async (c) => {
       return c.json({ success: false, message: "Too many submissions. Please try again later" }, 429);
     }
     const key = c.req.param("key");
-    const site = await resolveSiteFromRequest(c.env.DB, c.req.raw);
+    const body = await c.req.json();
+    const { visitor_id, data, source_url, host: bodyHost } = body;
+    const hostHint = (c.req.query("host") || (typeof bodyHost === "string" ? bodyHost : "")).trim();
+    const pageUrl = typeof source_url === "string" ? source_url : void 0;
+    const site = await resolveSiteForVisitor(c.env.DB, c.req.raw, { hostHint, pageUrl });
     if (!site || site.status !== "active") {
       return c.json({ success: false, message: "This domain is not registered; submission is blocked" }, 403);
     }
-    const form = await getCustomFormByKey(c.env.DB, key, site.id);
+    const form = await resolvePublicCustomFormByKey(c.env.DB, key, site.id);
     if (!form || form.status === "disabled") {
       return c.json({ success: false, message: "Form not found or disabled" }, 404);
     }
-    const body = await c.req.json();
-    const { visitor_id, data, source_url } = body;
     if (!data || typeof data !== "object") {
       return c.json({ success: false, message: "Invalid submission payload" }, 400);
     }
@@ -9000,7 +7409,8 @@ formsRouter.post("/public/forms/:key/submit", async (c) => {
     const geo = extractClientGeo(c.req.raw);
     const subId = await insertFormSubmission(c.env.DB, {
       form_key: key,
-      site_id: site.id,
+      form_id: form.id,
+      site_id: form.site_id || site.id,
       visitor_id,
       data: computedPayload,
       ip: geo.ip,
@@ -9021,20 +7431,7 @@ formsRouter.post("/public/forms/:key/submit", async (c) => {
   }
 });
 
-// src/worker/routes/cms.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// src/worker/db/cms.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/worker/db/cms-schema.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 async function ensureCmsTables(db) {
   await db.prepare(`
     CREATE TABLE IF NOT EXISTS cms_categories (
@@ -9127,7 +7524,6 @@ async function ensureCmsTables(db) {
   } catch (e) {
   }
 }
-__name(ensureCmsTables, "ensureCmsTables");
 
 // src/worker/db/cms.ts
 function formatCategoryRow(row, locale) {
@@ -9162,11 +7558,9 @@ function formatCategoryRow(row, locale) {
     updated_at: Number(row.updated_at)
   };
 }
-__name(formatCategoryRow, "formatCategoryRow");
 async function getCmsCategories(db, type, locale, siteId) {
   await ensureCmsTables(db);
-  if (!siteId)
-    return [];
+  if (!siteId) return [];
   let sql = "SELECT * FROM cms_categories WHERE site_id = ?";
   const params = [siteId];
   if (type) {
@@ -9177,11 +7571,9 @@ async function getCmsCategories(db, type, locale, siteId) {
   const res = await db.prepare(sql).bind(...params).all();
   return (res.results || []).map((r) => formatCategoryRow(r, locale));
 }
-__name(getCmsCategories, "getCmsCategories");
 async function createCmsCategory(db, data) {
   await ensureCmsTables(db);
-  if (!data.site_id)
-    throw new Error("site_id is required");
+  if (!data.site_id) throw new Error("site_id is required");
   const now = Date.now();
   const id = data.id || `cat_${crypto.randomUUID()}`;
   const siteId = data.site_id;
@@ -9214,7 +7606,6 @@ async function createCmsCategory(db, data) {
     updated_at: now
   });
 }
-__name(createCmsCategory, "createCmsCategory");
 async function updateCmsCategory(db, id, data) {
   await ensureCmsTables(db);
   const now = Date.now();
@@ -9255,14 +7646,12 @@ async function updateCmsCategory(db, id, data) {
   params.push(id);
   await db.prepare(`UPDATE cms_categories SET ${updates.join(", ")} WHERE id = ?`).bind(...params).run();
 }
-__name(updateCmsCategory, "updateCmsCategory");
 async function deleteCmsCategory(db, id) {
   await ensureCmsTables(db);
   await db.prepare("DELETE FROM cms_categories WHERE id = ?").bind(id).run();
   await db.prepare("UPDATE cms_articles SET category_id = NULL WHERE category_id = ?").bind(id).run();
   await db.prepare("UPDATE cms_products SET category_id = NULL WHERE category_id = ?").bind(id).run();
 }
-__name(deleteCmsCategory, "deleteCmsCategory");
 function formatArticleRow(row, categoriesMap, locale) {
   let trans = {};
   try {
@@ -9297,7 +7686,6 @@ function formatArticleRow(row, categoriesMap, locale) {
     updated_at: Number(row.updated_at)
   };
 }
-__name(formatArticleRow, "formatArticleRow");
 async function getCmsArticles(db, params) {
   await ensureCmsTables(db);
   const siteId = (params?.siteId || "").trim();
@@ -9341,27 +7729,21 @@ async function getCmsArticles(db, params) {
     pages: { total, page, pageSize, totalPages }
   };
 }
-__name(getCmsArticles, "getCmsArticles");
 async function getCmsArticleById(db, id, locale, siteId) {
   await ensureCmsTables(db);
-  if (!siteId)
-    return null;
+  if (!siteId) return null;
   const row = await db.prepare("SELECT * FROM cms_articles WHERE (id = ? OR slug = ?) AND site_id = ?").bind(id, id, siteId).first();
-  if (!row)
-    return null;
+  if (!row) return null;
   let category;
   if (row.category_id) {
     const catRow = await db.prepare("SELECT * FROM cms_categories WHERE id = ? AND site_id = ?").bind(row.category_id, siteId).first();
-    if (catRow)
-      category = formatCategoryRow(catRow, locale);
+    if (catRow) category = formatCategoryRow(catRow, locale);
   }
   return formatArticleRow(row, category ? /* @__PURE__ */ new Map([[category.id, category]]) : void 0, locale);
 }
-__name(getCmsArticleById, "getCmsArticleById");
 async function createCmsArticle(db, data) {
   await ensureCmsTables(db);
-  if (!data.site_id)
-    throw new Error("site_id is required");
+  if (!data.site_id) throw new Error("site_id is required");
   const now = Date.now();
   const id = data.id || `art_${crypto.randomUUID()}`;
   const siteId = data.site_id;
@@ -9397,7 +7779,6 @@ async function createCmsArticle(db, data) {
     updated_at: now
   });
 }
-__name(createCmsArticle, "createCmsArticle");
 async function updateCmsArticle(db, id, data) {
   await ensureCmsTables(db);
   const now = Date.now();
@@ -9446,12 +7827,10 @@ async function updateCmsArticle(db, id, data) {
   params.push(id);
   await db.prepare(`UPDATE cms_articles SET ${updates.join(", ")} WHERE id = ?`).bind(...params).run();
 }
-__name(updateCmsArticle, "updateCmsArticle");
 async function deleteCmsArticle(db, id) {
   await ensureCmsTables(db);
   await db.prepare("DELETE FROM cms_articles WHERE id = ?").bind(id).run();
 }
-__name(deleteCmsArticle, "deleteCmsArticle");
 function formatProductRow(row, categoriesMap, locale) {
   let images = [];
   let trans = {};
@@ -9496,7 +7875,6 @@ function formatProductRow(row, categoriesMap, locale) {
     updated_at: Number(row.updated_at)
   };
 }
-__name(formatProductRow, "formatProductRow");
 async function getCmsProducts(db, params) {
   await ensureCmsTables(db);
   const siteId = (params?.siteId || "").trim();
@@ -9540,27 +7918,21 @@ async function getCmsProducts(db, params) {
     pages: { total, page, pageSize, totalPages }
   };
 }
-__name(getCmsProducts, "getCmsProducts");
 async function getCmsProductById(db, id, locale, siteId) {
   await ensureCmsTables(db);
-  if (!siteId)
-    return null;
+  if (!siteId) return null;
   const row = await db.prepare("SELECT * FROM cms_products WHERE (id = ? OR slug = ?) AND site_id = ?").bind(id, id, siteId).first();
-  if (!row)
-    return null;
+  if (!row) return null;
   let category;
   if (row.category_id) {
     const catRow = await db.prepare("SELECT * FROM cms_categories WHERE id = ? AND site_id = ?").bind(row.category_id, siteId).first();
-    if (catRow)
-      category = formatCategoryRow(catRow, locale);
+    if (catRow) category = formatCategoryRow(catRow, locale);
   }
   return formatProductRow(row, category ? /* @__PURE__ */ new Map([[category.id, category]]) : void 0, locale);
 }
-__name(getCmsProductById, "getCmsProductById");
 async function createCmsProduct(db, data) {
   await ensureCmsTables(db);
-  if (!data.site_id)
-    throw new Error("site_id is required");
+  if (!data.site_id) throw new Error("site_id is required");
   const now = Date.now();
   const id = data.id || `prod_${crypto.randomUUID()}`;
   const siteId = data.site_id;
@@ -9605,7 +7977,6 @@ async function createCmsProduct(db, data) {
     updated_at: now
   });
 }
-__name(createCmsProduct, "createCmsProduct");
 async function updateCmsProduct(db, id, data) {
   await ensureCmsTables(db);
   const now = Date.now();
@@ -9674,12 +8045,10 @@ async function updateCmsProduct(db, id, data) {
   params.push(id);
   await db.prepare(`UPDATE cms_products SET ${updates.join(", ")} WHERE id = ?`).bind(...params).run();
 }
-__name(updateCmsProduct, "updateCmsProduct");
 async function deleteCmsProduct(db, id) {
   await ensureCmsTables(db);
   await db.prepare("DELETE FROM cms_products WHERE id = ?").bind(id).run();
 }
-__name(deleteCmsProduct, "deleteCmsProduct");
 
 // src/worker/routes/cms.ts
 init_sites();
@@ -9687,18 +8056,14 @@ var cmsRouter = new Hono2();
 function readSiteId2(c, body) {
   return (c.req.query("site_id") || "").trim() || (c.req.header("X-Site-Id") || "").trim() || (typeof body?.site_id === "string" ? body.site_id.trim() : "");
 }
-__name(readSiteId2, "readSiteId");
 async function requireCmsAgent(c) {
   const agent = await requireAgent(c);
-  if (isErrorResponse(agent))
-    return { error: agent, agent: null };
+  if (isErrorResponse(agent)) return { error: agent, agent: null };
   return { error: null, agent };
 }
-__name(requireCmsAgent, "requireCmsAgent");
 async function requireAdminSiteAccess(c, siteId) {
-  const { error: error3, agent } = await requireCmsAgent(c);
-  if (error3)
-    return error3;
+  const { error, agent } = await requireCmsAgent(c);
+  if (error) return error;
   if (!siteId) {
     return c.json({ status: 400, msg: "Select a site (site_id / X-Site-Id)", data: null }, 400);
   }
@@ -9707,14 +8072,11 @@ async function requireAdminSiteAccess(c, siteId) {
   }
   return agent;
 }
-__name(requireAdminSiteAccess, "requireAdminSiteAccess");
 async function resolvePublicSiteId(c) {
   const site = await resolveSiteFromRequest(c.env.DB, c.req.raw);
-  if (!site || site.status !== "active")
-    return null;
+  if (!site || site.status !== "active") return null;
   return site.id;
 }
-__name(resolvePublicSiteId, "resolvePublicSiteId");
 cmsRouter.get("/cms/categories", async (c) => {
   try {
     const siteId = await resolvePublicSiteId(c);
@@ -9733,8 +8095,7 @@ cmsRouter.get("/admin/cms/categories", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const type = c.req.query("type");
     const locale = c.req.query("locale") || c.req.query("lang");
     const list = await getCmsCategories(c.env.DB, type, locale, siteId);
@@ -9748,8 +8109,7 @@ cmsRouter.post("/admin/cms/categories", async (c) => {
     const body = await c.req.json();
     const siteId = readSiteId2(c, body);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     if (!body.slug || !body.name_json && !body.name) {
       return c.json({ status: 400, msg: "Category slug and name are required", data: null }, 400);
     }
@@ -9763,8 +8123,7 @@ cmsRouter.put("/admin/cms/categories/:id", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const id = c.req.param("id");
     const body = await c.req.json();
     await updateCmsCategory(c.env.DB, id, body);
@@ -9777,8 +8136,7 @@ cmsRouter.delete("/admin/cms/categories/:id", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const id = c.req.param("id");
     await deleteCmsCategory(c.env.DB, id);
     return c.json({ status: 200, msg: "ok", data: null }, 200);
@@ -9816,8 +8174,7 @@ cmsRouter.get("/admin/cms/articles", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const categoryId = c.req.query("categoryId") || c.req.query("taxonomyId");
     const status = c.req.query("status");
     const locale = c.req.query("locale") || c.req.query("lang");
@@ -9859,8 +8216,7 @@ cmsRouter.get("/admin/cms/articles/:id", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const id = c.req.param("id");
     const locale = c.req.query("locale") || c.req.query("lang");
     const article = await getCmsArticleById(c.env.DB, id, locale, siteId);
@@ -9877,8 +8233,7 @@ cmsRouter.post("/admin/cms/articles", async (c) => {
     const body = await c.req.json();
     const siteId = readSiteId2(c, body);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     if (!body.slug) {
       return c.json({ status: 400, msg: "Article slug is required", data: null }, 400);
     }
@@ -9892,8 +8247,7 @@ cmsRouter.put("/admin/cms/articles/:id", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const id = c.req.param("id");
     const body = await c.req.json();
     await updateCmsArticle(c.env.DB, id, body);
@@ -9906,8 +8260,7 @@ cmsRouter.delete("/admin/cms/articles/:id", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const id = c.req.param("id");
     await deleteCmsArticle(c.env.DB, id);
     return c.json({ status: 200, msg: "ok", data: null }, 200);
@@ -9945,8 +8298,7 @@ cmsRouter.get("/admin/cms/products", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const categoryId = c.req.query("categoryId") || c.req.query("taxonomyId");
     const status = c.req.query("status");
     const locale = c.req.query("locale") || c.req.query("lang");
@@ -9988,8 +8340,7 @@ cmsRouter.get("/admin/cms/products/:id", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const id = c.req.param("id");
     const locale = c.req.query("locale") || c.req.query("lang");
     const product = await getCmsProductById(c.env.DB, id, locale, siteId);
@@ -10006,8 +8357,7 @@ cmsRouter.post("/admin/cms/products", async (c) => {
     const body = await c.req.json();
     const siteId = readSiteId2(c, body);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     if (!body.slug) {
       return c.json({ status: 400, msg: "Product slug is required", data: null }, 400);
     }
@@ -10021,8 +8371,7 @@ cmsRouter.put("/admin/cms/products/:id", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const id = c.req.param("id");
     const body = await c.req.json();
     await updateCmsProduct(c.env.DB, id, body);
@@ -10035,8 +8384,7 @@ cmsRouter.delete("/admin/cms/products/:id", async (c) => {
   try {
     const siteId = readSiteId2(c);
     const access = await requireAdminSiteAccess(c, siteId);
-    if (access instanceof Response)
-      return access;
+    if (access instanceof Response) return access;
     const id = c.req.param("id");
     await deleteCmsProduct(c.env.DB, id);
     return c.json({ status: 200, msg: "ok", data: null }, 200);
@@ -10045,15 +8393,7 @@ cmsRouter.delete("/admin/cms/products/:id", async (c) => {
   }
 });
 
-// src/worker/routes/kb.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/worker/db/kb.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var DEFAULT_KB_CATEGORIES = [
   { key: "product", name: "Product", sort_order: 0 },
   { key: "policy", name: "Policy", sort_order: 1 }
@@ -10133,12 +8473,10 @@ async function ensureKbTables(db) {
     console.error("Failed to ensure KB tables", err);
   }
 }
-__name(ensureKbTables, "ensureKbTables");
 async function listKbCategories(db, siteId) {
   await ensureKbTables(db);
   const sid = (siteId || "").trim();
-  if (!sid)
-    return [];
+  if (!sid) return [];
   let rows = await db.prepare("SELECT * FROM kb_categories WHERE site_id = ? ORDER BY sort_order ASC, created_at ASC").bind(sid).all();
   let list = rows.results || [];
   if (list.length === 0) {
@@ -10154,13 +8492,11 @@ async function listKbCategories(db, siteId) {
   }
   return list;
 }
-__name(listKbCategories, "listKbCategories");
 async function saveKbCategory(db, cat) {
   await ensureKbTables(db);
   const key = cat.key.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 32);
   const name = cat.name.trim().slice(0, 64);
-  if (!key || !name)
-    throw new Error("Category key and name are required");
+  if (!key || !name) throw new Error("Category key and name are required");
   const now = Date.now();
   const id = cat.id || `kbc_${cat.site_id}_${key}_${Math.random().toString(36).slice(2, 6)}`;
   const sort_order = typeof cat.sort_order === "number" ? cat.sort_order : 100;
@@ -10169,8 +8505,7 @@ async function saveKbCategory(db, cat) {
       `UPDATE kb_categories SET key = ?, name = ?, sort_order = ? WHERE id = ? AND site_id = ?`
     ).bind(key, name, sort_order, cat.id, cat.site_id).run();
     const row = await db.prepare("SELECT * FROM kb_categories WHERE id = ?").bind(cat.id).first();
-    if (!row)
-      throw new Error("Category not found");
+    if (!row) throw new Error("Category not found");
     return row;
   }
   await db.prepare(
@@ -10179,13 +8514,11 @@ async function saveKbCategory(db, cat) {
   ).bind(id, cat.site_id, key, name, sort_order, now).run();
   return { id, site_id: cat.site_id, key, name, sort_order, created_at: now };
 }
-__name(saveKbCategory, "saveKbCategory");
 async function deleteKbCategory(db, id, siteId) {
   await ensureKbTables(db);
   const res = await db.prepare("DELETE FROM kb_categories WHERE id = ? AND site_id = ?").bind(id, siteId).run();
   return (res.meta?.changes || 0) > 0;
 }
-__name(deleteKbCategory, "deleteKbCategory");
 async function getKbDocuments(db, filter) {
   await ensureKbTables(db);
   let sql = "SELECT * FROM kb_documents WHERE 1=1";
@@ -10222,7 +8555,6 @@ async function getKbDocuments(db, filter) {
     lang: (d.lang || "en").trim() || "en"
   }));
 }
-__name(getKbDocuments, "getKbDocuments");
 async function getDominantKbLang(db, siteId) {
   await ensureKbTables(db);
   const sid = (siteId || "").trim();
@@ -10240,16 +8572,13 @@ async function getDominantKbLang(db, siteId) {
   const lang = (row?.lang || "").trim();
   return lang || null;
 }
-__name(getDominantKbLang, "getDominantKbLang");
 async function getKbDocumentById(db, id) {
   await ensureKbTables(db);
   const stmt = db.prepare("SELECT * FROM kb_documents WHERE id = ?").bind(id);
   const doc = await stmt.first();
-  if (!doc)
-    return null;
+  if (!doc) return null;
   return { ...doc, lang: (doc.lang || "en").trim() || "en" };
 }
-__name(getKbDocumentById, "getKbDocumentById");
 async function saveKbDocument(db, doc) {
   await ensureKbTables(db);
   const lang = (doc.lang || "en").trim() || "en";
@@ -10286,10 +8615,8 @@ async function saveKbDocument(db, doc) {
     doc.updated_at
   ).run();
 }
-__name(saveKbDocument, "saveKbDocument");
 async function saveKbChunks(db, chunks) {
-  if (!chunks.length)
-    return;
+  if (!chunks.length) return;
   await ensureKbTables(db);
   const batchSize = 50;
   for (let i = 0; i < chunks.length; i += batchSize) {
@@ -10313,7 +8640,6 @@ async function saveKbChunks(db, chunks) {
     await db.batch(statements);
   }
 }
-__name(saveKbChunks, "saveKbChunks");
 async function deleteKbChunksByDocumentId(db, documentId) {
   await ensureKbTables(db);
   const rows = await db.prepare("SELECT vector_id FROM kb_chunks WHERE document_id = ?").bind(documentId).all();
@@ -10321,23 +8647,19 @@ async function deleteKbChunksByDocumentId(db, documentId) {
   await db.prepare("DELETE FROM kb_chunks WHERE document_id = ?").bind(documentId).run();
   return vectorIds;
 }
-__name(deleteKbChunksByDocumentId, "deleteKbChunksByDocumentId");
 async function deleteKbDocument(db, id) {
   const vectorIds = await deleteKbChunksByDocumentId(db, id);
   await db.prepare("DELETE FROM kb_documents WHERE id = ?").bind(id).run();
   return vectorIds;
 }
-__name(deleteKbDocument, "deleteKbDocument");
 async function getKbChunksByVectorIds(db, vectorIds) {
-  if (!vectorIds || vectorIds.length === 0)
-    return [];
+  if (!vectorIds || vectorIds.length === 0) return [];
   await ensureKbTables(db);
   const placeholders = vectorIds.map(() => "?").join(",");
   const stmt = db.prepare(`SELECT * FROM kb_chunks WHERE vector_id IN (${placeholders})`).bind(...vectorIds);
   const res = await stmt.all();
   return res.results || [];
 }
-__name(getKbChunksByVectorIds, "getKbChunksByVectorIds");
 async function updateKbDocumentStatus(db, id, status, chunksCount, errorMessage) {
   await ensureKbTables(db);
   let sql = "UPDATE kb_documents SET status = ?, updated_at = ?";
@@ -10354,54 +8676,40 @@ async function updateKbDocumentStatus(db, id, status, chunksCount, errorMessage)
   params.push(id);
   await db.prepare(sql).bind(...params).run();
 }
-__name(updateKbDocumentStatus, "updateKbDocumentStatus");
 
 // src/worker/services/kbService.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_settings();
 init_sites();
-async function getAiConfigValue(env2, key, siteId) {
+async function getAiConfigValue(env, key, siteId) {
   const sid = (siteId || "").trim();
   if (sid) {
     try {
-      const siteMap = await getSiteSettingsMap(env2.DB, sid);
+      const siteMap = await getSiteSettingsMap(env.DB, sid);
       const v = siteMap[key];
-      if (v != null && String(v).trim() !== "")
-        return String(v);
+      if (v != null && String(v).trim() !== "") return String(v);
     } catch {
     }
   }
-  return getSystemSetting(env2.DB, key);
+  return getSystemSetting(env.DB, key);
 }
-__name(getAiConfigValue, "getAiConfigValue");
 var EMBEDDING_MODEL = "@cf/qwen/qwen3-embedding-0.6b";
 function normalizeEmbeddingVectors(raw2) {
-  if (!raw2)
-    return [];
+  if (!raw2) return [];
   const root = raw2;
   const data = root.data ?? root;
-  if (!Array.isArray(data) || data.length === 0)
-    return [];
-  if (typeof data[0] === "number")
-    return [data];
-  if (Array.isArray(data[0]))
-    return data;
+  if (!Array.isArray(data) || data.length === 0) return [];
+  if (typeof data[0] === "number") return [data];
+  if (Array.isArray(data[0])) return data;
   if (data[0] && typeof data[0] === "object") {
     return data.map((row) => {
-      if (Array.isArray(row))
-        return row;
-      if (Array.isArray(row?.embedding))
-        return row.embedding;
-      if (Array.isArray(row?.values))
-        return row.values;
+      if (Array.isArray(row)) return row;
+      if (Array.isArray(row?.embedding)) return row.embedding;
+      if (Array.isArray(row?.values)) return row.values;
       return null;
     }).filter((v) => Array.isArray(v) && v.length > 0);
   }
   return [];
 }
-__name(normalizeEmbeddingVectors, "normalizeEmbeddingVectors");
 var DEPRECATED_MODEL_MAP = {
   "@cf/meta/llama-3.1-8b-instruct": "@cf/meta/llama-3.1-8b-instruct-fp8",
   "@cf/meta/llama-3.1-8b-instruct-awq": "@cf/meta/llama-3.1-8b-instruct-fp8",
@@ -10422,20 +8730,16 @@ var CF_AI_FALLBACK_MODELS = [
 var CF_ULTIMATE_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
 function resolveCfModelId(model) {
   const raw2 = (model || "").trim();
-  if (!raw2)
-    return CF_ULTIMATE_MODEL;
+  if (!raw2) return CF_ULTIMATE_MODEL;
   return DEPRECATED_MODEL_MAP[raw2] || raw2;
 }
-__name(resolveCfModelId, "resolveCfModelId");
 function normalizeModelPool(channels) {
   return channels.map((ch) => {
-    if (ch.type !== "cf_workers_ai")
-      return ch;
+    if (ch.type !== "cf_workers_ai") return ch;
     const next = resolveCfModelId(ch.model);
     return next === ch.model ? ch : { ...ch, model: next };
   });
 }
-__name(normalizeModelPool, "normalizeModelPool");
 var DEFAULT_MODEL_POOL = [
   {
     id: "default_cf_llama33",
@@ -10483,10 +8787,8 @@ var DEFAULT_MODEL_POOL = [
 ];
 function splitTextIntoChunks(text, maxChars = 600, overlap = 80) {
   const clean = text.trim();
-  if (!clean)
-    return [];
-  if (clean.length <= maxChars)
-    return [clean];
+  if (!clean) return [];
+  if (clean.length <= maxChars) return [clean];
   const chunks = [];
   let start = 0;
   while (start < clean.length) {
@@ -10515,26 +8817,24 @@ function splitTextIntoChunks(text, maxChars = 600, overlap = 80) {
       chunks.push(chunkContent);
     }
     start = end - overlap;
-    if (start >= clean.length)
-      break;
+    if (start >= clean.length) break;
   }
   return chunks;
 }
-__name(splitTextIntoChunks, "splitTextIntoChunks");
-async function indexDocument(env2, doc) {
+async function indexDocument(env, doc) {
   try {
-    await updateKbDocumentStatus(env2.DB, doc.id, "indexing");
-    const oldVectorIds = await deleteKbChunksByDocumentId(env2.DB, doc.id);
-    if (env2.VECTORIZE_INDEX && oldVectorIds.length > 0) {
+    await updateKbDocumentStatus(env.DB, doc.id, "indexing");
+    const oldVectorIds = await deleteKbChunksByDocumentId(env.DB, doc.id);
+    if (env.VECTORIZE_INDEX && oldVectorIds.length > 0) {
       try {
-        await env2.VECTORIZE_INDEX.deleteByIds(oldVectorIds);
+        await env.VECTORIZE_INDEX.deleteByIds(oldVectorIds);
       } catch (e) {
         console.warn("Failed to delete old vectors from Vectorize", e);
       }
     }
     const rawChunks = splitTextIntoChunks(doc.content, 650, 80);
     if (rawChunks.length === 0) {
-      await updateKbDocumentStatus(env2.DB, doc.id, "ready", 0);
+      await updateKbDocumentStatus(env.DB, doc.id, "ready", 0);
       return { success: true, chunksCount: 0 };
     }
     const docLang = (doc.lang || "en").trim() || "en";
@@ -10552,16 +8852,15 @@ async function indexDocument(env2, doc) {
         created_at: Date.now()
       };
     });
-    if (env2.AI && env2.VECTORIZE_INDEX) {
+    if (env.AI && env.VECTORIZE_INDEX) {
       const chunkTexts = kbChunks.map((c) => c.content);
       try {
-        const embedRes = await env2.AI.run(EMBEDDING_MODEL, { text: chunkTexts });
+        const embedRes = await env.AI.run(EMBEDDING_MODEL, { text: chunkTexts });
         const vectorsData = normalizeEmbeddingVectors(embedRes);
         if (vectorsData.length > 0) {
           const vectorizeRecords = kbChunks.map((chunk, idx) => {
             const values = vectorsData[idx];
-            if (!values || values.length === 0)
-              return null;
+            if (!values || values.length === 0) return null;
             return {
               id: chunk.vector_id,
               values,
@@ -10576,7 +8875,7 @@ async function indexDocument(env2, doc) {
             };
           }).filter(Boolean);
           if (vectorizeRecords.length > 0) {
-            await env2.VECTORIZE_INDEX.upsert(vectorizeRecords);
+            await env.VECTORIZE_INDEX.upsert(vectorizeRecords);
           }
         }
       } catch (embedErr) {
@@ -10585,25 +8884,24 @@ async function indexDocument(env2, doc) {
     } else {
       console.warn("Workers AI or Vectorize binding missing, skipped embedding upsert");
     }
-    await saveKbChunks(env2.DB, kbChunks);
-    await updateKbDocumentStatus(env2.DB, doc.id, "ready", kbChunks.length);
+    await saveKbChunks(env.DB, kbChunks);
+    await updateKbDocumentStatus(env.DB, doc.id, "ready", kbChunks.length);
     return { success: true, chunksCount: kbChunks.length };
   } catch (err) {
     console.error("Failed to index document", err);
-    await updateKbDocumentStatus(env2.DB, doc.id, "error", void 0, err.message || "Indexing failed");
+    await updateKbDocumentStatus(env.DB, doc.id, "error", void 0, err.message || "Indexing failed");
     return { success: false, chunksCount: 0, error: err.message || "Indexing failed" };
   }
 }
-__name(indexDocument, "indexDocument");
-async function searchKnowledgeTextFallback(env2, query, options) {
+async function searchKnowledgeTextFallback(env, query, options) {
   const topK = options?.topK || 4;
   const siteId = (options?.siteId || "").trim();
   const collected = [];
   const domains = options?.domains && options.domains.length > 0 ? options.domains : [void 0];
   const lang = (options?.lang || "").trim() || void 0;
-  for (const domain2 of domains) {
-    const docs = await getKbDocuments(env2.DB, {
-      domain: domain2,
+  for (const domain of domains) {
+    const docs = await getKbDocuments(env.DB, {
+      domain,
       relProductId: options?.relProductId,
       siteId: siteId || void 0,
       lang,
@@ -10625,28 +8923,25 @@ async function searchKnowledgeTextFallback(env2, query, options) {
         score: 0.8,
         title: d.title
       });
-      if (collected.length >= topK)
-        break;
+      if (collected.length >= topK) break;
     }
-    if (collected.length >= topK)
-      break;
+    if (collected.length >= topK) break;
   }
   return collected.slice(0, topK);
 }
-__name(searchKnowledgeTextFallback, "searchKnowledgeTextFallback");
-async function searchKnowledge(env2, query, options) {
+async function searchKnowledge(env, query, options) {
   const topK = options?.topK || 4;
   const minScore = options?.minScore || 0.45;
   const siteId = (options?.siteId || "").trim();
-  if (!env2.AI || !env2.VECTORIZE_INDEX) {
-    return searchKnowledgeTextFallback(env2, query, options);
+  if (!env.AI || !env.VECTORIZE_INDEX) {
+    return searchKnowledgeTextFallback(env, query, options);
   }
   try {
-    const embedRes = await env2.AI.run(EMBEDDING_MODEL, { text: [query] });
+    const embedRes = await env.AI.run(EMBEDDING_MODEL, { text: [query] });
     const queryVector = normalizeEmbeddingVectors(embedRes)[0];
     if (!queryVector) {
       console.warn("Embedding returned empty vector, falling back to text search");
-      return searchKnowledgeTextFallback(env2, query, options);
+      return searchKnowledgeTextFallback(env, query, options);
     }
     const filter = {};
     if (options?.domains && options.domains.length === 1) {
@@ -10668,19 +8963,18 @@ async function searchKnowledge(env2, query, options) {
     if (Object.keys(filter).length > 0) {
       queryParams.filter = filter;
     }
-    const vecResult = await env2.VECTORIZE_INDEX.query(queryVector, queryParams);
+    const vecResult = await env.VECTORIZE_INDEX.query(queryVector, queryParams);
     const matches = (vecResult.matches || []).filter((m) => m.score >= minScore).slice(0, topK);
     if (matches.length === 0) {
       return [];
     }
     const vectorIds = matches.map((m) => m.id);
-    const chunks = await getKbChunksByVectorIds(env2.DB, vectorIds);
+    const chunks = await getKbChunksByVectorIds(env.DB, vectorIds);
     const chunkMap = /* @__PURE__ */ new Map();
     chunks.forEach((c) => chunkMap.set(c.vector_id, c));
     return matches.map((m) => {
       const c = chunkMap.get(m.id);
-      if (!c)
-        return null;
+      if (!c) return null;
       return {
         chunk: c,
         score: m.score,
@@ -10689,17 +8983,13 @@ async function searchKnowledge(env2, query, options) {
     }).filter(Boolean);
   } catch (err) {
     console.warn("Vector search failed, falling back to text search", err);
-    return searchKnowledgeTextFallback(env2, query, options);
+    return searchKnowledgeTextFallback(env, query, options);
   }
 }
-__name(searchKnowledge, "searchKnowledge");
 function normalizeLlmText(raw2, depth = 0) {
-  if (raw2 == null || depth > 8)
-    return "";
-  if (typeof raw2 === "string")
-    return raw2;
-  if (typeof raw2 === "number" || typeof raw2 === "boolean")
-    return String(raw2);
+  if (raw2 == null || depth > 8) return "";
+  if (typeof raw2 === "string") return raw2;
+  if (typeof raw2 === "number" || typeof raw2 === "boolean") return String(raw2);
   if (Array.isArray(raw2)) {
     return raw2.map((part) => {
       if (part && typeof part === "object" && "type" in part && "text" in part) {
@@ -10713,8 +9003,7 @@ function normalizeLlmText(raw2, depth = 0) {
     const choiceContent = o.choices?.[0]?.message?.content;
     if (choiceContent != null) {
       const t = normalizeLlmText(choiceContent, depth + 1);
-      if (t)
-        return t;
+      if (t) return t;
     }
     for (const key of [
       "response",
@@ -10729,27 +9018,21 @@ function normalizeLlmText(raw2, depth = 0) {
     ]) {
       if (o[key] != null && o[key] !== raw2) {
         const t = normalizeLlmText(o[key], depth + 1);
-        if (t)
-          return t;
+        if (t) return t;
       }
     }
   }
   return "";
 }
-__name(normalizeLlmText, "normalizeLlmText");
 function asTrimmedText(raw2) {
   const text = normalizeLlmText(raw2);
   return typeof text === "string" ? text.trim() : "";
 }
-__name(asTrimmedText, "asTrimmedText");
 function previewAiRaw(res) {
   try {
-    if (res == null)
-      return "null";
-    if (typeof res === "string")
-      return res.slice(0, 240);
-    if (typeof res?.getReader === "function")
-      return "[ReadableStream]";
+    if (res == null) return "null";
+    if (typeof res === "string") return res.slice(0, 240);
+    if (typeof res?.getReader === "function") return "[ReadableStream]";
     const keys = typeof res === "object" ? Object.keys(res).slice(0, 12).join(",") : typeof res;
     const json = JSON.stringify(res);
     return `keys=${keys}; ${json.slice(0, 280)}`;
@@ -10757,36 +9040,30 @@ function previewAiRaw(res) {
     return Object.prototype.toString.call(res);
   }
 }
-__name(previewAiRaw, "previewAiRaw");
 async function materializeAiResult(res) {
-  if (res == null)
-    return "";
+  if (res == null) return "";
   if (typeof res?.getReader === "function") {
     const reader = res.getReader();
     const decoder = new TextDecoder();
     let buf = "";
     while (true) {
       const { done, value } = await reader.read();
-      if (done)
-        break;
+      if (done) break;
       buf += decoder.decode(value, { stream: true });
     }
     const pieces = [];
     for (const line of buf.split("\n")) {
       const trimmed = line.trim();
-      if (!trimmed || trimmed === "data: [DONE]")
-        continue;
+      if (!trimmed || trimmed === "data: [DONE]") continue;
       const payload = trimmed.startsWith("data:") ? trimmed.slice(5).trim() : trimmed;
       try {
         const obj = JSON.parse(payload);
         const t = asTrimmedText(obj);
-        if (t)
-          pieces.push(t);
+        if (t) pieces.push(t);
       } catch {
       }
     }
-    if (pieces.length)
-      return pieces.join("");
+    if (pieces.length) return pieces.join("");
     try {
       return JSON.parse(buf);
     } catch {
@@ -10795,52 +9072,42 @@ async function materializeAiResult(res) {
   }
   return res;
 }
-__name(materializeAiResult, "materializeAiResult");
 function extractWorkersAiRaw(res) {
-  if (res == null)
-    return "";
-  if (typeof res === "string")
-    return res;
+  if (res == null) return "";
+  if (typeof res === "string") return res;
   return res?.response ?? res?.text ?? res?.result?.response ?? res?.result?.text ?? res?.choices?.[0]?.message?.content ?? res;
 }
-__name(extractWorkersAiRaw, "extractWorkersAiRaw");
-async function runCfModelOnce(env2, modelName, messages, maxTokens, temperature) {
+async function runCfModelOnce(env, modelName, messages, maxTokens, temperature) {
   const cappedTokens = Math.min(Math.max(maxTokens || 512, 256), 4096);
-  const resRaw = await env2.AI.run(modelName, {
+  const resRaw = await env.AI.run(modelName, {
     messages,
     max_tokens: cappedTokens,
     temperature
   });
   const res = await materializeAiResult(resRaw);
   const text = asTrimmedText(extractWorkersAiRaw(res));
-  if (text)
-    return text;
+  if (text) return text;
   const again = asTrimmedText(res);
-  if (again)
-    return again;
+  if (again) return again;
   const errHint = res?.error?.message || res?.errors?.[0]?.message || (Array.isArray(res?.tool_calls) && res.tool_calls.length ? "model returned tool_calls without text" : "");
   throw new Error(
     `${modelName} returned empty content${errHint ? ` (${errHint})` : ""}; raw=${previewAiRaw(res)}`
   );
 }
-__name(runCfModelOnce, "runCfModelOnce");
-async function callCfWorkersAi(env2, channel2, messages) {
-  if (!env2.AI)
-    throw new Error("Workers AI binding is not enabled");
-  const primary = resolveCfModelId(channel2.model);
-  const maxTokens = Math.max(channel2.max_tokens || 0, 1024);
-  const temperature = channel2.temperature ?? 0.3;
+async function callCfWorkersAi(env, channel, messages) {
+  if (!env.AI) throw new Error("Workers AI binding is not enabled");
+  const primary = resolveCfModelId(channel.model);
+  const maxTokens = Math.max(channel.max_tokens || 0, 1024);
+  const temperature = channel.temperature ?? 0.3;
   const tried = /* @__PURE__ */ new Set();
   const candidates = [primary, ...CF_AI_FALLBACK_MODELS.filter((m) => m !== primary), CF_ULTIMATE_MODEL];
   const errors = [];
   for (const modelName of candidates) {
-    if (tried.has(modelName))
-      continue;
+    if (tried.has(modelName)) continue;
     tried.add(modelName);
     try {
-      const text = await runCfModelOnce(env2, modelName, messages, maxTokens, temperature);
-      if (text)
-        return text;
+      const text = await runCfModelOnce(env, modelName, messages, maxTokens, temperature);
+      if (text) return text;
       errors.push(`${modelName}: empty`);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err?.message || err);
@@ -10850,19 +9117,18 @@ async function callCfWorkersAi(env2, channel2, messages) {
       }
     }
   }
-  throw new Error(`Workers AI failed for channel [${channel2.name}]: ` + errors.join(" | "));
+  throw new Error(`Workers AI failed for channel [${channel.name}]: ` + errors.join(" | "));
 }
-__name(callCfWorkersAi, "callCfWorkersAi");
-async function callOpenAiCompatible(channel2, messages) {
-  let endpoint = (channel2.endpoint || "https://api.openai.com/v1").trim().replace(/\/+$/, "");
+async function callOpenAiCompatible(channel, messages) {
+  let endpoint = (channel.endpoint || "https://api.openai.com/v1").trim().replace(/\/+$/, "");
   if (!endpoint.endsWith("/chat/completions")) {
     endpoint += "/chat/completions";
   }
   const headers = {
     "Content-Type": "application/json"
   };
-  if (channel2.api_key?.trim()) {
-    headers["Authorization"] = `Bearer ${channel2.api_key.trim()}`;
+  if (channel.api_key?.trim()) {
+    headers["Authorization"] = `Bearer ${channel.api_key.trim()}`;
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12e3);
@@ -10871,10 +9137,10 @@ async function callOpenAiCompatible(channel2, messages) {
       method: "POST",
       headers,
       body: JSON.stringify({
-        model: channel2.model,
+        model: channel.model,
         messages,
-        temperature: channel2.temperature ?? 0.3,
-        max_tokens: channel2.max_tokens || 1e3
+        temperature: channel.temperature ?? 0.3,
+        max_tokens: channel.max_tokens || 1e3
       }),
       signal: controller.signal
     });
@@ -10884,15 +9150,13 @@ async function callOpenAiCompatible(channel2, messages) {
     }
     const data = await res.json();
     const content = asTrimmedText(data?.choices?.[0]?.message?.content);
-    if (!content)
-      throw new Error("Model returned empty content");
+    if (!content) throw new Error("Model returned empty content");
     return content;
   } finally {
     clearTimeout(timer);
   }
 }
-__name(callOpenAiCompatible, "callOpenAiCompatible");
-async function testAiChannel(env2, channel2) {
+async function testAiChannel(env, channel) {
   const start = Date.now();
   const testMessages = [
     { role: "system", content: 'You are a test assistant. Reply with "pong" only.' },
@@ -10900,10 +9164,10 @@ async function testAiChannel(env2, channel2) {
   ];
   try {
     let reply = "";
-    if (channel2.type === "cf_workers_ai") {
-      reply = await callCfWorkersAi(env2, channel2, testMessages);
+    if (channel.type === "cf_workers_ai") {
+      reply = await callCfWorkersAi(env, channel, testMessages);
     } else {
-      reply = await callOpenAiCompatible(channel2, testMessages);
+      reply = await callOpenAiCompatible(channel, testMessages);
     }
     const latencyMs = Date.now() - start;
     return { success: true, latencyMs, reply: asTrimmedText(reply).substring(0, 50) };
@@ -10912,14 +9176,13 @@ async function testAiChannel(env2, channel2) {
     return { success: false, latencyMs, error: e.message || "Connection failed" };
   }
 }
-__name(testAiChannel, "testAiChannel");
-async function callLlmWithFallback(env2, messages, configuredChannels) {
+async function callLlmWithFallback(env, messages, configuredChannels) {
   const pool = configuredChannels && configuredChannels.length > 0 ? configuredChannels.filter((c) => c.enabled) : DEFAULT_MODEL_POOL.filter((c) => c.enabled);
   const activeChannels = pool.length > 0 ? pool : DEFAULT_MODEL_POOL;
   const errors = [];
   for (const ch of activeChannels) {
     try {
-      const raw2 = ch.type === "cf_workers_ai" ? await callCfWorkersAi(env2, ch, messages) : await callOpenAiCompatible(ch, messages);
+      const raw2 = ch.type === "cf_workers_ai" ? await callCfWorkersAi(env, ch, messages) : await callOpenAiCompatible(ch, messages);
       const text = asTrimmedText(raw2);
       if (text) {
         return { text, channelName: ch.name };
@@ -10932,31 +9195,25 @@ async function callLlmWithFallback(env2, messages, configuredChannels) {
   }
   throw new Error("All AI model channels failed: " + errors.join("; "));
 }
-__name(callLlmWithFallback, "callLlmWithFallback");
 function extractJsonObject(raw2) {
-  if (!raw2 || !raw2.trim())
-    return null;
+  if (!raw2 || !raw2.trim()) return null;
   let text = raw2.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
-  if (start === -1 || end <= start)
-    return null;
+  if (start === -1 || end <= start) return null;
   text = text.substring(start, end + 1);
-  const tryParse = /* @__PURE__ */ __name((s) => {
+  const tryParse = (s) => {
     try {
       const v = JSON.parse(s);
-      if (v && typeof v === "object" && !Array.isArray(v))
-        return v;
+      if (v && typeof v === "object" && !Array.isArray(v)) return v;
     } catch {
     }
     return null;
-  }, "tryParse");
+  };
   let parsed = tryParse(text);
-  if (parsed)
-    return parsed;
+  if (parsed) return parsed;
   parsed = tryParse(text.replace(/,\s*([}\]])/g, "$1"));
-  if (parsed)
-    return parsed;
+  if (parsed) return parsed;
   const recovered = {};
   const pairRe = /"([^"\\]+)"\s*:\s*"((?:\\.|[^"\\])*)"/g;
   let m;
@@ -10969,37 +9226,30 @@ function extractJsonObject(raw2) {
   }
   return Object.keys(recovered).length > 0 ? recovered : null;
 }
-__name(extractJsonObject, "extractJsonObject");
 function preferTranslatePool(pool) {
   const enabled = pool.filter((c) => c.enabled !== false);
   const list = enabled.length > 0 ? enabled : pool;
-  const score = /* @__PURE__ */ __name((ch) => {
+  const score = (ch) => {
     const m = (ch.model || "").toLowerCase();
-    if (m.includes("70b") || m.includes("72b"))
-      return 0;
-    if (m.includes("32b") || m.includes("r1"))
-      return 1;
-    if (m.includes("8b") || m.includes("14b"))
-      return 2;
-    if (m.includes("3b") || m.includes("1b"))
-      return 4;
+    if (m.includes("70b") || m.includes("72b")) return 0;
+    if (m.includes("32b") || m.includes("r1")) return 1;
+    if (m.includes("8b") || m.includes("14b")) return 2;
+    if (m.includes("3b") || m.includes("1b")) return 4;
     return 3;
-  }, "score");
+  };
   return [...list].sort((a, b) => score(a) - score(b));
 }
-__name(preferTranslatePool, "preferTranslatePool");
-async function translateContentWithAi(env2, params) {
+async function translateContentWithAi(env, params) {
   const { sourceLang, targetLangs, fields, langLabels = {} } = params;
   if (!targetLangs || targetLangs.length === 0 || !fields || Object.keys(fields).length === 0) {
     return { translations: {}, results: {}, used_channel: "none" };
   }
   let modelPool = DEFAULT_MODEL_POOL;
   try {
-    const poolJson = await getAiConfigValue(env2, "ai_model_pool", null);
+    const poolJson = await getAiConfigValue(env, "ai_model_pool", null);
     if (poolJson) {
       const parsed = JSON.parse(poolJson);
-      if (Array.isArray(parsed) && parsed.length > 0)
-        modelPool = normalizeModelPool(parsed);
+      if (Array.isArray(parsed) && parsed.length > 0) modelPool = normalizeModelPool(parsed);
     }
   } catch (e) {
   }
@@ -11012,18 +9262,17 @@ async function translateContentWithAi(env2, params) {
     max_tokens: Math.max(ch.max_tokens || 0, 2048),
     temperature: ch.temperature ?? 0.2
   }));
-  const labelOf = /* @__PURE__ */ __name((code) => {
+  const labelOf = (code) => {
     const name = (langLabels[code] || "").trim();
     return name ? `${name} (${code})` : code;
-  }, "labelOf");
+  };
   const translations = {};
   const results = {};
   let lastUsedChannel = "unknown";
   const sourceLabel = labelOf(sourceLang);
   const fieldKeys = Object.keys(fields);
   for (const targetLang of targetLangs) {
-    if (targetLang === sourceLang)
-      continue;
+    if (targetLang === sourceLang) continue;
     const targetLabel = labelOf(targetLang);
     const prompt = `Translate ONLY the JSON values from ${sourceLabel} to ${targetLabel}.
 Keep every key unchanged. Preserve HTML tags/attributes; translate visible text only.
@@ -11039,7 +9288,7 @@ ${JSON.stringify(fields)}`;
       { role: "user", content: prompt }
     ];
     try {
-      const { text, channelName } = await callLlmWithFallback(env2, messages, modelPool);
+      const { text, channelName } = await callLlmWithFallback(env, messages, modelPool);
       lastUsedChannel = channelName;
       const parsed = extractJsonObject(text);
       if (!parsed) {
@@ -11070,17 +9319,8 @@ ${JSON.stringify(fields)}`;
   }
   return { translations, results, used_channel: lastUsedChannel };
 }
-__name(translateContentWithAi, "translateContentWithAi");
-
-// src/worker/services/kbAskService.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 
 // src/worker/services/aiVisitorGuard.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var LANG_FALLBACKS = {
   "zh-CN": "\u611F\u8C22\u60A8\u7684\u7559\u8A00\u3002\u77E5\u8BC6\u5E93\u4E2D\u6682\u65E0\u76F8\u5173\u4FE1\u606F\uFF0C\u4EBA\u5DE5\u5BA2\u670D\u4F1A\u5C3D\u5FEB\u8DDF\u8FDB\u3002",
   "zh-TW": "\u611F\u8B1D\u60A8\u7684\u7559\u8A00\u3002\u77E5\u8B58\u5EAB\u4E2D\u66AB\u7121\u76F8\u95DC\u8CC7\u8A0A\uFF0C\u4EBA\u5DE5\u5BA2\u670D\u6703\u76E1\u5FEB\u8DDF\u9032\u3002",
@@ -11116,36 +9356,26 @@ var INJECTION_RE = /(ignore\s+(all\s+)?(previous|above|prior)\s+instructions|rev
 var LEAK_RE = /(system\s+prompt|ai_system_prompt|Official reference excerpts|Security and scope \(mandatory|sk-[a-zA-Z0-9]{16,}|api[_-]?key\s*[:=]|BEGIN\s+(RSA\s+)?PRIVATE\s+KEY)/i;
 function normalizeReplyLangOrNull(lang) {
   const raw2 = (lang || "").trim();
-  if (!raw2)
-    return null;
+  if (!raw2) return null;
   const lower = raw2.replace(/_/g, "-");
   if (lower.toLowerCase().startsWith("zh")) {
-    if (/tw|hk|hant/i.test(lower))
-      return "zh-TW";
+    if (/tw|hk|hant/i.test(lower)) return "zh-TW";
     return "zh-CN";
   }
   const base = lower.split("-")[0].toLowerCase();
   return base || null;
 }
-__name(normalizeReplyLangOrNull, "normalizeReplyLangOrNull");
 function normalizeReplyLang(lang) {
   return normalizeReplyLangOrNull(lang) || "en";
 }
-__name(normalizeReplyLang, "normalizeReplyLang");
 function guessLangFromText(text) {
   const s = (text || "").trim();
-  if (!s)
-    return null;
-  if (/[\u3040-\u30ff\u31f0-\u31ff]/.test(s))
-    return "ja";
-  if (/[\uac00-\ud7af]/.test(s))
-    return "ko";
-  if (/[\u0600-\u06ff]/.test(s))
-    return "ar";
-  if (/[\u0400-\u04ff]/.test(s))
-    return "ru";
-  if (/[\u4e00-\u9fff]/.test(s))
-    return "zh-CN";
+  if (!s) return null;
+  if (/[\u3040-\u30ff\u31f0-\u31ff]/.test(s)) return "ja";
+  if (/[\uac00-\ud7af]/.test(s)) return "ko";
+  if (/[\u0600-\u06ff]/.test(s)) return "ar";
+  if (/[\u0400-\u04ff]/.test(s)) return "ru";
+  if (/[\u4e00-\u9fff]/.test(s)) return "zh-CN";
   if (/[áéíóúüñ¿¡]/i.test(s) || /\b(el|la|los|las|que|para|como|gracias|hola|precio)\b/i.test(s)) {
     return "es";
   }
@@ -11158,38 +9388,29 @@ function guessLangFromText(text) {
   if (/[ãõáàâêôç]/i.test(s) || /\b(obrigado|preço|você|nao|não)\b/i.test(s)) {
     return "pt";
   }
-  if (/^[A-Za-z0-9\s.,!?'"\-:/]+$/.test(s))
-    return "en";
+  if (/^[A-Za-z0-9\s.,!?'"\-:/]+$/.test(s)) return "en";
   return null;
 }
-__name(guessLangFromText, "guessLangFromText");
 function resolveVisitorReplyLang(hint, question) {
   return normalizeReplyLangOrNull(hint) || guessLangFromText(question || "") || "en";
 }
-__name(resolveVisitorReplyLang, "resolveVisitorReplyLang");
 function softFallbackNoKnowledge(lang) {
   const code = normalizeReplyLang(lang);
   return LANG_FALLBACKS[code] || LANG_FALLBACKS[code.split("-")[0]] || LANG_FALLBACKS.en;
 }
-__name(softFallbackNoKnowledge, "softFallbackNoKnowledge");
 function softFallbackHandoff(lang) {
   const code = normalizeReplyLang(lang);
   return HAND_OFF_FALLBACKS[code] || HAND_OFF_FALLBACKS[code.split("-")[0]] || HAND_OFF_FALLBACKS.en;
 }
-__name(softFallbackHandoff, "softFallbackHandoff");
 function looksLikePromptInjection(text) {
   return INJECTION_RE.test(text || "");
 }
-__name(looksLikePromptInjection, "looksLikePromptInjection");
 function sanitizeAiVisitorAnswer(answer, lang) {
   const text = (answer || "").trim();
-  if (!text)
-    return softFallbackHandoff(lang);
-  if (LEAK_RE.test(text))
-    return softFallbackHandoff(lang);
+  if (!text) return softFallbackHandoff(lang);
+  if (LEAK_RE.test(text)) return softFallbackHandoff(lang);
   return text;
 }
-__name(sanitizeAiVisitorAnswer, "sanitizeAiVisitorAnswer");
 function langDisplayName(code) {
   const map = {
     "zh-CN": "Simplified Chinese",
@@ -11208,17 +9429,16 @@ function langDisplayName(code) {
   const n = normalizeReplyLang(code);
   return map[n] || map[n.split("-")[0]] || n;
 }
-__name(langDisplayName, "langDisplayName");
 
 // src/worker/services/kbAskService.ts
 var DEFAULT_PERSONA = `You are a professional, polite company support assistant.
 Answer using ONLY the official knowledge-base excerpts provided below.
 Be helpful and factual; prefer bullet points when listing facts.
 Do not invent policies, prices, or specs.`;
-async function resolveModelPool(env2, siteId) {
+async function resolveModelPool(env, siteId) {
   let modelPool = DEFAULT_MODEL_POOL;
   try {
-    const poolJson = await getAiConfigValue(env2, "ai_model_pool", siteId);
+    const poolJson = await getAiConfigValue(env, "ai_model_pool", siteId);
     if (poolJson) {
       const parsed = JSON.parse(poolJson);
       if (Array.isArray(parsed) && parsed.length > 0) {
@@ -11232,30 +9452,24 @@ async function resolveModelPool(env2, siteId) {
   }
   return modelPool;
 }
-__name(resolveModelPool, "resolveModelPool");
-async function resolveSiteKbLang(env2, siteId) {
+async function resolveSiteKbLang(env, siteId) {
   const configured = normalizeReplyLangOrNull(
-    await getAiConfigValue(env2, "kb_primary_lang", siteId)
+    await getAiConfigValue(env, "kb_primary_lang", siteId)
   );
-  if (configured)
-    return configured;
+  if (configured) return configured;
   try {
-    const dominant = normalizeReplyLangOrNull(await getDominantKbLang(env2.DB, siteId));
-    if (dominant)
-      return dominant;
+    const dominant = normalizeReplyLangOrNull(await getDominantKbLang(env.DB, siteId));
+    if (dominant) return dominant;
   } catch (err) {
     console.warn("getDominantKbLang failed", err);
   }
   return "en";
 }
-__name(resolveSiteKbLang, "resolveSiteKbLang");
-async function translateQueryToKbLang(env2, question, replyLang, kbLang, modelPool) {
+async function translateQueryToKbLang(env, question, replyLang, kbLang, modelPool) {
   const from = normalizeReplyLang(replyLang);
   const to = normalizeReplyLang(kbLang);
-  if (from === to)
-    return question;
-  if (from.startsWith("zh") && to.startsWith("zh"))
-    return question;
+  if (from === to) return question;
+  if (from.startsWith("zh") && to.startsWith("zh")) return question;
   const fromLabel = langDisplayName(from);
   const toLabel = langDisplayName(to);
   const messages = [
@@ -11266,7 +9480,7 @@ async function translateQueryToKbLang(env2, question, replyLang, kbLang, modelPo
     { role: "user", content: question }
   ];
   try {
-    const { text } = await callLlmWithFallback(env2, messages, modelPool);
+    const { text } = await callLlmWithFallback(env, messages, modelPool);
     const out = (text || "").trim();
     return out || question;
   } catch (err) {
@@ -11274,12 +9488,11 @@ async function translateQueryToKbLang(env2, question, replyLang, kbLang, modelPo
     return question;
   }
 }
-__name(translateQueryToKbLang, "translateQueryToKbLang");
-async function askKnowledge(env2, question, conversationHistory = [], options) {
+async function askKnowledge(env, question, conversationHistory = [], options) {
   const siteId = (options?.siteId || "").trim() || null;
   const replyLang = resolveVisitorReplyLang(options?.replyLang, question);
-  const kbLang = await resolveSiteKbLang(env2, siteId);
-  const modelPool = await resolveModelPool(env2, siteId);
+  const kbLang = await resolveSiteKbLang(env, siteId);
+  const modelPool = await resolveModelPool(env, siteId);
   if (looksLikePromptInjection(question)) {
     return {
       answer: softFallbackHandoff(replyLang),
@@ -11287,10 +9500,10 @@ async function askKnowledge(env2, question, conversationHistory = [], options) {
       used_channel: "guard"
     };
   }
-  const searchQuery = await translateQueryToKbLang(env2, question, replyLang, kbLang, modelPool);
+  const searchQuery = await translateQueryToKbLang(env, question, replyLang, kbLang, modelPool);
   let searchResults = [];
   try {
-    searchResults = await searchKnowledge(env2, searchQuery, {
+    searchResults = await searchKnowledge(env, searchQuery, {
       siteId,
       lang: kbLang,
       topK: 3,
@@ -11308,7 +9521,7 @@ async function askKnowledge(env2, question, conversationHistory = [], options) {
   }
   const contextText = searchResults.map((r, i) => `[Reference ${i + 1} - ${r.title || "Knowledge"}]:
 ${r.chunk.content}`).join("\n\n");
-  const customPrompt = await getAiConfigValue(env2, "ai_system_prompt", siteId);
+  const customPrompt = await getAiConfigValue(env, "ai_system_prompt", siteId);
   const persona = customPrompt?.trim() ? customPrompt.trim() : DEFAULT_PERSONA;
   const replyLabel = langDisplayName(replyLang);
   const kbLabel = langDisplayName(kbLang);
@@ -11329,7 +9542,7 @@ ${contextText}`;
     { role: "user", content: question }
   ];
   try {
-    const { text, channelName } = await callLlmWithFallback(env2, messages, modelPool);
+    const { text, channelName } = await callLlmWithFallback(env, messages, modelPool);
     return {
       answer: sanitizeAiVisitorAnswer(text, replyLang),
       sources: searchResults.map((r) => ({ title: r.title, score: r.score })),
@@ -11344,30 +9557,26 @@ ${contextText}`;
     };
   }
 }
-__name(askKnowledge, "askKnowledge");
 
 // src/worker/routes/kb.ts
 init_settings();
 init_sites();
 var kbRouter = new Hono2();
 kbRouter.use("/admin/kb/*", async (c, next) => {
-  const admin = await requireAdmin(c);
-  if (isErrorResponse(admin))
-    return admin;
+  const agent = await requireAgent(c);
+  if (isErrorResponse(agent)) return agent;
   await next();
 });
 function readSiteId3(c, body) {
   return (c.req.query("site_id") || "").trim() || (c.req.header("X-Site-Id") || "").trim() || (typeof body?.site_id === "string" ? body.site_id.trim() : "");
 }
-__name(readSiteId3, "readSiteId");
 async function readAiConfigForSite(db, siteId) {
   const siteMap = siteId ? await getSiteSettingsMap(db, siteId) : {};
-  const pick = /* @__PURE__ */ __name(async (key, fallback = "") => {
+  const pick = async (key, fallback = "") => {
     const local = siteMap[key];
-    if (local != null && String(local).trim() !== "")
-      return String(local);
+    if (local != null && String(local).trim() !== "") return String(local);
     return await getSystemSetting(db, key) || fallback;
-  }, "pick");
+  };
   return {
     strategy: await pick("ai_reply_strategy", "always") || "always",
     systemPrompt: await pick("ai_system_prompt", ""),
@@ -11376,17 +9585,14 @@ async function readAiConfigForSite(db, siteId) {
     kbPrimaryLang: await pick("kb_primary_lang", "")
   };
 }
-__name(readAiConfigForSite, "readAiConfigForSite");
 function checkApiKey(c) {
   const secret = c.env.KB_API_TOKEN || c.env.ADMIN_SECURITY_CODE;
-  if (!secret)
-    return true;
+  if (!secret) return true;
   const authHeader = c.req.header("Authorization") || "";
   const bearerToken = authHeader.startsWith("Bearer ") ? authHeader.substring(7).trim() : "";
   const apiKey = c.req.header("x-api-key") || c.req.query("api_key") || bearerToken;
   return apiKey === secret;
 }
-__name(checkApiKey, "checkApiKey");
 kbRouter.post("/kb/ask", async (c) => {
   try {
     if (!checkApiKey(c)) {
@@ -11543,8 +9749,7 @@ kbRouter.delete("/admin/kb/categories/:id", async (c) => {
     }
     const id = c.req.param("id");
     const ok = await deleteKbCategory(c.env.DB, id, siteId);
-    if (!ok)
-      return c.json({ status: 404, msg: "Category not found", data: null }, 404);
+    if (!ok) return c.json({ status: 404, msg: "Category not found", data: null }, 404);
     return c.json({ status: 200, msg: "Category removed (documents kept)", data: { id } }, 200);
   } catch (err) {
     return c.json({ status: 500, msg: "Failed to delete category: " + err.message, data: null }, 500);
@@ -11556,12 +9761,12 @@ kbRouter.get("/admin/kb/documents", async (c) => {
     if (!siteId) {
       return c.json({ status: 400, msg: "Select a site (site_id / X-Site-Id)", data: null }, 400);
     }
-    const domain2 = c.req.query("domain");
+    const domain = c.req.query("domain");
     const search = c.req.query("search");
     const relProductId = c.req.query("productId");
     const docs = await getKbDocuments(c.env.DB, {
       siteId,
-      domain: domain2,
+      domain,
       search,
       relProductId
     });
@@ -11589,8 +9794,8 @@ kbRouter.post("/admin/kb/documents", async (c) => {
     if (!siteId) {
       return c.json({ status: 400, msg: "Select a site (site_id / X-Site-Id)", data: null }, 400);
     }
-    const { id, domain: domain2 = "product", title: title2, content, rel_product_id, tags, lang } = body;
-    if (!title2?.trim() || !content?.trim()) {
+    const { id, domain = "product", title, content, rel_product_id, tags, lang } = body;
+    if (!title?.trim() || !content?.trim()) {
       return c.json({ status: 400, msg: "Document title and body are required", data: null }, 400);
     }
     const docId = id || `doc_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
@@ -11600,8 +9805,8 @@ kbRouter.post("/admin/kb/documents", async (c) => {
       id: docId,
       site_id: siteId,
       lang: docLang,
-      domain: domain2,
-      title: title2.trim(),
+      domain,
+      title: title.trim(),
       content: content.trim(),
       rel_product_id: rel_product_id || null,
       tags_json: tags ? JSON.stringify(tags) : null,
@@ -11674,6 +9879,25 @@ kbRouter.post("/admin/kb/test-query", async (c) => {
     return c.json({ status: 500, msg: "Debug query failed: " + err.message, data: null }, 500);
   }
 });
+kbRouter.post("/admin/kb/ask", async (c) => {
+  try {
+    const body = await c.req.json();
+    const question = body.question?.trim();
+    if (!question) {
+      return c.json({ status: 400, msg: "Question cannot be empty", data: null }, 400);
+    }
+    const siteId = readSiteId3(c, body);
+    if (!siteId) {
+      return c.json({ status: 400, msg: "Select a site (site_id / X-Site-Id)", data: null }, 400);
+    }
+    const history = Array.isArray(body.history) ? body.history : [];
+    const replyLang = typeof body.lang === "string" ? body.lang : body.replyLang;
+    const result = await askKnowledge(c.env, question, history, { siteId, replyLang });
+    return c.json({ status: 200, msg: "ok", data: result }, 200);
+  } catch (err) {
+    return c.json({ status: 500, msg: "Knowledge Q&A error: " + err.message, data: null }, 500);
+  }
+});
 kbRouter.post("/admin/kb/sync-from-cms", async (c) => {
   try {
     const siteId = readSiteId3(c);
@@ -11690,10 +9914,10 @@ kbRouter.post("/admin/kb/sync-from-cms", async (c) => {
       const entries = langEntries.length > 0 ? langEntries : [["en", { title: p.title || p.slug, description: "", summary: "", spec_data: null }]];
       for (const [langCode, trans] of entries) {
         const lang = String(langCode || "en").trim() || "en";
-        const title2 = p.title || trans?.title || p.slug;
+        const title = p.title || trans?.title || p.slug;
         const description = trans?.description || trans?.summary || "";
         const spec = typeof trans?.spec_data === "object" ? JSON.stringify(trans.spec_data) : trans?.spec_data || "";
-        const content = `Product: ${title2}
+        const content = `Product: ${title}
 SKU: ${p.sku || "-"}
 Brand: ${p.brand || "-"}
 Price: ${p.price} ${p.price_currency}
@@ -11707,7 +9931,7 @@ ${spec}` : ""}`;
           site_id: siteId,
           lang,
           domain: "product",
-          title: `Product: ${title2}`,
+          title: `Product: ${title}`,
           content,
           rel_product_id: p.id,
           tags_json: JSON.stringify([p.brand, p.availability, lang].filter(Boolean)),
@@ -11727,15 +9951,13 @@ ${spec}` : ""}`;
       const langEntries = Object.entries(transMap).filter(
         ([, t]) => t && String(t.content || t.summary || "").trim()
       );
-      if (langEntries.length === 0)
-        continue;
+      if (langEntries.length === 0) continue;
       for (const [langCode, trans] of langEntries) {
         const lang = String(langCode || "en").trim() || "en";
-        const title2 = a.title || trans?.title || a.slug;
+        const title = a.title || trans?.title || a.slug;
         const articleContent = trans?.content || trans?.summary || "";
-        if (!String(articleContent).trim())
-          continue;
-        const content = `Article: ${title2}
+        if (!String(articleContent).trim()) continue;
+        const content = `Article: ${title}
 Author: ${a.author || "Official"}
 Body:
 ${articleContent}`;
@@ -11745,7 +9967,7 @@ ${articleContent}`;
           site_id: siteId,
           lang,
           domain: "policy",
-          title: `Article: ${title2}`,
+          title: `Article: ${title}`,
           content,
           rel_product_id: null,
           tags_json: JSON.stringify(["CMS", lang]),
@@ -11827,11 +10049,11 @@ kbRouter.post("/admin/kb/ai-config", async (c) => {
 });
 kbRouter.post("/admin/kb/test-channel", async (c) => {
   try {
-    const channel2 = await c.req.json();
-    if (!channel2 || !channel2.model) {
+    const channel = await c.req.json();
+    if (!channel || !channel.model) {
       return c.json({ status: 400, msg: "Channel configuration is incomplete", data: null }, 400);
     }
-    const testRes = await testAiChannel(c.env, channel2);
+    const testRes = await testAiChannel(c.env, channel);
     return c.json({ status: 200, msg: "ok", data: testRes }, 200);
   } catch (err) {
     return c.json({ status: 500, msg: "Test error: " + err.message, data: null }, 500);
@@ -11850,22 +10072,13 @@ kbRouter.post("/admin/kb/translate", async (c) => {
   }
 });
 
-// src/worker/routes/analytics.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/worker/db/inquiryStats.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_sites();
 function daysToRange(days) {
   const to = Date.now();
   const d = Math.min(90, Math.max(1, Math.floor(days) || 7));
   return { from: to - d * 24 * 60 * 60 * 1e3, to };
 }
-__name(daysToRange, "daysToRange");
 async function getInquiryFunnelStats(db, rangeDays = 7, siteIdFilter) {
   await ensureSitesSchema(db);
   const { from, to } = daysToRange(rangeDays);
@@ -11881,8 +10094,7 @@ async function getInquiryFunnelStats(db, rangeDays = 7, siteIdFilter) {
   const matchedContexts = [];
   for (const row of rows) {
     const sid = row.site_id || "";
-    if (sid)
-      siteCount.set(sid, (siteCount.get(sid) || 0) + 1);
+    if (sid) siteCount.set(sid, (siteCount.get(sid) || 0) + 1);
     if (!siteId || sid === siteId) {
       matchedIds.push(row.id);
       if (row.page_context) {
@@ -12015,16 +10227,12 @@ async function getInquiryFunnelStats(db, rangeDays = 7, siteIdFilter) {
     top_landing: [...landMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([path, conversations2]) => ({ path, conversations: conversations2 }))
   };
 }
-__name(getInquiryFunnelStats, "getInquiryFunnelStats");
 
 // src/worker/routes/analytics.ts
 init_settings();
 init_sites();
 
 // src/worker/services/gaService.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_settings();
 var GA_REFRESH_KEY = "ga_oauth_refresh_token";
 var GA_ACCESS_CACHE_KEY = "ga_oauth_access_cache";
@@ -12033,40 +10241,32 @@ var GA_CLIENT_ID_KEY = "ga_oauth_client_id";
 var GA_CLIENT_SECRET_KEY = "ga_oauth_client_secret";
 var GA_READONLY_SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
 var GA_TOKEN_URL = "https://oauth2.googleapis.com/token";
-async function resolveGaOAuthCreds(env2, db) {
+async function resolveGaOAuthCreds(env, db) {
   const fromDbId = (await getSystemSetting(db, GA_CLIENT_ID_KEY) || "").trim();
   const fromDbSecret = (await getSystemSetting(db, GA_CLIENT_SECRET_KEY) || "").trim();
-  const clientId = fromDbId || (env2.GA_OAUTH_CLIENT_ID || "").trim();
-  const clientSecret = fromDbSecret || (env2.GA_OAUTH_CLIENT_SECRET || "").trim();
+  const clientId = fromDbId || (env.GA_OAUTH_CLIENT_ID || "").trim();
+  const clientSecret = fromDbSecret || (env.GA_OAUTH_CLIENT_SECRET || "").trim();
   return { clientId, clientSecret };
 }
-__name(resolveGaOAuthCreds, "resolveGaOAuthCreds");
-async function gaOAuthConfigured(env2, db) {
-  const c = await resolveGaOAuthCreds(env2, db);
+async function gaOAuthConfigured(env, db) {
+  const c = await resolveGaOAuthCreds(env, db);
   return Boolean(c.clientId && c.clientSecret);
 }
-__name(gaOAuthConfigured, "gaOAuthConfigured");
-function hasGaServiceAccount(env2) {
-  return Boolean((env2.GA_CLIENT_EMAIL || "").trim() && (env2.GA_PRIVATE_KEY || "").trim());
+function hasGaServiceAccount(env) {
+  return Boolean((env.GA_CLIENT_EMAIL || "").trim() && (env.GA_PRIVATE_KEY || "").trim());
 }
-__name(hasGaServiceAccount, "hasGaServiceAccount");
-function defaultGaPropertyId(env2) {
-  return (env2.GA4_PROPERTY_ID || "").replace(/^properties\//, "").trim();
+function defaultGaPropertyId(env) {
+  return (env.GA4_PROPERTY_ID || "").replace(/^properties\//, "").trim();
 }
-__name(defaultGaPropertyId, "defaultGaPropertyId");
-function defaultGaMeasurementId(env2) {
-  return (env2.GA_MEASUREMENT_ID || "").trim();
+function defaultGaMeasurementId(env) {
+  return (env.GA_MEASUREMENT_ID || "").trim();
 }
-__name(defaultGaMeasurementId, "defaultGaMeasurementId");
-async function resolveGaAuthMode(env2, db) {
-  if (hasGaServiceAccount(env2))
-    return "service_account";
+async function resolveGaAuthMode(env, db) {
+  if (hasGaServiceAccount(env)) return "service_account";
   const refresh = await getSystemSetting(db, GA_REFRESH_KEY);
-  if (refresh)
-    return "oauth";
+  if (refresh) return "oauth";
   return "none";
 }
-__name(resolveGaAuthMode, "resolveGaAuthMode");
 function buildGaAuthUrl(creds, redirectUri, state) {
   const params = new URLSearchParams({
     client_id: creds.clientId,
@@ -12079,7 +10279,6 @@ function buildGaAuthUrl(creds, redirectUri, state) {
   });
   return `https://accounts.google.com/o/oauth2/v2/auth?${params}`;
 }
-__name(buildGaAuthUrl, "buildGaAuthUrl");
 async function exchangeGaCode(creds, code, redirectUri) {
   const body = new URLSearchParams({
     code,
@@ -12115,33 +10314,26 @@ async function exchangeGaCode(creds, code, redirectUri) {
     email
   };
 }
-__name(exchangeGaCode, "exchangeGaCode");
 function b64urlJson2(obj) {
   return b64urlBytes(new TextEncoder().encode(JSON.stringify(obj)));
 }
-__name(b64urlJson2, "b64urlJson");
 function b64urlBytes(bytes) {
   const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
   let bin = "";
-  for (let i = 0; i < u8.length; i++)
-    bin += String.fromCharCode(u8[i]);
+  for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
-__name(b64urlBytes, "b64urlBytes");
 function normalizePemPrivateKey(pem) {
   return pem.trim().replace(/^["']|["']$/g, "").replace(/\\n/g, "\n");
 }
-__name(normalizePemPrivateKey, "normalizePemPrivateKey");
 function pemToArrayBuffer(pem) {
   const normalized = normalizePemPrivateKey(pem);
   const lines = normalized.replace(/-----BEGIN [^-]+-----/g, "").replace(/-----END [^-]+-----/g, "").replace(/\s+/g, "");
   const raw2 = atob(lines);
   const buf = new Uint8Array(raw2.length);
-  for (let i = 0; i < raw2.length; i++)
-    buf[i] = raw2.charCodeAt(i);
+  for (let i = 0; i < raw2.length; i++) buf[i] = raw2.charCodeAt(i);
   return buf.buffer;
 }
-__name(pemToArrayBuffer, "pemToArrayBuffer");
 async function importSaPrivateKey(pem) {
   return crypto.subtle.importKey(
     "pkcs8",
@@ -12151,12 +10343,10 @@ async function importSaPrivateKey(pem) {
     ["sign"]
   );
 }
-__name(importSaPrivateKey, "importSaPrivateKey");
 async function getGoogleAccessToken(clientEmail, privateKeyPEM) {
   const email = clientEmail.trim();
   const pem = normalizePemPrivateKey(privateKeyPEM);
-  if (!email || !pem)
-    throw new Error("GA service account credentials are incomplete");
+  if (!email || !pem) throw new Error("GA service account credentials are incomplete");
   const now = Math.floor(Date.now() / 1e3);
   const header = { alg: "RS256", typ: "JWT" };
   const claim = {
@@ -12189,8 +10379,7 @@ async function getGoogleAccessToken(clientEmail, privateKeyPEM) {
   }
   return json.access_token;
 }
-__name(getGoogleAccessToken, "getGoogleAccessToken");
-async function getSaAccessToken(env2, db) {
+async function getSaAccessToken(env, db) {
   const cachedRaw = await getSystemSetting(db, GA_SA_ACCESS_CACHE_KEY);
   if (cachedRaw) {
     try {
@@ -12201,8 +10390,8 @@ async function getSaAccessToken(env2, db) {
     } catch {
     }
   }
-  const email = (env2.GA_CLIENT_EMAIL || "").trim();
-  const pem = env2.GA_PRIVATE_KEY || "";
+  const email = (env.GA_CLIENT_EMAIL || "").trim();
+  const pem = env.GA_PRIVATE_KEY || "";
   const access = await getGoogleAccessToken(email, pem);
   const exp = Date.now() + 3500 * 1e3;
   await updateSystemSettings(db, {
@@ -12210,11 +10399,9 @@ async function getSaAccessToken(env2, db) {
   });
   return access;
 }
-__name(getSaAccessToken, "getSaAccessToken");
-async function refreshOAuthAccessToken(env2, db) {
+async function refreshOAuthAccessToken(env, db) {
   const refresh = await getSystemSetting(db, GA_REFRESH_KEY);
-  if (!refresh)
-    throw new Error("Google account not connected");
+  if (!refresh) throw new Error("Google account not connected");
   const cachedRaw = await getSystemSetting(db, GA_ACCESS_CACHE_KEY);
   if (cachedRaw) {
     try {
@@ -12225,7 +10412,7 @@ async function refreshOAuthAccessToken(env2, db) {
     } catch {
     }
   }
-  const creds = await resolveGaOAuthCreds(env2, db);
+  const creds = await resolveGaOAuthCreds(env, db);
   if (!creds.clientId || !creds.clientSecret) {
     throw new Error("Enter Client ID and Client secret in Google Analytics settings first");
   }
@@ -12251,13 +10438,10 @@ async function refreshOAuthAccessToken(env2, db) {
   });
   return access;
 }
-__name(refreshOAuthAccessToken, "refreshOAuthAccessToken");
-async function resolveGaAccessToken(env2, db) {
-  if (hasGaServiceAccount(env2))
-    return getSaAccessToken(env2, db);
-  return refreshOAuthAccessToken(env2, db);
+async function resolveGaAccessToken(env, db) {
+  if (hasGaServiceAccount(env)) return getSaAccessToken(env, db);
+  return refreshOAuthAccessToken(env, db);
 }
-__name(resolveGaAccessToken, "resolveGaAccessToken");
 async function disconnectGa(db) {
   await updateSystemSettings(db, {
     [GA_REFRESH_KEY]: "",
@@ -12268,9 +10452,8 @@ async function disconnectGa(db) {
     ga_report_enabled: "0"
   });
 }
-__name(disconnectGa, "disconnectGa");
-async function listGaProperties(env2, db) {
-  const token = await resolveGaAccessToken(env2, db);
+async function listGaProperties(env, db) {
+  const token = await resolveGaAccessToken(env, db);
   const res = await fetch(
     "https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=200",
     { headers: { Authorization: `Bearer ${token}` } }
@@ -12284,8 +10467,7 @@ async function listGaProperties(env2, db) {
     for (const p of acc.propertySummaries || []) {
       const name = String(p.property || "");
       const id = name.replace(/^properties\//, "");
-      if (!id)
-        continue;
+      if (!id) continue;
       list.push({
         property_id: id,
         display_name: p.displayName || id,
@@ -12295,16 +10477,13 @@ async function listGaProperties(env2, db) {
   }
   return list;
 }
-__name(listGaProperties, "listGaProperties");
 function propertyResource(propertyId) {
   const id = propertyId.replace(/^properties\//, "").trim();
   return `properties/${id}`;
 }
-__name(propertyResource, "propertyResource");
 function buildHostFilter(hostName) {
   const host = (hostName || "").trim().toLowerCase().replace(/^www\./, "");
-  if (!host)
-    return void 0;
+  if (!host) return void 0;
   return {
     filter: {
       fieldName: "hostName",
@@ -12316,9 +10495,8 @@ function buildHostFilter(hostName) {
     }
   };
 }
-__name(buildHostFilter, "buildHostFilter");
-async function runGaReport(env2, db, opts) {
-  const token = await resolveGaAccessToken(env2, db);
+async function runGaReport(env, db, opts) {
+  const token = await resolveGaAccessToken(env, db);
   const days = Math.min(90, Math.max(1, opts.rangeDays || 7));
   const dateRanges = [{ startDate: `${days}daysAgo`, endDate: "yesterday" }];
   const dimensionFilter = buildHostFilter(opts.hostName);
@@ -12389,9 +10567,8 @@ async function runGaReport(env2, db, opts) {
   }
   return json;
 }
-__name(runGaReport, "runGaReport");
-async function runGaHostsOverview(env2, db, opts) {
-  const token = await resolveGaAccessToken(env2, db);
+async function runGaHostsOverview(env, db, opts) {
+  const token = await resolveGaAccessToken(env, db);
   const days = Math.min(90, Math.max(1, opts.rangeDays || 7));
   const body = {
     dateRanges: [{ startDate: `${days}daysAgo`, endDate: "yesterday" }],
@@ -12421,23 +10598,19 @@ async function runGaHostsOverview(env2, db, opts) {
   }
   return json;
 }
-__name(runGaHostsOverview, "runGaHostsOverview");
 
 // src/worker/routes/analytics.ts
-function resolvePropertyId(env2, siteMap) {
-  return (siteMap?.ga_property_id || defaultGaPropertyId(env2) || "").replace(/^properties\//, "").trim();
+function resolvePropertyId(env, siteMap) {
+  return (siteMap?.ga_property_id || defaultGaPropertyId(env) || "").replace(/^properties\//, "").trim();
 }
-__name(resolvePropertyId, "resolvePropertyId");
 var analyticsRouter = new Hono2();
 function readSiteId4(c, body) {
   return (c.req.query("site_id") || "").trim() || (c.req.header("X-Site-Id") || "").trim() || (typeof body?.site_id === "string" ? body.site_id.trim() : "");
 }
-__name(readSiteId4, "readSiteId");
 analyticsRouter.get("/analytics/inquiry-funnel", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const days = Number(c.req.query("days") || "7");
     const siteId = (c.req.query("site_id") || c.req.query("site") || "").trim();
     const data = await getInquiryFunnelStats(c.env.DB, days, siteId || void 0);
@@ -12449,8 +10622,7 @@ analyticsRouter.get("/analytics/inquiry-funnel", async (c) => {
 analyticsRouter.get("/analytics/ga/status", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const siteId = readSiteId4(c);
     if (siteId && !await agentCanAccessSite(c.env.DB, agent, siteId)) {
       return c.json({ success: false, message: "No permission to access this site" }, 403);
@@ -12471,8 +10643,11 @@ analyticsRouter.get("/analytics/ga/status", async (c) => {
       eventEnabled = siteMap.ga_enabled === "1";
       measurementId = siteMap.ga_measurement_id || defaultGaMeasurementId(c.env);
     } else {
-      propertyId = defaultGaPropertyId(c.env);
-      measurementId = defaultGaMeasurementId(c.env);
+      const global = await getSystemSettings(c.env.DB);
+      propertyId = resolvePropertyId(c.env, global);
+      reportEnabled = global.ga_report_enabled === "1" || saReady;
+      eventEnabled = global.ga_enabled === "1";
+      measurementId = (global.ga_measurement_id || "").trim() || defaultGaMeasurementId(c.env);
     }
     return c.json({
       success: true,
@@ -12498,8 +10673,7 @@ analyticsRouter.get("/analytics/ga/status", async (c) => {
 analyticsRouter.get("/analytics/ga/oauth/start", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const creds = await resolveGaOAuthCreds(c.env, c.env.DB);
     if (!creds.clientId || !creds.clientSecret) {
       return c.json(
@@ -12569,8 +10743,7 @@ analyticsRouter.get("/analytics/ga/oauth/callback", async (c) => {
 analyticsRouter.post("/analytics/ga/disconnect", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     await disconnectGa(c.env.DB);
     return c.json({ success: true });
   } catch (err) {
@@ -12580,8 +10753,7 @@ analyticsRouter.post("/analytics/ga/disconnect", async (c) => {
 analyticsRouter.get("/analytics/ga/properties", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const mode = await resolveGaAuthMode(c.env, c.env.DB);
     if (mode === "none") {
       return c.json(
@@ -12604,12 +10776,10 @@ analyticsRouter.get("/analytics/ga/properties", async (c) => {
 analyticsRouter.post("/analytics/ga/property", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const body = await c.req.json();
     const id = String(body.property_id || "").replace(/^properties\//, "").trim();
-    if (!id)
-      return c.json({ success: false, message: "Select a GA4 property" }, 400);
+    if (!id) return c.json({ success: false, message: "Select a GA4 property" }, 400);
     const updates = { ga_property_id: id };
     if (body.report_enabled !== void 0) {
       updates.ga_report_enabled = body.report_enabled ? "1" : "0";
@@ -12625,8 +10795,7 @@ analyticsRouter.post("/analytics/ga/property", async (c) => {
 analyticsRouter.get("/analytics/ga/report", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const siteId = readSiteId4(c);
     if (!siteId) {
       return c.json({ success: false, message: "Select a site before viewing GA reports" }, 400);
@@ -12730,8 +10899,7 @@ analyticsRouter.get("/analytics/ga/report", async (c) => {
 async function handleGaHostsOverview(c) {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const siteId = readSiteId4(c);
     let propertyId = defaultGaPropertyId(c.env);
     if (siteId) {
@@ -12808,14 +10976,10 @@ async function handleGaHostsOverview(c) {
     return c.json({ success: false, message: err.message || "GA hosts overview failed" }, status);
   }
 }
-__name(handleGaHostsOverview, "handleGaHostsOverview");
 analyticsRouter.get("/analytics/ga/hosts", handleGaHostsOverview);
 analyticsRouter.get("/analytics/ga/overview", handleGaHostsOverview);
 
 // src/worker/routes/sites.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_sites();
 init_settings();
 init_auth();
@@ -12823,8 +10987,7 @@ var sitesRouter = new Hono2();
 sitesRouter.get("/sites", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const list = await listSitesForAgent(c.env.DB, agent);
     return c.json({ success: true, data: list });
   } catch (err) {
@@ -12834,15 +10997,13 @@ sitesRouter.get("/sites", async (c) => {
 sitesRouter.get("/sites/:id", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const id = c.req.param("id");
     if (!await agentCanAccessSite(c.env.DB, agent, id)) {
       return c.json({ success: false, message: "No permission to access this site" }, 403);
     }
     const site = await getSiteById(c.env.DB, id);
-    if (!site)
-      return c.json({ success: false, message: "Site not found" }, 404);
+    if (!site) return c.json({ success: false, message: "Site not found" }, 404);
     return c.json({ success: true, data: site });
   } catch (err) {
     return c.json({ success: false, message: err.message }, 500);
@@ -12851,8 +11012,7 @@ sitesRouter.get("/sites/:id", async (c) => {
 sitesRouter.post("/sites", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const body = await c.req.json();
     const hosts = String(body.hosts || "").split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
     const site = await createSite(c.env.DB, {
@@ -12868,8 +11028,7 @@ sitesRouter.post("/sites", async (c) => {
 sitesRouter.put("/sites/:id", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const id = c.req.param("id");
     const body = await c.req.json();
     let hosts;
@@ -12889,8 +11048,7 @@ sitesRouter.put("/sites/:id", async (c) => {
 sitesRouter.delete("/sites/:id", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     await deleteSite(c.env.DB, c.req.param("id"));
     return c.json({ success: true });
   } catch (err) {
@@ -12900,8 +11058,7 @@ sitesRouter.delete("/sites/:id", async (c) => {
 sitesRouter.get("/sites/:id/settings", async (c) => {
   try {
     const agent = await requireAgent(c);
-    if (isErrorResponse(agent))
-      return agent;
+    if (isErrorResponse(agent)) return agent;
     const id = c.req.param("id");
     if (!await agentCanAccessSite(c.env.DB, agent, id)) {
       return c.json({ success: false, message: "No permission to access this site" }, 403);
@@ -12916,27 +11073,20 @@ sitesRouter.get("/sites/:id/settings", async (c) => {
 sitesRouter.post("/sites/:id/settings", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const id = c.req.param("id");
     const site = await getSiteById(c.env.DB, id);
-    if (!site)
-      return c.json({ success: false, message: "Site not found" }, 404);
+    if (!site) return c.json({ success: false, message: "Site not found" }, 404);
     const body = await c.req.json();
     const sitePatch = {};
     const globalPatch = {};
     for (const [k, v] of Object.entries(body || {})) {
-      if (typeof v !== "string")
-        continue;
-      if (isSiteSettingKey(k))
-        sitePatch[k] = v;
-      else
-        globalPatch[k] = v;
+      if (typeof v !== "string") continue;
+      if (isSiteSettingKey(k)) sitePatch[k] = v;
+      else globalPatch[k] = v;
     }
-    if (Object.keys(sitePatch).length)
-      await updateSiteSettings(c.env.DB, id, sitePatch);
-    if (Object.keys(globalPatch).length)
-      await updateSystemSettings(c.env.DB, globalPatch);
+    if (Object.keys(sitePatch).length) await updateSiteSettings(c.env.DB, id, sitePatch);
+    if (Object.keys(globalPatch).length) await updateSystemSettings(c.env.DB, globalPatch);
     return c.json({ success: true });
   } catch (err) {
     return c.json({ success: false, message: err.message }, 500);
@@ -12945,8 +11095,7 @@ sitesRouter.post("/sites/:id/settings", async (c) => {
 sitesRouter.get("/agents/:id/sites", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const ids = await getAgentSiteIds(c.env.DB, c.req.param("id"));
     return c.json({ success: true, data: [...ids] });
   } catch (err) {
@@ -12956,8 +11105,7 @@ sitesRouter.get("/agents/:id/sites", async (c) => {
 sitesRouter.put("/agents/:id/sites", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const body = await c.req.json();
     const siteIds = Array.isArray(body.site_ids) ? body.site_ids : [];
     await setAgentSites(c.env.DB, c.req.param("id"), siteIds);
@@ -12969,8 +11117,7 @@ sitesRouter.put("/agents/:id/sites", async (c) => {
 sitesRouter.get("/agents-with-sites", async (c) => {
   try {
     const admin = await requireAdmin(c);
-    if (isErrorResponse(admin))
-      return admin;
+    if (isErrorResponse(admin)) return admin;
     const agents = await getAllAgents(c.env.DB);
     const data = [];
     for (const a of agents) {
@@ -12983,20 +11130,7 @@ sitesRouter.get("/agents-with-sites", async (c) => {
   }
 });
 
-// src/worker/i18n/index.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
-// src/worker/i18n/apiT.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
-
 // src/worker/i18n/apiMessages.zh-CN.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var apiMessagesZhCN = {
   "Enter Google Client ID and Client secret on this page and save, then connect (or set Cloudflare Secrets)": "\u8BF7\u5148\u5728\u672C\u9875\u586B\u5199\u300CGoogle \u5BA2\u6237\u7AEF ID\u300D\u548C\u300C\u5BA2\u6237\u7AEF\u5BC6\u94A5\u300D\u5E76\u4FDD\u5B58\uFF0C\u518D\u70B9\u51FB\u8FDE\u63A5\uFF08\u4E5F\u53EF\u7531\u90E8\u7F72\u65B9\u5728 Cloudflare Secrets \u9884\u7F6E\uFF09",
   "No agents are online right now. Please leave a message and we will reply soon.": "\u5F53\u524D\u5750\u5E2D\u6682\u672A\u5728\u7EBF\uFF0C\u8BF7\u76F4\u63A5\u7559\u8A00\uFF0C\u6211\u4EEC\u7A0D\u540E\u5C06\u56DE\u590D\u60A8\u3002",
@@ -13173,10 +11307,8 @@ var MSG_KEYS = /* @__PURE__ */ new Set(["msg", "message", "error", "error_messag
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-__name(escapeRegExp, "escapeRegExp");
 function matchTemplate(enTemplate, text, zhTemplate) {
-  if (!enTemplate.includes("${"))
-    return null;
+  if (!enTemplate.includes("${")) return null;
   const tokenRe = /\$\{([^}]+)\}/g;
   const names = [];
   let pattern = "";
@@ -13191,28 +11323,22 @@ function matchTemplate(enTemplate, text, zhTemplate) {
   pattern += escapeRegExp(enTemplate.slice(last));
   const re = new RegExp(`^${pattern}$`);
   const hit = text.match(re);
-  if (!hit)
-    return null;
+  if (!hit) return null;
   let out = zhTemplate;
   names.forEach((name, i) => {
     out = out.split(`\${${name}}`).join(hit[i + 1] ?? "");
   });
   return out;
 }
-__name(matchTemplate, "matchTemplate");
 function apiT(locale, text) {
-  if (!text || locale === "en")
-    return text;
+  if (!text || locale === "en") return text;
   const catalog = CATALOGS[locale];
-  if (!catalog)
-    return text;
+  if (!catalog) return text;
   const exact = catalog[text];
-  if (exact)
-    return exact;
+  if (exact) return exact;
   for (const [en, zh] of Object.entries(catalog)) {
     const templated = matchTemplate(en, text, zh);
-    if (templated != null)
-      return templated;
+    if (templated != null) return templated;
   }
   let bestKey = "";
   let bestVal = "";
@@ -13222,16 +11348,12 @@ function apiT(locale, text) {
       bestVal = zh;
     }
   }
-  if (bestKey)
-    return bestVal + text.slice(bestKey.length);
+  if (bestKey) return bestVal + text.slice(bestKey.length);
   return text;
 }
-__name(apiT, "apiT");
 function translateValue(locale, value) {
-  if (typeof value === "string")
-    return apiT(locale, value);
-  if (Array.isArray(value))
-    return value.map((v) => translateValue(locale, v));
+  if (typeof value === "string") return apiT(locale, value);
+  if (Array.isArray(value)) return value.map((v) => translateValue(locale, v));
   if (value && typeof value === "object") {
     const out = {};
     for (const [k, v] of Object.entries(value)) {
@@ -13241,69 +11363,43 @@ function translateValue(locale, value) {
   }
   return value;
 }
-__name(translateValue, "translateValue");
 function translateApiJsonBody(locale, body) {
-  if (locale === "en" || body == null)
-    return body;
+  if (locale === "en" || body == null) return body;
   return translateValue(locale, body);
 }
-__name(translateApiJsonBody, "translateApiJsonBody");
-
-// src/worker/i18n/apiLocaleMiddleware.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 
 // src/worker/i18n/resolveApiLocale.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 var SUPPORTED = /* @__PURE__ */ new Set(["en", "zh-CN", "zh-TW", "ja", "es", "pt", "ar"]);
 function normalizeApiLocale(raw2) {
-  if (!raw2)
-    return "en";
+  if (!raw2) return "en";
   const s = raw2.trim().replace(/_/g, "-");
-  if (SUPPORTED.has(s))
-    return s;
+  if (SUPPORTED.has(s)) return s;
   const lower = s.toLowerCase();
-  if (lower.startsWith("zh-tw") || lower === "zh-hk" || lower === "zh-hant")
-    return "zh-TW";
-  if (lower.startsWith("zh"))
-    return "zh-CN";
-  if (lower.startsWith("ja"))
-    return "ja";
-  if (lower.startsWith("es"))
-    return "es";
-  if (lower.startsWith("pt"))
-    return "pt";
-  if (lower.startsWith("ar"))
-    return "ar";
-  if (lower.startsWith("en"))
-    return "en";
+  if (lower.startsWith("zh-tw") || lower === "zh-hk" || lower === "zh-hant") return "zh-TW";
+  if (lower.startsWith("zh")) return "zh-CN";
+  if (lower.startsWith("ja")) return "ja";
+  if (lower.startsWith("es")) return "es";
+  if (lower.startsWith("pt")) return "pt";
+  if (lower.startsWith("ar")) return "ar";
+  if (lower.startsWith("en")) return "en";
   return "en";
 }
-__name(normalizeApiLocale, "normalizeApiLocale");
 function resolveApiLocaleFromHeaders(getHeader) {
   const explicit = getHeader("X-UI-Locale") || getHeader("x-ui-locale");
-  if (explicit)
-    return normalizeApiLocale(explicit);
+  if (explicit) return normalizeApiLocale(explicit);
   const accept = getHeader("Accept-Language") || getHeader("accept-language");
-  if (!accept)
-    return "en";
+  if (!accept) return "en";
   const first = accept.split(",")[0]?.trim().split(";")[0];
   return normalizeApiLocale(first);
 }
-__name(resolveApiLocaleFromHeaders, "resolveApiLocaleFromHeaders");
 
 // src/worker/i18n/apiLocaleMiddleware.ts
-var apiLocaleMiddleware = /* @__PURE__ */ __name(async (c, next) => {
+var apiLocaleMiddleware = async (c, next) => {
   await next();
   const contentType = c.res.headers.get("Content-Type") || "";
-  if (!contentType.includes("application/json"))
-    return;
+  if (!contentType.includes("application/json")) return;
   const locale = resolveApiLocaleFromHeaders((name) => c.req.header(name));
-  if (locale === "en")
-    return;
+  if (locale === "en") return;
   try {
     const cloned = c.res.clone();
     const body = await cloned.json();
@@ -13315,12 +11411,9 @@ var apiLocaleMiddleware = /* @__PURE__ */ __name(async (c, next) => {
     });
   } catch {
   }
-}, "apiLocaleMiddleware");
+};
 
 // src/worker/durableObject.ts
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-init_performance2();
 init_conversations();
 init_sites();
 init_settings();
@@ -13331,20 +11424,18 @@ async function resolveSiteAiSetting(db, siteId, key) {
     try {
       const map = await getSiteSettingsMap(db, sid);
       const v = map[key];
-      if (v != null && String(v).trim() !== "")
-        return String(v);
+      if (v != null && String(v).trim() !== "") return String(v);
     } catch {
     }
   }
   return getSystemSetting(db, key);
 }
-__name(resolveSiteAiSetting, "resolveSiteAiSetting");
 var ChatCoordinator = class {
   ctx;
   env;
-  constructor(ctx, env2) {
+  constructor(ctx, env) {
     this.ctx = ctx;
-    this.env = env2;
+    this.env = env;
   }
   async fetch(request) {
     const url = new URL(request.url);
@@ -13593,7 +11684,7 @@ var ChatCoordinator = class {
             } catch (notifyErr) {
               console.warn("Offline notify failed", notifyErr);
             }
-            const publishAiText = /* @__PURE__ */ __name(async (content) => {
+            const publishAiText = async (content) => {
               const aiMsgPayload = {
                 id: `msg_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
                 conversation_id: savedMsg.conversation_id,
@@ -13621,7 +11712,7 @@ var ChatCoordinator = class {
                   last_message: savedAiMsg
                 }
               });
-            }, "publishAiText");
+            };
             try {
               const convRow = await this.env.DB.prepare(
                 "SELECT site_id, device_info FROM conversations WHERE id = ?"
@@ -13642,8 +11733,7 @@ var ChatCoordinator = class {
               } catch {
               }
               const strategy = await resolveSiteAiSetting(this.env.DB, siteId, "ai_reply_strategy") || "always";
-              if (strategy === "disabled")
-                return;
+              if (strategy === "disabled") return;
               const lower = savedMsg.content.toLowerCase();
               const isExplicitAi = lower.startsWith("@ai") || lower.startsWith("@bot");
               let shouldTrigger = false;
@@ -13660,11 +11750,9 @@ var ChatCoordinator = class {
                 const hasRealAgent = hasOnlineAgent && agentSockets.length > 0;
                 shouldTrigger = !hasRealAgent;
               }
-              if (!shouldTrigger)
-                return;
+              if (!shouldTrigger) return;
               const queryText = savedMsg.content.replace(/^@(?:ai|bot)\s*/i, "").trim();
-              if (!queryText)
-                return;
+              if (!queryText) return;
               const replyLang = resolveVisitorReplyLang(langHint, queryText);
               const recentMsgs = await getMessagesByConversation(
                 this.env.DB,
@@ -13694,8 +11782,7 @@ var ChatCoordinator = class {
                       "SELECT device_info FROM conversations WHERE id = ?"
                     ).bind(savedMsg.conversation_id).first();
                     const di = JSON.parse(row?.device_info || "{}");
-                    if (di?.lang)
-                      langHint = String(di.lang);
+                    if (di?.lang) langHint = String(di.lang);
                   } catch {
                   }
                 }
@@ -13766,8 +11853,8 @@ var ChatCoordinator = class {
   /**
    * 当 WebSocket 出现错误时触发
    */
-  async webSocketError(ws, error3) {
-    console.error("WebSocket error:", error3);
+  async webSocketError(ws, error) {
+    console.error("WebSocket error:", error);
   }
   /**
    * 向指定会话的所有活跃连接广播数据包
@@ -13798,7 +11885,6 @@ var ChatCoordinator = class {
     }
   }
 };
-__name(ChatCoordinator, "ChatCoordinator");
 
 // src/worker/index.ts
 var app = new Hono2();
@@ -13939,4 +12025,3 @@ export {
   ChatCoordinator,
   worker_default as default
 };
-//# sourceMappingURL=index.js.map
