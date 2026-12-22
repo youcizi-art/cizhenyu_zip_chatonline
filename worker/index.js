@@ -414,6 +414,7 @@ __export(sites_exports, {
   getSiteById: () => getSiteById,
   getSiteSettingsMap: () => getSiteSettingsMap,
   hostFromRequest: () => hostFromRequest,
+  isLocalPreviewHost: () => isLocalPreviewHost,
   isSiteSettingKey: () => isSiteSettingKey,
   listSites: () => listSites,
   listSitesForAgent: () => listSitesForAgent,
@@ -440,6 +441,15 @@ function normalizeHost(raw2) {
   h = h.replace(/:\d+$/, "");
   if (h.startsWith("www.")) h = h.slice(4);
   return h;
+}
+function isLocalPreviewHost(hostRaw) {
+  const h = normalizeHost(hostRaw);
+  if (!h) return false;
+  if (h === "localhost" || h === "127.0.0.1" || h === "::1") return true;
+  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  if (/^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  return false;
 }
 function hostFromRequest(req, pageUrl) {
   if (pageUrl) {
@@ -730,6 +740,11 @@ async function resolveSiteForVisitor(db, req, opts) {
   if (pageHost) {
     const matched = await resolveSiteByHost(db, pageHost);
     if (matched) return matched;
+  }
+  const siteIdHint = String(opts?.siteIdHint || "").trim();
+  if (siteIdHint && (!pageHost || isLocalPreviewHost(pageHost))) {
+    const byId = await getSiteById(db, siteIdHint);
+    if (byId && byId.status === "active") return byId;
   }
   let apiHost = "";
   try {
@@ -4114,7 +4129,8 @@ chatRouter.post("/visitor/init", async (c) => {
       return c.json({ success: false, message: "Missing visitor id" }, 400);
     }
     const pageUrl = page_context && typeof page_context === "object" ? page_context.url : void 0;
-    const site = await resolveSiteForVisitor(c.env.DB, c.req.raw, { pageUrl });
+    const siteIdHint = String(body?.site_id || "").trim();
+    const site = await resolveSiteForVisitor(c.env.DB, c.req.raw, { pageUrl, siteIdHint });
     if (!site) {
       return c.json(
         { success: false, message: "This domain is not registered; live chat is unavailable" },
@@ -4382,7 +4398,8 @@ chatRouter.post("/admin/conversations/batch-cleanup", async (c) => {
 chatRouter.get("/widget/config", async (c) => {
   try {
     const hostHint = (c.req.query("host") || "").trim();
-    const site = await resolveSiteForVisitor(c.env.DB, c.req.raw, { hostHint });
+    const siteIdHint = (c.req.query("site_id") || "").trim();
+    const site = await resolveSiteForVisitor(c.env.DB, c.req.raw, { hostHint, siteIdHint });
     if (!site) {
       c.header("Cache-Control", "no-store");
       return c.json(
